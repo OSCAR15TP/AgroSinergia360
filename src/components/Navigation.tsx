@@ -50,8 +50,7 @@ export function Sidebar({ current, onNavigate, farmName, user }: SidebarProps) {
           </svg>
         </div>
         <div className="min-w-0">
-          <h1 className="text-sm font-bold text-earth-900 leading-tight dark:text-earth-100">AgroSinergia</h1>
-          <p className="text-xs text-grove-600 font-semibold dark:text-grove-400">360</p>
+          <h1 className="text-sm font-bold text-earth-900 leading-tight dark:text-earth-100">CultivaTech</h1>
         </div>
       </div>
 
@@ -126,7 +125,7 @@ interface MobileHeaderProps {
 export function MobileHeader({ current, farmName, user, onNavigate }: MobileHeaderProps) {
   const { t } = useI18n();
   const titles: Record<Page, string> = {
-    dashboard: 'AgroSinergia 360',
+    dashboard: 'CultivaTech',
     coffee: t('nav.coffee'),
     rice: t('nav.rice'),
     cacao: t('nav.cacao'),

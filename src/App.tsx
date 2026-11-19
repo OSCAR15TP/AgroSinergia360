@@ -13,7 +13,6 @@ import { StorePage } from '@/pages/StorePage';
 import { SellerCatalogPage } from '@/pages/SellerCatalogPage';
 import { MyFarmPage } from '@/pages/MyFarmPage';
 import { AssistantPage } from '@/pages/AssistantPage';
-import { LoginPage } from '@/pages/LoginPage';
 import { EconomicsPage } from '@/pages/EconomicsPage';
 import { CarbonPage } from '@/pages/CarbonPage';
 import { BiomassPage } from '@/pages/BiomassPage';
@@ -21,25 +20,22 @@ import { SettingsPage } from '@/pages/SettingsPage';
 import { DocsPage } from '@/pages/DocsPage';
 import { UserProfile } from '@/components/UserProfile';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
-import { Sparkles, Loader2 } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
+
+const LOCAL_USER: AppUser = {
+  id: 'cultivatech-local-user',
+  email: 'Modo local',
+  firstName: 'Usuario',
+  lastName: 'local',
+  fullName: 'Usuario local',
+  createdAt: 'local',
+};
 
 function AppContent() {
-  const { user, loading } = useAuth();
+  const { user } = useAuth();
+  const activeUser = user ?? LOCAL_USER;
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-grove-900 text-white">
-        <Loader2 className="h-10 w-10 animate-spin text-grove-300 mb-4" />
-        <p className="text-sm text-grove-200">Cargando AgroSinergia 360...</p>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return <LoginPage />;
-  }
-
-  return <FarmWorkspace key={user.id} user={user} />;
+  return <FarmWorkspace key={activeUser.id} user={activeUser} />;
 }
 
 function FarmWorkspace({ user }: { user: AppUser }) {

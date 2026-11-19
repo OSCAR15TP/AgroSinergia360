@@ -290,7 +290,7 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
       </div>
 
       <div className="text-center py-4">
-        <p className="text-xs text-earth-400">AgroSinergia 360 — Plataforma open-source de agricultura de precisión</p>
+        <p className="text-xs text-earth-400">CultivaTech — Plataforma open-source de agricultura de precisión</p>
         <p className="text-xs text-earth-300 mt-1">Tecnologías libres · Offline-First · PWA · IA con Groq</p>
       </div>
     </div>

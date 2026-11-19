@@ -166,7 +166,7 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
       <SettingsSection icon={<Info className="h-4 w-4" />} title={t('settings.about')}>
         <div className="px-4 py-3 space-y-2">
           <AboutRow label={t('settings.version')} value="1.0.0" />
-          <AboutRow label={t('settings.platform')} value="AgroSinergia 360" />
+          <AboutRow label={t('settings.platform')} value="CultivaTech" />
           <AboutRow label={t('settings.type')} value="PWA · Gratis" />
           <div className="flex items-center gap-2 pt-2 text-xs text-earth-400 dark:text-earth-500">
             <Recycle className="h-3.5 w-3.5" />
