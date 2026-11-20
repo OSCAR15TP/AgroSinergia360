@@ -40,7 +40,7 @@ export function SellerCatalogPage({ userId }: SellerCatalogPageProps) {
       setOrders(orderRows.filter((order) => order.seller_id === userId));
     } catch (cause) {
       console.error('seller catalog load failed', cause);
-      setLoadError('No pudimos cargar tu tienda. Revisa tu conexión e intenta de nuevo.');
+      setLoadError(marketplaceErrorMessage(cause));
     } finally {
       setLoading(false);
     }

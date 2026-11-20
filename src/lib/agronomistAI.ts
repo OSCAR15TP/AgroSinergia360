@@ -15,7 +15,7 @@ export interface ChatMessage {
 export const AI_AREAS: Array<{ id: AiArea; label: string; description: string; image: string }> = [
   { id: 'cafe', label: 'Café', description: 'Hojas, frutos, suelo y manejo del cafetal', image: resolveDocPath('/docs/es/cafe/image.png') },
   { id: 'arroz', label: 'Arroz', description: 'Desarrollo, agua, nutrición y problemas del lote', image: resolveDocPath('/docs/es/arroz/image.png') },
-  { id: 'cacao', label: 'Cacao', description: 'Mazorcas, almendra, sombra y manejo del cacaotal', image: 'https://images.pexels.com/photos/16392525/pexels-photo-16392525.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
+  { id: 'cacao', label: 'Cacao', description: 'Mazorcas, almendra, sombra y manejo del cacaotal', image: 'https://images.pexels.com/photos/7450070/pexels-photo-7450070.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' },
 ];
 
 const areaNames: Record<AiArea, string> = { cafe: 'café', arroz: 'arroz', cacao: 'cacao' };

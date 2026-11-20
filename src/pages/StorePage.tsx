@@ -8,6 +8,7 @@ import {
   fetchMyOrders,
   fetchStoreProducts,
   formatMoney,
+  marketplaceErrorMessage,
   PRODUCT_CATEGORIES,
   type MarketplaceOrder,
   type MarketplaceProduct,
@@ -37,7 +38,7 @@ export function StorePage({ userId }: StorePageProps) {
       setOrders(orderRows.filter((order) => order.buyer_id === userId));
     } catch (cause) {
       console.error('store load failed', cause);
-      setLoadError('No pudimos cargar la tienda. Revisa tu conexión e intenta de nuevo.');
+      setLoadError(marketplaceErrorMessage(cause));
     } finally {
       setLoading(false);
     }

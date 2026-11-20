@@ -184,9 +184,20 @@ const KNOWN_ERRORS: { match: string; message: string }[] = [
 ];
 
 export function marketplaceErrorMessage(error: unknown): string {
-  const raw = error instanceof Error ? error.message : typeof error === 'object' && error && 'message' in error ? String((error as { message: unknown }).message) : '';
+  const details = typeof error === 'object' && error !== null ? error as { message?: unknown; code?: unknown; status?: unknown } : {};
+  const raw = error instanceof Error ? error.message : typeof details.message === 'string' ? details.message : '';
+  const code = typeof details.code === 'string' ? details.code : '';
+  const normalized = `${code} ${raw}`.toLowerCase();
   const known = KNOWN_ERRORS.find((entry) => raw.includes(entry.match));
-  return known ? known.message : 'No pudimos completar la operación. Intenta de nuevo.';
+
+  if (known) return known.message;
+  if (code === '42501' || normalized.includes('permission denied') || normalized.includes('jwt') || normalized.includes('sign in required') || normalized.includes('authenticated')) {
+    return 'La tienda requiere una cuenta iniciada. CultivaTech está funcionando en modo local y esta función necesita permisos de usuario.';
+  }
+  if (normalized.includes('failed to fetch') || normalized.includes('networkerror') || normalized.includes('network request failed') || normalized.includes('load failed')) {
+    return 'No se pudo contactar el servicio de la tienda. Comprueba la conexión y vuelve a intentarlo.';
+  }
+  return raw ? `Error del servicio de la tienda: ${raw}` : 'La tienda devolvió un error sin detalle.';
 }
 
 export function commissionFor(total: number): number {
