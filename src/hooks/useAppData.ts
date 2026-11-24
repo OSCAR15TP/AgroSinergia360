@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import type { AppData, FarmConfig } from '@/types';
+import { loadCloudData, syncAllData } from '@/lib/cloudSync';
 
 const LEGACY_STORAGE_KEY = 'agro360_data_v1';
 const LEGACY_CLAIM_KEY = 'agro360_legacy_claimed';
@@ -77,11 +78,13 @@ function loadLocal(userId: string): AppData {
   return defaultData;
 }
 
-export function useAppData(userId: string) {
+export function useAppData(userId: string, userEmail?: string) {
   const [data, setData] = useState<AppData>(() => loadLocal(userId));
   const [isOnline, setIsOnline] = useState(
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
+  const [cloudSynced, setCloudSynced] = useState(false);
+  const loadedCloud = useRef(false);
 
   useEffect(() => {
     const on = () => setIsOnline(true);
@@ -93,6 +96,34 @@ export function useAppData(userId: string) {
       window.removeEventListener('offline', off);
     };
   }, []);
+
+  useEffect(() => {
+    if (loadedCloud.current) return;
+    loadedCloud.current = true;
+    loadCloudData().then((cloud) => {
+      if (!cloud) return;
+      setData((current) => {
+        const cloudHasData = cloud.coffeeDiagnoses.length + cloud.ricePlots.length + cloud.events.length
+          + cloud.economicRecords.length + cloud.carbonRecords.length > 0 || cloud.farmConfig.farmName !== 'Mi Finca';
+        if (!cloudHasData) return current;
+        return {
+          ...current,
+          ...cloud,
+          farmConfig: { ...current.farmConfig, ...cloud.farmConfig },
+        };
+      });
+      setCloudSynced(true);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!cloudSynced) return;
+    const timer = setTimeout(() => {
+      syncAllData({ ...data, farmConfig: { ...data.farmConfig, lastBackup: new Date().toISOString() } })
+        .catch(() => setCloudSynced(false));
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [data, cloudSynced]);
 
   useEffect(() => {
     try {
@@ -123,7 +154,7 @@ export function useAppData(userId: string) {
     }
   }, []);
 
-  return { data, update, isOnline, resetData, exportData, importData };
+  return { data, update, isOnline, resetData, exportData, importData, cloudSynced };
 }
 
 export function uid(): string {

@@ -20,27 +20,25 @@ import { SettingsPage } from '@/pages/SettingsPage';
 import { DocsPage } from '@/pages/DocsPage';
 import { UserProfile } from '@/components/UserProfile';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { LoginPage } from '@/pages/LoginPage';
 import { Sparkles } from 'lucide-react';
 
-const LOCAL_USER: AppUser = {
-  id: 'cultivatech-local-user',
-  email: 'Modo local',
-  firstName: 'Usuario',
-  lastName: 'local',
-  fullName: 'Usuario local',
-  createdAt: 'local',
-};
-
 function AppContent() {
-  const { user } = useAuth();
-  const activeUser = user ?? LOCAL_USER;
+  const { user, loading } = useAuth();
 
-  return <FarmWorkspace key={activeUser.id} user={activeUser} />;
+  if (loading) {
+    return <div className="flex min-h-screen items-center justify-center bg-[#f8f7f4] dark:bg-earth-900" />;
+  }
+  if (!user) {
+    return <LoginPage />;
+  }
+
+  return <FarmWorkspace key={user.id} user={user} />;
 }
 
 function FarmWorkspace({ user }: { user: AppUser }) {
   const [page, setPage] = useState<Page>('dashboard');
-  const { data, update, isOnline, resetData, exportData, importData } = useAppData(user.id);
+  const { data, update, isOnline, resetData, exportData, importData, cloudSynced } = useAppData(user.id, user.email);
   const { settings } = useSettings();
 
   useEffect(() => {
@@ -73,7 +71,7 @@ function FarmWorkspace({ user }: { user: AppUser }) {
           <MobileHeader current={page} farmName={farmName} user={user} onNavigate={handleNavigate} />
 
           <main className="min-w-0 w-full px-4 py-5 sm:px-6 lg:px-8 pb-24 md:pb-8 max-w-5xl mx-auto">
-            {page === 'dashboard' && <Dashboard data={data} onNavigate={handleNavigate} isOnline={isOnline} />}
+            {page === 'dashboard' && <Dashboard data={data} onNavigate={handleNavigate} isOnline={isOnline} cloudSynced={cloudSynced} />}
 
             {page === 'coffee' && data.farmConfig.modules.coffee && (
               <CoffeeModule data={data} update={update} />
@@ -100,7 +98,7 @@ function FarmWorkspace({ user }: { user: AppUser }) {
                 data={data}
                 update={update}
                 isOnline={isOnline}
-                cloudSynced={false}
+                cloudSynced={cloudSynced}
                 onReset={resetData}
                 onExport={exportData}
                 onImport={importData}
