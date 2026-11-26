@@ -78,7 +78,7 @@ export function Dashboard({ data, onNavigate, isOnline, cloudSynced }: Dashboard
       count: data.cacaoLots.length,
       countLabel: lang === 'en' ? 'lots' : lang === 'pt' ? 'lotes' : 'lotes',
       enabled: data.farmConfig.modules.cacao,
-      img: 'https://images.pexels.com/photos/7450070/pexels-photo-7450070.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+      img: resolveDocPath('/docs/es/cacao/image.jpg'),
     },
   ];
 
