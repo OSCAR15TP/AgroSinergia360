@@ -73,23 +73,32 @@ Deno.serve(async (req: Request) => {
     const modelsData = await modelsResponse.json().catch(() => ({ data: [] }));
     const availableModels = Array.isArray(modelsData.data) ? modelsData.data.map((model: { id?: unknown }) => typeof model.id === "string" ? model.id : "") : [];
     const preferredModels = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
-    const visionModels = ["meta-llama/llama-4-scout-17b-16e-instruct", "meta-llama/llama-4-maverick-17b-128e-instruct", "llama-3.2-90b-vision-preview"];
+    const visionModels = ["qwen/qwen3.8-27b", "qwen/qwen3.6-27b"];
     const model = hasImage
-      ? visionModels.find((candidate) => availableModels.includes(candidate))
+      ? visionModels.find((candidate) => availableModels.includes(candidate)) ?? availableModels.find((id) => /^qwen\/qwen3\.\d+-27b$/.test(id))
       : preferredModels.find((candidate) => availableModels.includes(candidate)) ?? availableModels.find((candidate) => !/(whisper|guard|orpheus|tts|safeguard|vision)/i.test(candidate));
-    if (!model) return respond({ error: "La clave de IA no tiene un modelo disponible." }, 502);
+    if (!model) {
+      console.error("agro-ai: sin modelo disponible", { hasImage, modelsStatus: modelsResponse.status, availableModels });
+      return respond({ error: hasImage ? "La clave de IA no tiene un modelo con visión disponible." : "La clave de IA no tiene un modelo disponible." }, 502);
+    }
 
     const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({ model, messages, temperature: 0.25, max_tokens: 1200, top_p: 0.85 }),
+      body: JSON.stringify({ model, messages, temperature: 0.25, max_tokens: hasImage ? 2000 : 1200, top_p: 0.85 }),
     });
-    if (!response.ok) return respond({ error: "La IA conectada no pudo responder en este momento." }, 502);
+    if (!response.ok) {
+      console.error("agro-ai: Groq respondió con error", { model, status: response.status, detail: (await response.text().catch(() => "")).slice(0, 500) });
+      return respond({ error: "La IA conectada no pudo responder en este momento." }, 502);
+    }
     const result = await response.json() as { choices?: Array<{ message?: { content?: unknown } }> };
     const reply = result.choices?.[0]?.message?.content;
     if (typeof reply !== "string" || !reply.trim()) return respond({ error: "La IA devolvió una respuesta vacía." }, 502);
-    return respond({ reply: reply.trim() });
-  } catch {
+    const cleanReply = reply.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+    if (!cleanReply) return respond({ error: "La IA devolvió una respuesta vacía." }, 502);
+    return respond({ reply: cleanReply });
+  } catch (cause) {
+    console.error("agro-ai: error inesperado", cause);
     return respond({ error: "No fue posible procesar la consulta." }, 500);
   }
 });
