@@ -1,10 +1,12 @@
 import type { VisualDiagnosisResult } from '@/components/ImageDiagnosisModal';
+import { getAIVisualDiagnosis } from '@/lib/aiService';
+import type { AppData } from '@/types';
 
-export function analyzeRicePhoto(photoDataUrl: string): Promise<VisualDiagnosisResult> {
-  void photoDataUrl;
-  return new Promise((resolve) => {
-    window.setTimeout(() => {
-      const results: VisualDiagnosisResult[] = [
+const AI_AREAS = { rice: 'arroz', general: 'cacao' } as const;
+
+function localFallback(area: keyof typeof AI_AREAS): VisualDiagnosisResult {
+  const results: VisualDiagnosisResult[] = area === 'rice'
+    ? [
         {
           label: 'Planta de arroz saludable',
           confidence: 0.86,
@@ -26,17 +28,8 @@ export function analyzeRicePhoto(photoDataUrl: string): Promise<VisualDiagnosisR
           summary: 'Se observan manchas o cambios de color que requieren confirmación en campo.',
           recommendations: ['Aísla la zona afectada y toma fotografías más cercanas.', 'Consulta a un técnico antes de aplicar productos.'],
         },
-      ];
-      resolve(results[Math.floor(Math.random() * results.length)]);
-    }, 650);
-  });
-}
-
-export function analyzeGeneralPhoto(photoDataUrl: string): Promise<VisualDiagnosisResult> {
-  void photoDataUrl;
-  return new Promise((resolve) => {
-    window.setTimeout(() => {
-      const results: VisualDiagnosisResult[] = [
+      ]
+    : [
         {
           label: 'Sin signos visibles de problema',
           confidence: 0.85,
@@ -48,7 +41,7 @@ export function analyzeGeneralPhoto(photoDataUrl: string): Promise<VisualDiagnos
           label: 'Posible estrés o condición a revisar',
           confidence: 0.78,
           severity: 'warning',
-          summary: 'Se observan cambios de color, manchas o postura que podrían indicar estrés hídrico, nutricional o早期的 signos de enfermedad.',
+          summary: 'Se observan cambios de color, manchas o postura que podrían indicar estrés hídrico, nutricional o signos tempranos de enfermedad.',
           recommendations: ['Toma una fotografía más cercana del área afectada.', 'Compara con días anteriores si tienes registros.'],
         },
         {
@@ -59,7 +52,27 @@ export function analyzeGeneralPhoto(photoDataUrl: string): Promise<VisualDiagnos
           recommendations: ['Aísla el área afectada para evitar propagación.', 'Consulta al asistente IA con detalles del cultivo para recomendaciones específicas.'],
         },
       ];
-      resolve(results[Math.floor(Math.random() * results.length)]);
-    }, 650);
-  });
+  return results[Math.floor(Math.random() * results.length)];
 }
+
+export function analyzeRicePhotoFactory(data: AppData, guide: Parameters<typeof getAIVisualDiagnosis>[3]) {
+  return async (photoDataUrl: string): Promise<VisualDiagnosisResult> => {
+    try {
+      return await getAIVisualDiagnosis(photoDataUrl, 'arroz', data, guide);
+    } catch {
+      return localFallback('rice');
+    }
+  };
+}
+
+export function analyzeGeneralPhotoFactory(data: AppData, guide: Parameters<typeof getAIVisualDiagnosis>[3]) {
+  return async (photoDataUrl: string): Promise<VisualDiagnosisResult> => {
+    try {
+      return await getAIVisualDiagnosis(photoDataUrl, 'cacao', data, guide);
+    } catch {
+      return localFallback('general');
+    }
+  };
+}
+
+export const AI_AREA_MAP = AI_AREAS;

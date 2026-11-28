@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { uid, formatDate, todayISO } from '@/hooks/useAppData';
 import { ImageDiagnosisModal } from '@/components/ImageDiagnosisModal';
-import { analyzeRicePhoto } from '@/lib/visualDiagnosis';
+import { analyzeRicePhotoFactory } from '@/lib/visualDiagnosis';
 import { resolveDocPath } from '@/lib/localGuides';
 import { CropWeatherPanel } from '@/components/CropWeatherPanel';
 import { CropCalendarPanel } from '@/components/CropCalendarPanel';
@@ -105,7 +105,7 @@ export function RiceModule({ data, update }: RiceModuleProps) {
         title="Diagnóstico visual del arroz"
         description="Sube una imagen de las hojas o del cultivo para obtener una orientación inicial sobre estrés, plagas o enfermedades."
         accent="sky"
-        analyze={analyzeRicePhoto}
+        analyze={analyzeRicePhotoFactory(data, riceGuide)}
       />
     </div>
   );

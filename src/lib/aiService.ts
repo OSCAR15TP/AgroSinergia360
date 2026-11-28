@@ -82,3 +82,42 @@ export async function getAIImageResponse(description: string, imageDataUrl: stri
     return { text: localText, source: 'local', sources, error: errorMessage(cause) };
   }
 }
+
+export interface VisualDiagnosis {
+  label: string;
+  confidence: number;
+  severity: 'success' | 'warning' | 'danger';
+  summary: string;
+  recommendations: string[];
+}
+
+export async function getAIVisualDiagnosis(imageDataUrl: string, area: AiArea, data: AppData, guide: LocalGuide | null, description = ''): Promise<VisualDiagnosis> {
+  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !supabaseAnonKey) throw new Error('La conexión con Supabase no está configurada en esta publicación.');
+  const response = await fetch(`${supabaseUrl}/functions/v1/agro-ai`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${supabaseAnonKey}`, apikey: supabaseAnonKey },
+    body: JSON.stringify({ imageDataUrl, description, area, mode: 'diagnosis', farmContext: buildFarmContext(data), guideContext: guide ? guideToText(guide) : '', guideTitle: guide?.title ?? '', language: 'es' }),
+  });
+  if (!response.ok) throw new Error(await responseError(response));
+  const result: unknown = await response.json();
+  if (!result || typeof result !== 'object' || !('reply' in result) || typeof result.reply !== 'string') throw new Error('Respuesta inválida');
+  let parsed: VisualDiagnosis;
+  try {
+    parsed = JSON.parse(result.reply) as VisualDiagnosis;
+  } catch {
+    throw new Error('La IA no devolvió un diagnóstico interpretable.');
+  }
+  if (!parsed || typeof parsed.label !== 'string' || typeof parsed.summary !== 'string' || !Array.isArray(parsed.recommendations)) {
+    throw new Error('La IA no devolvió un diagnóstico interpretable.');
+  }
+  const severity = parsed.severity === 'warning' || parsed.severity === 'danger' ? parsed.severity : 'success';
+  return {
+    label: parsed.label,
+    confidence: typeof parsed.confidence === 'number' ? Math.min(1, Math.max(0, parsed.confidence)) : 0.7,
+    severity,
+    summary: parsed.summary,
+    recommendations: parsed.recommendations.filter((item): item is string => typeof item === 'string').slice(0, 4),
+  };
+}

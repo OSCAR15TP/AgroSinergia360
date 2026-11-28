@@ -20,6 +20,7 @@ interface RequestBody {
   language?: unknown;
   description?: unknown;
   imageDataUrl?: unknown;
+  mode?: unknown;
 }
 
 function respond(body: Record<string, unknown>, status = 200): Response {
@@ -61,8 +62,11 @@ Deno.serve(async (req: Request) => {
     if (hasImage) {
       if (imageDataUrl.length > 12000000 || !/^data:image\/(jpeg|png|webp);base64,/i.test(imageDataUrl)) return respond({ error: "La imagen debe ser JPG, PNG o WebP y pesar menos de 8 MB." }, 400);
       const description = typeof body.description === "string" ? body.description.trim().slice(0, 2000) : "";
+      const diagnosisPrompt = body.mode === "diagnosis"
+        ? `Analiza únicamente las señales visibles en esta fotografía del área de ${area}. ${description ? `La persona observa: ${description}.` : "No hay una descripción adicional."} Compara con la ficha técnica y responde EXCLUSIVAMENTE con un objeto JSON válido, sin texto adicional, con esta forma exacta: {"label": string, "confidence": number entre 0 y 1, "severity": "success" | "warning" | "danger", "summary": string, "recommendations": string[]}. "label" es una posible causa breve en español. "severity" usa "success" si no hay señales claras de problema, "warning" si hay señales de estrés o posible problema, "danger" si hay señales compatibles con plaga o enfermedad. "summary" explica qué observas y qué datos faltan. "recommendations" son 2 o 3 pasos prudentes. No confirmes un diagnóstico: usa palabras como "posible" o "compatible con". No recomiendes productos químicos específicos; recomienda confirmar con un técnico.`
+        : `Describe únicamente las señales visibles en esta fotografía del área de ${area}. ${description ? `La persona observa: ${description}` : "No hay una descripción adicional."} Explica qué datos faltan para comparar con la ficha técnica. No confirmes una enfermedad ni recomiendes productos o medicamentos basándote solo en la imagen.`;
       messages.push({ role: "user", content: [
-        { type: "text", text: `Describe únicamente las señales visibles en esta fotografía del área de ${area}. ${description ? `La persona observa: ${description}` : "No hay una descripción adicional."} Explica qué datos faltan para comparar con la ficha técnica. No confirmes una enfermedad ni recomiendes productos o medicamentos basándote solo en la imagen.` },
+        { type: "text", text: diagnosisPrompt },
         { type: "image_url", image_url: { url: imageDataUrl } },
       ] });
     } else {
@@ -96,6 +100,16 @@ Deno.serve(async (req: Request) => {
     if (typeof reply !== "string" || !reply.trim()) return respond({ error: "La IA devolvió una respuesta vacía." }, 502);
     const cleanReply = reply.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
     if (!cleanReply) return respond({ error: "La IA devolvió una respuesta vacía." }, 502);
+    if (body.mode === "diagnosis") {
+      const jsonMatch = cleanReply.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) return respond({ error: "La IA no devolvió un diagnóstico interpretable." }, 502);
+      try {
+        const parsed = JSON.parse(jsonMatch[0]) as Record<string, unknown>;
+        return respond({ reply: JSON.stringify(parsed) });
+      } catch {
+        return respond({ error: "La IA no devolvió un diagnóstico interpretable." }, 502);
+      }
+    }
     return respond({ reply: cleanReply });
   } catch (cause) {
     console.error("agro-ai: error inesperado", cause);
