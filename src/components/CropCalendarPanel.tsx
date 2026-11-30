@@ -12,6 +12,7 @@ import {
 } from '@/lib/cropCalendar';
 import type { LocalGuide, GuideSection } from '@/lib/localGuides';
 import { Badge } from '@/components/UI';
+import { todayISO, formatDate } from '@/hooks/useAppData';
 
 const STAGE_ICONS: Record<string, typeof Sprout> = {
   sprout: Sprout,
@@ -66,7 +67,7 @@ export function CropCalendarPanel({ crop, data, update, guide }: CropCalendarPan
     } else {
       const newEvent: FarmEvent = {
         id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
-        date: new Date().toISOString().slice(0, 10),
+        date: todayISO(),
         type: activity.category === 'monitoreo' ? 'sanidad' : activity.category,
         title: `${activity.id} — ${activity.title}`,
         description: activity.description,
@@ -167,7 +168,7 @@ export function CropCalendarPanel({ crop, data, update, guide }: CropCalendarPan
                 ) : (
                   <Circle className="h-3.5 w-3.5 flex-shrink-0 text-earth-300" />
                 )}
-                <span className="text-earth-400">{new Date(event.date).toLocaleDateString('es', { day: 'numeric', month: 'short' })}</span>
+                <span className="text-earth-400">{formatDate(event.date).replace(/ de \d{4}$/, '')}</span>
                 <span className={`flex-1 truncate ${event.done ? 'text-earth-400 line-through' : 'text-earth-700 dark:text-earth-200'}`}>
                   {event.title.split(' — ')[1] ?? event.title}
                 </span>
