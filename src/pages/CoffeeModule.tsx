@@ -293,7 +293,9 @@ function NewDiagnosisModal({ open, onClose, soilParams, data, guide, onSave }: {
     if (!photo || analyzing) return;
     setAnalyzing(true);
     setAiError(null);
-    const res = await getAIImageResponse('Analiza esta fotografía relacionada con el cultivo de café. Si la imagen no muestra una planta de café o una parte de ella, dilo claramente y describe lo que ves.', photo, data, 'cafe', guide);
+    const res = await getAIImageResponse(
+      'Analiza esta fotografía del cultivo de café e identifica qué observas. Estructura tu respuesta así: 1) "Posible causa:" nombra la plaga o enfermedad más probable (por ejemplo: Roya del Cafeto, Minador de la Hoja, Antracnosis, Ojo de Gallo, Broca) o indica "Planta aparentemente sana" si no ves signos de problema; 2) "Lo que veo en la foto:" describe los signos visuales que sustentan tu conclusión (color, forma y ubicación de manchas, lesiones o insectos); 3) "Qué hacer:" 2 o 3 acciones concretas. Si la imagen NO muestra una planta de café ni una parte de ella, dilo claramente en "Posible causa" y describe qué es lo que realmente se ve. Responde siempre en español.',
+      photo, data, 'cafe', guide);
     if (res.error) {
       setAiError(res.error);
       setAiResult(null);
