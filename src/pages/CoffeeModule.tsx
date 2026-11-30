@@ -9,7 +9,7 @@ import {
   Sprout, Bug, Eye, History, FlaskConical, Leaf, ClipboardList, X, Upload,
 } from 'lucide-react';
 import { DIAGNOSIS_INFO, RECOMMENDATION_INFO, generateRecommendation } from '@/lib/coffeeEngine';
-import { getAIImageResponse, type AIResult } from '@/lib/aiService';
+import { getAIImageResponse } from '@/lib/aiService';
 import type { LocalGuide } from '@/lib/localGuides';
 import { uid, formatDate, todayISO } from '@/hooks/useAppData';
 import { CloudSun, CalendarDays } from 'lucide-react';
@@ -85,6 +85,7 @@ export function CoffeeModule({ data, update }: CoffeeModuleProps) {
           data={data}
           update={update}
           lastDiagnosis={lastDiagnosis}
+          guide={coffeeGuide}
         />
       )}
 
@@ -123,7 +124,7 @@ function TabButton({ active, onClick, icon, children }: { active: boolean; onCli
 
 function DiagnosticTab({
   showNewDiagnosis, setShowNewDiagnosis, showSoilModal, setShowSoilModal,
-  soilParams, setSoilParams, data, update, lastDiagnosis,
+  soilParams, setSoilParams, data, update, lastDiagnosis, guide,
 }: {
   showNewDiagnosis: boolean;
   setShowNewDiagnosis: (v: boolean) => void;
@@ -134,6 +135,7 @@ function DiagnosticTab({
   data: AppData;
   update: (updater: (prev: AppData) => AppData) => void;
   lastDiagnosis?: CoffeeDiagnosis;
+  guide: LocalGuide | null;
 }) {
   return (
     <div className="space-y-4 animate-fade-in">
@@ -183,7 +185,7 @@ function DiagnosticTab({
         onClose={() => setShowNewDiagnosis(false)}
         soilParams={soilParams}
         data={data}
-        guide={coffeeGuide}
+        guide={guide}
         onSave={(diag) => update(prev => ({
           ...prev,
           coffeeDiagnoses: [diag, ...prev.coffeeDiagnoses],
@@ -272,7 +274,7 @@ function NewDiagnosisModal({ open, onClose, soilParams, data, guide, onSave }: {
 }) {
   const [photo, setPhoto] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
-  const [aiResult, setAiResult] = useState<AIResult | null>(null);
+  const [aiResult, setAiResult] = useState<Awaited<ReturnType<typeof getAIImageResponse>> | null>(null);
   const [aiError, setAiError] = useState<string | null>(null);
   const [notes, setNotes] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
