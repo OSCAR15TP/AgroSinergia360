@@ -65,6 +65,8 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
       setResult(await analyze(photo));
     }
     setAnalyzing(false);
+  };
+
   const accentClasses = accent === 'sky'
     ? { button: 'btn-primary', border: 'border-sky-200', background: 'bg-sky-50', text: 'text-sky-700' }
     : { button: 'btn-clay', border: 'border-clay-200', background: 'bg-clay-50', text: 'text-clay-700' };
