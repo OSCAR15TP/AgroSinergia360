@@ -10,7 +10,8 @@ import {
 } from 'lucide-react';
 import { uid, formatDate, todayISO } from '@/hooks/useAppData';
 import { ImageDiagnosisModal } from '@/components/ImageDiagnosisModal';
-import { analyzeRicePhotoFactory } from '@/lib/visualDiagnosis';
+import { CROP_PHOTO_PROFILES, createPhotoAnalyzer } from '@/lib/cropPhotoProfiles';
+import { useI18n } from '@/lib/i18n';
 import { resolveDocPath } from '@/lib/localGuides';
 import { CropWeatherPanel } from '@/components/CropWeatherPanel';
 import { CropCalendarPanel } from '@/components/CropCalendarPanel';
@@ -36,6 +37,7 @@ export function RiceModule({ data, update }: RiceModuleProps) {
   const [showAddPlot, setShowAddPlot] = useState(false);
   const [showImageDiagnosis, setShowImageDiagnosis] = useState(false);
   const { guide: riceGuide } = useCropGuide('arroz');
+  const { lang } = useI18n();
 
   const totalArea = data.ricePlots.reduce((s, p) => s + p.area, 0);
   const inProduction = data.ricePlots.filter(p => p.status === 'produccion').length;
@@ -105,7 +107,10 @@ export function RiceModule({ data, update }: RiceModuleProps) {
         title="Diagnóstico visual del arroz"
         description="Sube una imagen de las hojas o del cultivo para obtener una orientación inicial sobre estrés, plagas o enfermedades."
         accent="sky"
-        analyze={analyzeRicePhotoFactory(data, riceGuide)}
+        analyze={createPhotoAnalyzer({ profile: CROP_PHOTO_PROFILES.arroz, guide: riceGuide, data, lang })}
+        profile={CROP_PHOTO_PROFILES.arroz}
+        lang={lang}
+        guidePath="/docs/es/arroz/guia-arroz.json"
       />
     </div>
   );

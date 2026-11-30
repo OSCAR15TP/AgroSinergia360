@@ -5,12 +5,15 @@ import { Alert } from '@/components/Alert';
 import { EmptyState } from '@/components/UI';
 import { TabButton } from '@/components/TabButton';
 import { StatCard } from '@/components/StatCard';
-import { Sprout, Plus, Trash2, Check, Map, Wheat, Package, Scale, CloudSun, CalendarDays, ClipboardList } from 'lucide-react';
+import { Sprout, Plus, Trash2, Check, Map, Wheat, Package, Scale, CloudSun, CalendarDays, ClipboardList, Camera } from 'lucide-react';
 import { uid, formatDate, todayISO } from '@/hooks/useAppData';
 import { CropWeatherPanel } from '@/components/CropWeatherPanel';
 import { CropCalendarPanel } from '@/components/CropCalendarPanel';
 import { useCropGuide } from '@/hooks/useCropGuide';
 import { CropRecordsPanel } from '@/components/CropRecordsPanel';
+import { ImageDiagnosisModal } from '@/components/ImageDiagnosisModal';
+import { CROP_PHOTO_PROFILES, createPhotoAnalyzer } from '@/lib/cropPhotoProfiles';
+import { useI18n } from '@/lib/i18n';
 
 interface CacaoModuleProps {
   data: AppData;
@@ -23,7 +26,9 @@ export function CacaoModule({ data, update }: CacaoModuleProps) {
   const [tab, setTab] = useState<Tab>('lots');
   const [showAddLot, setShowAddLot] = useState(false);
   const [showAddHarvest, setShowAddHarvest] = useState(false);
+  const [showImageDiagnosis, setShowImageDiagnosis] = useState(false);
   const { guide: cacaoGuide } = useCropGuide('cacao');
+  const { lang } = useI18n();
 
   const totalArea = data.cacaoLots.reduce((sum, lot) => sum + lot.area, 0);
   const totalTrees = data.cacaoLots.reduce((sum, lot) => sum + lot.trees, 0);
@@ -38,6 +43,9 @@ export function CacaoModule({ data, update }: CacaoModuleProps) {
         <div>
           <h1 className="text-xl font-bold text-earth-900">Módulo Cacao</h1>
           <p className="text-sm text-earth-500">Lotes, árboles y registro de cosechas</p>
+          <button onClick={() => setShowImageDiagnosis(true)} className="btn-secondary mt-2 text-xs py-1.5">
+            <Camera className="h-3.5 w-3.5" /> Diagnóstico por imagen
+          </button>
         </div>
       </div>
 
@@ -75,6 +83,18 @@ export function CacaoModule({ data, update }: CacaoModuleProps) {
         </div>
       )}
       {tab === 'records' && <CropRecordsPanel crop="cacao" data={data} update={update} />}
+
+      <ImageDiagnosisModal
+        open={showImageDiagnosis}
+        onClose={() => setShowImageDiagnosis(false)}
+        title="Diagnóstico visual del cacao"
+        description="Sube una imagen de mazorcas, brotes u hojas para una orientación inicial basada en la guía local de cacao."
+        accent="clay"
+        analyze={createPhotoAnalyzer({ profile: CROP_PHOTO_PROFILES.cacao, guide: cacaoGuide, data, lang })}
+        profile={CROP_PHOTO_PROFILES.cacao}
+        lang={lang}
+        guidePath="/docs/es/cacao/guia-cacao.json"
+      />
 
       <AddLotModal
         open={showAddLot}
