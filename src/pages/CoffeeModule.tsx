@@ -8,7 +8,9 @@ import {
   Camera, Coffee, Image as ImageIcon, Plus, Trash2, Check, Scissors,
   Sprout, Bug, Eye, History, FlaskConical, Leaf, ClipboardList, X, Upload,
 } from 'lucide-react';
-import { DIAGNOSIS_INFO, RECOMMENDATION_INFO, generateRecommendation, analyzePhoto } from '@/lib/coffeeEngine';
+import { DIAGNOSIS_INFO, RECOMMENDATION_INFO, generateRecommendation } from '@/lib/coffeeEngine';
+import { getAIImageResponse, type AIResult } from '@/lib/aiService';
+import type { LocalGuide } from '@/lib/localGuides';
 import { uid, formatDate, todayISO } from '@/hooks/useAppData';
 import { CloudSun, CalendarDays } from 'lucide-react';
 import { resolveDocPath } from '@/lib/localGuides';
@@ -180,6 +182,8 @@ function DiagnosticTab({
         open={showNewDiagnosis}
         onClose={() => setShowNewDiagnosis(false)}
         soilParams={soilParams}
+        data={data}
+        guide={coffeeGuide}
         onSave={(diag) => update(prev => ({
           ...prev,
           coffeeDiagnoses: [diag, ...prev.coffeeDiagnoses],
@@ -258,15 +262,18 @@ function DiagnosisCard({ diagnosis }: { diagnosis: CoffeeDiagnosis }) {
   );
 }
 
-function NewDiagnosisModal({ open, onClose, soilParams, onSave }: {
+function NewDiagnosisModal({ open, onClose, soilParams, data, guide, onSave }: {
   open: boolean;
   onClose: () => void;
   soilParams: SoilParams;
+  data: AppData;
+  guide: LocalGuide | null;
   onSave: (diag: CoffeeDiagnosis) => void;
 }) {
   const [photo, setPhoto] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
-  const [result, setResult] = useState<{ result: DiagnosisResult; confidence: number } | null>(null);
+  const [aiResult, setAiResult] = useState<AIResult | null>(null);
+  const [aiError, setAiError] = useState<string | null>(null);
   const [notes, setNotes] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -274,30 +281,47 @@ function NewDiagnosisModal({ open, onClose, soilParams, onSave }: {
     const reader = new FileReader();
     reader.onload = () => {
       setPhoto(reader.result as string);
-      setResult(null);
+      setAiResult(null);
+      setAiError(null);
     };
     reader.readAsDataURL(file);
   };
 
   const handleAnalyze = async () => {
-    if (!photo) return;
+    if (!photo || analyzing) return;
     setAnalyzing(true);
-    const res = await analyzePhoto(photo);
-    setResult(res);
+    setAiError(null);
+    const res = await getAIImageResponse('Analiza esta fotografía relacionada con el cultivo de café. Si la imagen no muestra una planta de café o una parte de ella, dilo claramente y describe lo que ves.', photo, data, 'cafe', guide);
+    if (res.error) {
+      setAiError(res.error);
+      setAiResult(null);
+    } else {
+      setAiResult(res);
+    }
     setAnalyzing(false);
   };
 
+  const categoryFromAiText = (text: string): DiagnosisResult => {
+    const normalized = text.toLowerCase();
+    if (normalized.includes('roya')) return 'roya';
+    if (normalized.includes('minador')) return 'minador';
+    if (normalized.includes('antracnosis')) return 'antracnosis';
+    if (normalized.includes('ojo de gallo')) return 'ojo_de_gallo';
+    return 'sana';
+  };
+
   const handleSave = () => {
-    if (!result) return;
-    const rec = generateRecommendation(result.result, soilParams);
+    if (!aiResult) return;
+    const category = categoryFromAiText(aiResult.text);
+    const rec = generateRecommendation(category, soilParams);
     const diag: CoffeeDiagnosis = {
       id: uid(),
       date: todayISO(),
-      result: result.result,
-      confidence: result.confidence,
+      result: category,
+      confidence: 1,
       photoDataUrl: photo || undefined,
       soilParams,
-      recommendation: rec.text,
+      recommendation: aiResult.text,
       recommendationType: rec.type,
       notes,
     };
@@ -307,7 +331,8 @@ function NewDiagnosisModal({ open, onClose, soilParams, onSave }: {
 
   const handleClose = () => {
     setPhoto(null);
-    setResult(null);
+    setAiResult(null);
+    setAiError(null);
     setNotes('');
     onClose();
   };
@@ -346,14 +371,14 @@ function NewDiagnosisModal({ open, onClose, soilParams, onSave }: {
             <div className="relative rounded-2xl overflow-hidden bg-earth-900">
               <img src={photo} alt="Hoja analizada" className="w-full h-64 object-contain" />
               <button
-                onClick={() => { setPhoto(null); setResult(null); }}
+                onClick={() => { setPhoto(null); setAiResult(null); setAiError(null); }}
                 className="absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {!result && !analyzing && (
+            {!aiResult && !aiError && !analyzing && (
               <button onClick={handleAnalyze} className="btn-harvest w-full">
                 <FlaskConical className="h-4 w-4" /> Analizar con IA
               </button>
@@ -363,21 +388,32 @@ function NewDiagnosisModal({ open, onClose, soilParams, onSave }: {
               <div className="text-center py-6">
                 <div className="inline-block h-10 w-10 rounded-full border-4 border-harvest-200 border-t-harvest-500 animate-spin mb-3" />
                 <p className="text-sm font-semibold text-earth-700">Analizando imagen...</p>
-                <p className="text-xs text-earth-500">Identificando patrones de plagas y enfermedades</p>
+                <p className="text-xs text-earth-500">AgroIA está revisando la fotografía con la guía local de café</p>
               </div>
             )}
 
-            {result && (
-              <div className="space-y-4 animate-scale-in">
-                <Alert type={result.result === 'sana' ? 'success' : 'warning'} title={DIAGNOSIS_INFO[result.result].label}>
-                  <p className="mt-1">{DIAGNOSIS_INFO[result.result].description}</p>
-                  <p className="mt-1 text-xs font-semibold">Confianza del análisis: {Math.round(result.confidence * 100)}%</p>
-                </Alert>
+            {aiError && (
+              <div className="rounded-2xl border border-clay-200 bg-clay-50 p-4 text-center">
+                <p className="text-sm font-bold text-clay-800">No se pudo completar el análisis</p>
+                <p className="mt-1 text-sm text-clay-700">{aiError}</p>
+                <button onClick={handleAnalyze} className="btn-primary mt-3">
+                  Reintentar
+                </button>
+                <a href={resolveDocPath('/docs/es/cafe/guia-cafe.json')} target="_blank" rel="noreferrer" className="mt-3 block text-xs font-semibold text-grove-600 hover:underline">
+                  Consultar la guía local de café →
+                </a>
+              </div>
+            )}
 
-                <div className="rounded-xl border border-earth-200 p-4 bg-earth-50">
-                  <p className="text-xs font-semibold text-earth-500 uppercase tracking-wide mb-1">Síntomas típicos</p>
-                  <p className="text-sm text-earth-700">{DIAGNOSIS_INFO[result.result].symptoms}</p>
+            {aiResult && (
+              <div className="space-y-4 animate-scale-in">
+                <div className="rounded-2xl border border-harvest-200 bg-harvest-50 p-4">
+                  <p className="text-xs font-bold uppercase tracking-wide text-harvest-700">Orientación de AgroIA sobre tu foto</p>
+                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-earth-800">{aiResult.text}</p>
                 </div>
+                <Alert type="info">
+                  Esto es una orientación, no un diagnóstico confirmado. Confirma con un técnico agrónomo, tu cooperativa o SENASA antes de aplicar cualquier producto.
+                </Alert>
 
                 <div>
                   <label className="label">Notas del agricultor (opcional)</label>
@@ -390,7 +426,7 @@ function NewDiagnosisModal({ open, onClose, soilParams, onSave }: {
                 </div>
 
                 <div className="flex gap-2">
-                  <button onClick={() => { setPhoto(null); setResult(null); }} className="btn-secondary flex-1">
+                  <button onClick={() => { setPhoto(null); setAiResult(null); setAiError(null); }} className="btn-secondary flex-1">
                     Descartar
                   </button>
                   <button onClick={handleSave} className="btn-primary flex-1">
