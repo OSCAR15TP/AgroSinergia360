@@ -13,12 +13,20 @@ export interface GuideSection {
   content: string;
 }
 
+export interface GuideSource {
+  titulo: string;
+  url: string;
+}
+
 export interface LocalGuide {
   id: string;
   module: string;
   title: string;
   summary: string;
   sections: GuideSection[];
+  region?: string;
+  estado?: string;
+  fuentes?: GuideSource[];
 }
 
 const STORAGE_KEY = 'agro360_local_guide_context';

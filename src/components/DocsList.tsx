@@ -1,6 +1,7 @@
-import { AlertCircle, BookOpenText, ChevronRight, FileText, Loader2, Sparkles } from 'lucide-react';
+import { AlertCircle, AlertTriangle, BookOpenText, ChevronRight, ExternalLink, FileText, Loader2, MapPin, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Modal } from '@/components/Modal';
+import { useI18n } from '@/lib/i18n';
 import {
   clearActiveGuide,
   fetchGuide,
@@ -12,6 +13,7 @@ import {
 } from '@/lib/localGuides';
 
 export function DocsList() {
+  const { t } = useI18n();
   const [guides, setGuides] = useState<LocalGuideMeta[]>([]);
   const [activeId, setActiveId] = useState<string | null>(() => getActiveGuide()?.id ?? null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -140,6 +142,18 @@ export function DocsList() {
       <Modal open={openGuide !== null} onClose={() => setOpenGuide(null)} title={openGuide?.title ?? ''} size="lg">
         {openGuide && (
           <div className="space-y-4">
+            {openGuide.region && (
+              <p className="flex items-center gap-1.5 text-sm font-semibold text-earth-700 dark:text-earth-200">
+                <MapPin className="h-4 w-4 shrink-0 text-grove-600" />
+                {openGuide.region}
+              </p>
+            )}
+            {openGuide.estado && (
+              <div role="status" className="flex items-start gap-2 rounded-2xl border border-harvest-300 bg-harvest-50 p-3 text-sm text-harvest-800">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span><span className="font-semibold">{t('docs.estado_badge')}:</span> {openGuide.estado}</span>
+              </div>
+            )}
             <p className="text-sm text-earth-600">{openGuide.summary}</p>
             {openGuide.sections.map((section) => (
               <section key={section.title} className="rounded-2xl border border-earth-200 p-4">
@@ -147,6 +161,26 @@ export function DocsList() {
                 <p className="mt-1 text-sm leading-relaxed text-earth-700">{section.content}</p>
               </section>
             ))}
+            {openGuide.fuentes && openGuide.fuentes.length > 0 && (
+              <section className="rounded-2xl border border-earth-200 p-4">
+                <h4 className="text-sm font-bold text-earth-900">{t('docs.sources')}</h4>
+                <ul className="mt-2 space-y-1.5">
+                  {openGuide.fuentes.map((fuente) => (
+                    <li key={fuente.url} className="text-sm">
+                      <a
+                        href={fuente.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-start gap-1 text-grove-700 hover:text-grove-800 hover:underline dark:text-grove-400"
+                      >
+                        <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                        {fuente.titulo}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             <button
               onClick={() => {
                 saveActiveGuide(openGuide);

@@ -134,6 +134,11 @@ const es: Dict = {
   'ai.image_diag': 'Diagnóstico por imagen',
   'ai.image_diag_desc': 'Sube una fotografía del cultivo para obtener una orientación inicial sobre su estado.',
   'ai.no_saved': 'No hay conversaciones guardadas aún.',
+
+  // Docs
+  'docs.region': 'Región',
+  'docs.estado_badge': 'Borrador pendiente de validación técnica',
+  'docs.sources': 'Fuentes',
 };
 
 const en: Dict = {
@@ -260,6 +265,11 @@ const en: Dict = {
   'ai.image_diag': 'Image diagnosis',
   'ai.image_diag_desc': 'Upload a photo of your crop to get an initial assessment of its condition.',
   'ai.no_saved': 'No saved conversations yet.',
+
+  // Docs
+  'docs.region': 'Region',
+  'docs.estado_badge': 'Draft pending technical validation',
+  'docs.sources': 'Sources',
 };
 
 const pt: Dict = {
@@ -386,6 +396,11 @@ const pt: Dict = {
   'ai.image_diag': 'Diagnóstico por imagem',
   'ai.image_diag_desc': 'Envie uma foto da cultura para obter uma avaliação inicial do seu estado.',
   'ai.no_saved': 'Nenhuma conversa salva ainda.',
+
+  // Docs
+  'docs.region': 'Região',
+  'docs.estado_badge': 'Rascunho pendente de validação técnica',
+  'docs.sources': 'Fontes',
 };
 
 const dicts: Record<Lang, Dict> = { es, en, pt };
