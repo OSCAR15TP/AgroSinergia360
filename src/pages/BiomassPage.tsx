@@ -4,6 +4,7 @@ import {
   Recycle, Coffee, Wheat, Minus, Plus, Sprout, Coins, Hand,
   Thermometer, CalendarDays, ArrowDown, CheckCircle2, AlertTriangle, Bed,
 } from 'lucide-react';
+import type { CacaoHarvest } from '@/types';
 
 interface BiomassPageProps {
   data: AppData;
@@ -13,6 +14,8 @@ type Region = 'costa' | 'sierra' | 'selva';
 
 const COFFEE_PULP_KG_PER_HA = 2000;
 const HUSK_KG_PER_RICE_SACK = 10;
+// La cáscara (vaina) de cacao ronda el 10% del peso del grano seco.
+const CACAO_HUSK_PER_DRY_KG = 0.1;
 const COMPOST_YIELD = 0.5;
 const SACK_KG = 50;
 const WHEELBARROW_KG = 60;
@@ -40,9 +43,9 @@ const REGION_INFO: Record<Region, { label: string; days: string; turn: string; t
   },
 };
 
-function calculate(coffeeHa: number, riceSacks: number) {
+function calculate(coffeeHa: number, riceSacks: number, cacaoHusk: number) {
   const pulp = coffeeHa * COFFEE_PULP_KG_PER_HA;
-  const husk = riceSacks * HUSK_KG_PER_RICE_SACK;
+  const husk = riceSacks * HUSK_KG_PER_RICE_SACK + cacaoHusk;
 
   const totalMix = pulp + husk;
   const compostKg = totalMix * COMPOST_YIELD;
@@ -51,7 +54,7 @@ function calculate(coffeeHa: number, riceSacks: number) {
   const parts = Math.max(pulp / RATIO.pulp, husk / RATIO.husk);
   const missing = [
     { name: 'pulpa de café', substitute: 'hierba verde picada, cáscaras de plátano o restos de cocina', kg: parts * RATIO.pulp - pulp },
-    { name: 'cascarilla de arroz', substitute: 'hojas secas, paja, rastrojo de maíz o aserrín', kg: parts * RATIO.husk - husk },
+    { name: 'material seco (cascarilla de arroz o cáscara de cacao)', substitute: 'hojas secas, paja, rastrojo de maíz o aserrín', kg: parts * RATIO.husk - husk },
   ].filter(m => m.kg >= SACK_KG);
 
   return {
@@ -70,9 +73,17 @@ export function BiomassPage({ data }: BiomassPageProps) {
   const [riceSacks, setRiceSacks] = useState(40);
   const [region, setRegion] = useState<Region>('sierra');
 
-  const r = calculate(coffeeHa, riceSacks);
+  const cacaoDryKg = data.cacaoHarvests.reduce((sum: number, h: CacaoHarvest) => sum + h.dryKg, 0);
+  const cacaoHusk = Math.round(cacaoDryKg * CACAO_HUSK_PER_DRY_KG);
+
+  const r = calculate(coffeeHa, riceSacks, cacaoHusk);
   const info = REGION_INFO[region];
-  const hasAny = coffeeHa > 0 || riceSacks > 0;
+  const hasAny = coffeeHa > 0 || riceSacks > 0 || cacaoHusk > 0;
+  const huskName = riceSacks > 0 && cacaoHusk > 0
+    ? 'Cascarilla de arroz y cáscara de cacao'
+    : cacaoHusk > 0
+      ? 'Cáscara de cacao'
+      : 'Cascarilla de arroz';
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -86,7 +97,7 @@ export function BiomassPage({ data }: BiomassPageProps) {
         </div>
       </header>
 
-      <CycleCard />
+      <CycleCard withCacao={cacaoHusk > 0} />
 
       <section className="card p-5" aria-labelledby="inputs-title">
         <h2 id="inputs-title" className="text-sm font-bold text-earth-800 mb-1">1. Cuéntanos de tu finca</h2>
@@ -95,6 +106,23 @@ export function BiomassPage({ data }: BiomassPageProps) {
         <div className="grid gap-3 sm:grid-cols-2">
           <Stepper icon={<Coffee className="h-5 w-5" />} label="Café" hint="hectáreas" value={coffeeHa} onChange={setCoffeeHa} step={0.5} />
           <Stepper icon={<Wheat className="h-5 w-5" />} label="Arroz cosechado" hint="sacos de 50 kg" value={riceSacks} onChange={setRiceSacks} step={5} />
+        </div>
+
+        <div className="mt-3 rounded-xl border border-earth-200 bg-earth-50 p-3 flex gap-3">
+          <Sprout className="h-5 w-5 text-grove-600 flex-shrink-0 mt-0.5" />
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-earth-800">Cacao</p>
+            {cacaoDryKg > 0 ? (
+              <p className="text-xs text-earth-500 leading-relaxed">
+                De tus cosechas registradas tienes <strong className="text-earth-700">{cacaoDryKg.toLocaleString('es-PE')} kg de cacao seco</strong>,
+                que dejan aprox. <strong className="text-earth-700">{cacaoHusk.toLocaleString('es-PE')} kg de cáscara</strong> para la pila.
+              </p>
+            ) : (
+              <p className="text-xs text-earth-500 leading-relaxed">
+                Si registras cosechas en el módulo de Cacao, su cáscara se suma aquí automáticamente a la receta.
+              </p>
+            )}
+          </div>
         </div>
 
         <fieldset className="mt-4">
@@ -126,7 +154,7 @@ export function BiomassPage({ data }: BiomassPageProps) {
           <div className="rounded-xl bg-harvest-50 border border-harvest-200 p-4 flex gap-3">
             <AlertTriangle className="h-5 w-5 text-harvest-600 flex-shrink-0" />
             <p className="text-sm text-earth-700">
-              Pon cuántas hectáreas de café o sacos de arroz tienes para calcular tu abono.
+              Pon cuántas hectáreas de café o sacos de arroz tienes, o registra cosechas de cacao, para calcular tu abono.
             </p>
           </div>
         ) : (
@@ -152,7 +180,7 @@ export function BiomassPage({ data }: BiomassPageProps) {
             <p className="text-xs font-semibold text-earth-700 mb-2">Mezcla así: por cada 3 carretillas</p>
             <ul className="space-y-2">
               <Ingredient icon={<Coffee className="h-5 w-5" />} parts={2} name="Pulpa de café" role="Da potasio y alimenta a los microbios" kg={r.pulp} />
-              <Ingredient icon={<Wheat className="h-5 w-5" />} parts={1} name="Cascarilla de arroz" role="Deja pasar el aire y quita el exceso de agua" kg={r.husk} />
+              <Ingredient icon={<Wheat className="h-5 w-5" />} parts={1} name={huskName} role="Deja pasar el aire y quita el exceso de agua" kg={r.husk} />
             </ul>
             <p className="mt-2 text-[11px] text-earth-500">A la derecha: lo que tu finca produce de cada residuo.</p>
 
@@ -214,27 +242,30 @@ export function BiomassPage({ data }: BiomassPageProps) {
         <h2 id="use-title" className="text-sm font-bold text-earth-800 mb-3">4. Dónde usar tu abono</h2>
         <ul className="space-y-2 text-sm text-earth-700">
           <UseItem>Café: 2 a 3 kg por planta al inicio de lluvias, alrededor del tallo sin tocarlo.</UseItem>
+          <UseItem>Cacao: 1 a 2 kg por árbol al inicio de lluvias, alrededor del tallo sin tocarlo.</UseItem>
           <UseItem>Arroz: 2 a 3 toneladas por hectárea antes de preparar el terreno.</UseItem>
         </ul>
         <p className="mt-4 text-[11px] text-earth-400 leading-relaxed">
           Los cálculos son aproximados: {COFFEE_PULP_KG_PER_HA.toLocaleString('es-PE')} kg de pulpa por hectárea de café en cosecha,
-          {' '}{HUSK_KG_PER_RICE_SACK} kg de cascarilla por saco de arroz y S/ {COMPOST_PRICE_PER_SACK} por saco de abono comprado.
+          {' '}{HUSK_KG_PER_RICE_SACK} kg de cascarilla por saco de arroz,{' '}
+          {(CACAO_HUSK_PER_DRY_KG * 100).toLocaleString('es-PE')} g de cáscara por cada kg de cacao seco y S/ {COMPOST_PRICE_PER_SACK} por saco de abono comprado.
         </p>
       </section>
     </div>
   );
 }
 
-function CycleCard() {
+function CycleCard({ withCacao }: { withCacao: boolean }) {
   return (
     <section className="card p-5" aria-label="Cómo funciona el ciclo">
       <p className="text-sm text-earth-700 leading-relaxed mb-4">
         Lo que antes botabas o se pudría en un rincón, juntos se convierten en abono.
         El abono vuelve a tus plantas y pastos, y el ciclo empieza de nuevo.
       </p>
-      <div className="grid grid-cols-2 gap-2 text-center">
+      <div className={`grid gap-2 text-center ${withCacao ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2'}`}>
         <CycleSource icon={<Coffee className="h-5 w-5" />} label="Pulpa de café" />
         <CycleSource icon={<Wheat className="h-5 w-5" />} label="Cascarilla de arroz" />
+        {withCacao && <CycleSource icon={<Sprout className="h-5 w-5" />} label="Cáscara de cacao" />}
       </div>
       <div className="flex justify-center py-2 text-earth-400">
         <ArrowDown className="h-5 w-5" aria-hidden="true" />

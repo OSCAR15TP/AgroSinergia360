@@ -79,6 +79,30 @@ export function EconomicsPage({ data, update }: EconomicsPageProps) {
         <p className="absolute bottom-4 left-4 text-lg font-bold text-white drop-shadow-sm">Decisiones con visión de negocio</p>
       </div>
 
+      {/* What this module does */}
+      <section className="card p-5" aria-label="Cómo funciona este módulo">
+        <p className="text-sm text-earth-700 leading-relaxed">
+          Aquí registras cada cosecha con su <strong>área</strong>, los <strong>kilos producidos</strong>, el
+          {' '}<strong>precio por kilo</strong>, la <strong>merma</strong> y tus <strong>costos</strong> (plantas,
+          fertilizantes, mano de obra, transporte y otros). Con eso la app calcula automáticamente tu
+          {' '}<strong>ganancia neta</strong>, el <strong>margen</strong>, el <strong>costo por kilo</strong> y el
+          {' '}<strong>punto de equilibrio</strong>: los kilos que necesitas vender solo para cubrir costos.
+        </p>
+        <div className="mt-3 rounded-xl bg-earth-50 border border-earth-200 p-3">
+          <p className="text-xs font-semibold text-earth-800 mb-1">Cómo se calcula</p>
+          <ul className="text-xs text-earth-600 leading-relaxed space-y-1">
+            <li>· Producción usable = kilos cosechados − merma.</li>
+            <li>· Ingreso bruto = producción usable × precio por kilo.</li>
+            <li>· Ganancia neta = ingreso bruto − costos totales.</li>
+            <li>· Punto de equilibrio = costos totales ÷ precio por kilo.</li>
+          </ul>
+        </div>
+        <p className="mt-3 text-xs text-earth-500 leading-relaxed">
+          Todo se guarda en tu finca y funciona sin internet. Usa un análisis por cada cosecha para comparar
+          lotes, campañas y decidir con números, no a ojo.
+        </p>
+      </section>
+
       {/* Summary cards */}
       {records.length > 0 && (
         <div className="grid grid-cols-3 gap-3">
