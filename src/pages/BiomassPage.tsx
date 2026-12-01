@@ -4,7 +4,6 @@ import {
   Recycle, Coffee, Wheat, Minus, Plus, Sprout, Coins, Hand,
   Thermometer, CalendarDays, ArrowDown, CheckCircle2, AlertTriangle, Bed,
 } from 'lucide-react';
-import type { CacaoHarvest } from '@/types';
 
 interface BiomassPageProps {
   data: AppData;
@@ -14,7 +13,6 @@ type Region = 'costa' | 'sierra' | 'selva';
 
 const COFFEE_PULP_KG_PER_HA = 2000;
 const HUSK_KG_PER_RICE_SACK = 10;
-// La cáscara (vaina) de cacao ronda el 10% del peso del grano seco.
 const CACAO_HUSK_PER_DRY_KG = 0.1;
 const COMPOST_YIELD = 0.5;
 const SACK_KG = 50;
@@ -71,9 +69,8 @@ const kgToWheelbarrows = (kg: number) => Math.round(kg / WHEELBARROW_KG);
 export function BiomassPage({ data }: BiomassPageProps) {
   const [coffeeHa, setCoffeeHa] = useState(2);
   const [riceSacks, setRiceSacks] = useState(40);
+  const [cacaoDryKg, setCacaoDryKg] = useState(() => data.cacaoHarvests.reduce((sum, harvest) => sum + harvest.dryKg, 0));
   const [region, setRegion] = useState<Region>('sierra');
-
-  const cacaoDryKg = data.cacaoHarvests.reduce((sum: number, h: CacaoHarvest) => sum + h.dryKg, 0);
   const cacaoHusk = Math.round(cacaoDryKg * CACAO_HUSK_PER_DRY_KG);
 
   const r = calculate(coffeeHa, riceSacks, cacaoHusk);
@@ -106,23 +103,7 @@ export function BiomassPage({ data }: BiomassPageProps) {
         <div className="grid gap-3 sm:grid-cols-2">
           <Stepper icon={<Coffee className="h-5 w-5" />} label="Café" hint="hectáreas" value={coffeeHa} onChange={setCoffeeHa} step={0.5} />
           <Stepper icon={<Wheat className="h-5 w-5" />} label="Arroz cosechado" hint="sacos de 50 kg" value={riceSacks} onChange={setRiceSacks} step={5} />
-        </div>
-
-        <div className="mt-3 rounded-xl border border-earth-200 bg-earth-50 p-3 flex gap-3">
-          <Sprout className="h-5 w-5 text-grove-600 flex-shrink-0 mt-0.5" />
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-earth-800">Cacao</p>
-            {cacaoDryKg > 0 ? (
-              <p className="text-xs text-earth-500 leading-relaxed">
-                De tus cosechas registradas tienes <strong className="text-earth-700">{cacaoDryKg.toLocaleString('es-PE')} kg de cacao seco</strong>,
-                que dejan aprox. <strong className="text-earth-700">{cacaoHusk.toLocaleString('es-PE')} kg de cáscara</strong> para la pila.
-              </p>
-            ) : (
-              <p className="text-xs text-earth-500 leading-relaxed">
-                Si registras cosechas en el módulo de Cacao, su cáscara se suma aquí automáticamente a la receta.
-              </p>
-            )}
-          </div>
+          <Stepper icon={<Sprout className="h-5 w-5" />} label="Cacao cosechado" hint="kg secos" value={cacaoDryKg} onChange={setCacaoDryKg} step={10} />
         </div>
 
         <fieldset className="mt-4">
