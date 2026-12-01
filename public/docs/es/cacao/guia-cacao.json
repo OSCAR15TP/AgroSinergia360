@@ -2,37 +2,239 @@
   "id": "cacao",
   "module": "cacao",
   "title": "Guía de Cacao",
-  "summary": "Manejo del cacaotal: monilia, escoba de bruja, sombra, podas, fertilización y cosecha.",
+  "summary": "Cacao en San Martín, Perú: monilia, escoba de bruja, mazorca negra, mazorquero, mal del machete; además sombra, podas, fertilización y cosecha.",
   "sections": [
     {
       "title": "Monilia",
-      "keywords": ["monilia", "moniliasis", "mazorca", "mancha", "pudricion", "hongo", "deformacion"],
-      "content": "Mancha chocolate o deformación en mazorcas jóvenes. Favorecida por lluvia prolongada y humedad alta. Umbral: 5% de mazorcas afectadas. Retirar mazorcas enfermas cada 7-10 días, mejorar drenaje y poda para ventilación. Aplicar fungicida cúprico solo si supera el umbral."
+      "keywords": [
+        "monilia",
+        "moniliasis",
+        "mazorca",
+        "mancha",
+        "pudricion",
+        "hongo",
+        "deformacion"
+      ],
+      "content": "Mancha chocolate o deformación en mazorcas jóvenes. Favorecida por lluvia prolongada y humedad alta. Umbral: 5% de mazorcas afectadas. Retirar mazorcas enfermas cada 7-10 días, mejorar drenaje y poda para ventilación. Aplicar fungicida cúprico solo si supera el umbral.",
+      "fuente_pendiente": true
     },
     {
       "title": "Escoba de bruja",
-      "keywords": ["escoba", "bruja", "crinipellis", "moniliophthora", "brote", "deforme", "ramo"],
-      "content": "Brotes deformes en forma de escoba y flores hinchadas. Prolifera con humedad >85%. Poda sanitaria de escobas cada 15 días, enterrarlas o quemarlas. Mejorar ventilación regulando sombra. Variedades resistentes: CCN-51, ICS-95, TSH-565."
+      "keywords": [
+        "escoba",
+        "bruja",
+        "crinipellis",
+        "moniliophthora",
+        "brote",
+        "deforme",
+        "ramo"
+      ],
+      "content": "Brotes deformes en forma de escoba y flores hinchadas. Prolifera con humedad >85%. Poda sanitaria de escobas cada 15 días, enterrarlas o quemarlas. Mejorar ventilación regulando sombra. Variedades resistentes: CCN-51, ICS-95, TSH-565.",
+      "fuente_pendiente": true
     },
     {
       "title": "Sombra y manejo",
-      "keywords": ["sombra", "guabo", "madera", "platano", "companero", "arbol", "regulacion"],
-      "content": "Sombra ideal 30-50% con guabo, plátano o maderables. Exceso de sombra aumenta monilia y escoba de bruja. Podar árboles de sombra 2 veces al año (inicio y fin de lluvias) para mantener ventilación. El plátano da sombra temporal los primeros 3 años."
+      "keywords": [
+        "sombra",
+        "guabo",
+        "madera",
+        "platano",
+        "companero",
+        "arbol",
+        "regulacion"
+      ],
+      "content": "Sombra ideal 30-50% con guabo, plátano o maderables. Exceso de sombra aumenta monilia y escoba de bruja. Podar árboles de sombra 2 veces al año (inicio y fin de lluvias) para mantener ventilación. El plátano da sombra temporal los primeros 3 años.",
+      "fuente_pendiente": true
     },
     {
       "title": "Podas",
-      "keywords": ["poda", "poda sanitaria", "poda formacion", "poda produccion", "ramas", "chupones"],
-      "content": "Poda de formación: eliminar chupones y ramas bajas los primeros 3 años. Poda sanitaria: retirar escobas y ramas enfermas cada 15-30 días. Poda de producción: después de la cosecha principal, eliminar ramas improductivas y mantener el árbol a 3-4 m de altura."
+      "keywords": [
+        "poda",
+        "poda sanitaria",
+        "poda formacion",
+        "poda produccion",
+        "ramas",
+        "chupones"
+      ],
+      "content": "Poda de formación: eliminar chupones y ramas bajas los primeros 3 años. Poda sanitaria: retirar escobas y ramas enfermas cada 15-30 días. Poda de producción: después de la cosecha principal, eliminar ramas improductivas y mantener el árbol a 3-4 m de altura.",
+      "fuente_pendiente": true
     },
     {
       "title": "Fertilización",
-      "keywords": ["fertilizacion", "fertilizante", "abono", "compost", "npk", "nutricion", "materia organica"],
-      "content": "Referencia anual por árbol: N 60-80 g, P2O5 30-40 g, K2O 80-100 g. Fraccionar en 2-3 aplicaciones al inicio de lluvias. Aplicar 2-4 kg de compost por árbol al año. Mantener materia orgánica del suelo por encima de 3%."
+      "keywords": [
+        "fertilizacion",
+        "fertilizante",
+        "abono",
+        "compost",
+        "npk",
+        "nutricion",
+        "materia organica"
+      ],
+      "content": "Referencia anual por árbol: N 60-80 g, P2O5 30-40 g, K2O 80-100 g. Fraccionar en 2-3 aplicaciones al inicio de lluvias. Aplicar 2-4 kg de compost por árbol al año. Mantener materia orgánica del suelo por encima de 3%.",
+      "fuente_pendiente": true
     },
     {
       "title": "Cosecha y poscosecha",
-      "keywords": ["cosecha", "cosecha sanitaria", "fermentacion", "secado", "baba", "fermentado", "calidad", "rendimiento"],
-      "content": "Cosechar mazorcas maduras cada 15-20 días, no dejar mazorcas sobremaduras en el árbol. Desgranar, fermentar 5-7 días en cajones, secar hasta 7-8% de humedad. La cosecha sanitaria (retirar mazorcas enfermas) reduce la monilia hasta 40%."
+      "keywords": [
+        "cosecha",
+        "cosecha sanitaria",
+        "fermentacion",
+        "secado",
+        "baba",
+        "fermentado",
+        "calidad",
+        "rendimiento"
+      ],
+      "content": "Cosechar mazorcas maduras cada 15-20 días, no dejar mazorcas sobremaduras en el árbol. Desgranar, fermentar 5-7 días en cajones, secar hasta 7-8% de humedad. La cosecha sanitaria (retirar mazorcas enfermas) reduce la monilia hasta 40%.",
+      "fuente_pendiente": true
+    },
+    {
+      "title": "Mazorca negra o pudrición parda (Phytophthora)",
+      "keywords": [
+        "mazorca negra",
+        "pudricion parda",
+        "phytophthora",
+        "phytophthora palmivora",
+        "mancha marron",
+        "mazorca podrida",
+        "fitoftora"
+      ],
+      "content": "Es una de las tres enfermedades más importantes del cacao en San Martín, junto con la monilia y la escoba de bruja. En la mazorca aparece una mancha marrón oscura (color chocolate) que crece rápido y puede cubrir todo el fruto hasta pudrirlo. Se favorece con humedad alta y lluvias frecuentes. Manejo: cosechar con frecuencia y sacar de la parcela las mazorcas enfermas, regular la sombra, podar para dar ventilación y mantener buen drenaje. Confirma con un técnico, porque se parece a la monilia. Fuente: ICT y UNSM, clones de cacao frente a monilia en Tarapoto; UNSM, tesis sobre enfermedades del cacao en Mariscal Cáceres (2023). Las fuentes confirman la enfermedad en la zona; la descripción de la mancha es técnica general y debe validarse con un técnico.",
+      "fuentes_ids": [
+        "cacao-ict",
+        "cacao-unsm"
+      ]
+    },
+    {
+      "title": "Monilia: manejo integrado recomendado por el INIA",
+      "keywords": [
+        "monilia",
+        "moniliasis",
+        "moniliophthora roreri",
+        "esporulacion",
+        "mazorcas esporuladas",
+        "poda coronal",
+        "potasio",
+        "remocion",
+        "tijeras desinfectadas"
+      ],
+      "content": "El INIA señala que la monilia infecta la mazorca en distintas etapas y que la fase más peligrosa es la esporulación, en mazorcas de unos 7 meses, cuando coincide con la cosecha. La favorecen temperaturas sobre 25 °C, humedad relativa sobre 85 % y vientos fuertes. Manejo integrado en tres partes: (1) poda de rehabilitación y de equilibrio de la planta; (2) fertilización con potasio según el análisis de suelo, repartida entre la floración y el desarrollo de las mazorcas; (3) retiro oportuno de las mazorcas con esporulación durante la cosecha, con tijeras desinfectadas y bolsas, llevándolas con cuidado a la compostera para no dispersar la enfermedad. Fuente: INIA, Manejo integrado de la moniliasis en cacao nativo (2011).",
+      "fuentes_ids": [
+        "cacao-inia"
+      ]
+    },
+    {
+      "title": "Cómo distinguir problemas en mazorcas y brotes",
+      "keywords": [
+        "distinguir",
+        "diferencia",
+        "monilia o mazorca negra",
+        "mancha en mazorca",
+        "foto de mazorca",
+        "escoba de bruja",
+        "cojin floral",
+        "mazorquero"
+      ],
+      "content": "Pide fotos de la mazorca entera, del lado afectado y del sano, y del brote o cojín floral. Mancha color chocolate o deformación en mazorca joven, con posible esporulación: monilia. Mancha marrón oscura que se extiende rápido y pudre el fruto: mazorca negra. Brotes en forma de escoba, flores hinchadas o frutos deformes en el cojín floral: escoba de bruja. Orificio de salida o exudación acuosa en el fruto: daño de polilla (mazorquero). Las señales se parecen y varias causas pueden coincidir en una misma mazorca; confirma con un técnico. Fuente: INIA, Manejo integrado de la moniliasis en cacao nativo (2011); ICT y UNSM, clones de cacao frente a monilia en Tarapoto; Revista Investigación Agraria (2025), polilla del cacao.",
+      "fuentes_ids": [
+        "cacao-inia",
+        "cacao-ict",
+        "cacao-reina"
+      ]
+    },
+    {
+      "title": "Mazorquero o polilla de frutos verdes (Carmenta foraseminis)",
+      "keywords": [
+        "mazorquero",
+        "polilla",
+        "carmenta",
+        "polilla del cacao",
+        "orificio",
+        "exudacion",
+        "gusano en mazorca"
+      ],
+      "content": "Una revisión técnica reciente en el Perú la describe como la plaga más dañina entre las que afectan la producción y la calidad del cacao. La larva ataca la mazorca y deja un orificio de salida o exudación acuosa. Manejo general: revisar las mazorcas con frecuencia, retirar las dañadas y consultar a un técnico o a SENASA para el manejo de la plaga en tu zona. Fuente: Revista Investigación Agraria (2025), polilla del cacao.",
+      "fuentes_ids": [
+        "cacao-reina"
+      ]
+    },
+    {
+      "title": "Mal del machete y antracnosis",
+      "keywords": [
+        "mal del machete",
+        "ceratocystis",
+        "antracnosis cacao",
+        "marchitez",
+        "ramas secas",
+        "muerte de plantas"
+      ],
+      "content": "Una tesis de la Universidad Nacional de San Martín sobre la provincia de Mariscal Cáceres menciona, además de monilia, escoba de bruja y pudrición parda, la antracnosis y el mal del machete como enfermedades del cacao de la zona. El mal del machete suele verse como marchitez repentina de ramas o de la planta, con manchas oscuras en la madera bajo la corteza. Desinfecta las herramientas entre plantas y avisa a un técnico o a SENASA ante la sospecha. Esta guía no tiene aún una ficha detallada para estas dos enfermedades. Fuente: UNSM, tesis sobre enfermedades del cacao en Mariscal Cáceres (2023). La descripción del mal del machete es técnica general y debe validarse con un técnico.",
+      "fuentes_ids": [
+        "cacao-unsm"
+      ]
+    },
+    {
+      "title": "Condiciones de riesgo en San Martín",
+      "keywords": [
+        "san martin",
+        "selva norte",
+        "lluvias",
+        "humedad",
+        "senamhi",
+        "monitoreo",
+        "ccn 51"
+      ],
+      "content": "Los boletines del SENAMHI para cacao en San Martín monitorean localidades como Campanilla, Pachiza, Pilluana, Huayabamba y Chazuta, y advierten que con lluvias y humedad altas puede aumentar la monilia y otras enfermedades, sobre todo en parcelas con manejo agronómico deficiente. Recomendación: revisar las mazorcas con frecuencia, mantener podas y sombra adecuadas y seguir los avisos del SENAMHI. Fuente: SENAMHI, boletín agrometeorológico del cacao.",
+      "fuentes_ids": [
+        "cacao-senamhi"
+      ]
     }
-  ]
+  ],
+  "region": "Perú, región San Martín (Alto Mayo y Moyobamba)",
+  "estado": "Borrador técnico para validar con un técnico agrónomo (INIA, SENASA o cooperativa) antes de usarlo con agricultores. Es orientación general y no reemplaza el diagnóstico de un especialista.",
+  "fuentes": [
+    {
+      "id": "cacao-inia",
+      "titulo": "Manejo integrado de la moniliasis en plantaciones de cacao nativo (Plegable N.° 11)",
+      "institucion": "INIA, Sub Estación Experimental Agraria Pichanaki",
+      "anio": 2011,
+      "url": "https://pgc-snia.inia.gob.pe:8443/jspui/bitstream/inia/550/1/Trip-Plantaciones_Cacao_nativo.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cacao-unsm",
+      "titulo": "Control de enfermedades del cacao en la provincia de Mariscal de Cáceres, San Martín",
+      "institucion": "Universidad Nacional de San Martín",
+      "anio": 2023,
+      "url": "https://repositorioslatinoamericanos.uchile.cl/handle/2250/9385772",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cacao-ict",
+      "titulo": "Comportamiento de los clones de cacao de la colección del ICT frente a Moniliophthora roreri en Tarapoto",
+      "institucion": "Instituto de Cultivos Tropicales y UNSM",
+      "url": "https://www.icco.org/wp-content/uploads/T3.149.-COMPORTAMIENTO-DE-LOS-CLONES-DE-CACAO-DE-LA-COLECCION-DEL-ICT-FRENTE-A-MONILIOPHTHORA-RORERI-EN-TARAPOTO-PERU.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cacao-reina",
+      "titulo": "Polilla del cacao Carmenta foraseminis",
+      "institucion": "Revista Investigación Agraria (UNHEVAL)",
+      "anio": 2025,
+      "url": "https://revistas.unheval.edu.pe/index.php/reina/article/download/2417/2288/12559",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cacao-senamhi",
+      "titulo": "Boletín agrometeorológico del cacao (San Martín)",
+      "institucion": "SENAMHI (Perú)",
+      "url": "https://www.senamhi.gob.pe/load/file/02953SENA-172.pdf",
+      "consultado": "diciembre de 2026"
+    }
+  ],
+  "revisar_con_tecnico": [
+    "Descripción de los síntomas de la mazorca negra (descripción general).",
+    "Descripción del mal del machete (descripción general; su presencia en Mariscal Cáceres viene de la tesis UNSM)."
+  ],
+  "nota_fuentes": "Las secciones marcadas con fuente_pendiente no tienen fuente documentada todavía y deben verificarse con un técnico o con una fuente oficial antes de darlas por confiables."
 }

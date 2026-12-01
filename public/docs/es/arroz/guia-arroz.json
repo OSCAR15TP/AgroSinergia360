@@ -2,32 +2,254 @@
   "id": "arroz",
   "module": "arroz",
   "title": "Guía de Arroz",
-  "summary": "Sistema SIPAS, riego por fases, arroz rojo, fertilización y manejo del lote.",
+  "summary": "Arroz en San Martín, Perú: SIPAS, riego, arroz rojo, zinc, y enfermedades como quemado, mancha carmelita, añublo de la vaina, añublo bacteriano y manchado del grano.",
   "sections": [
     {
       "title": "Sistema SIPAS",
-      "keywords": ["sipas", "rotacion", "pastura", "brachiaria", "ciclo"],
-      "content": "Un año de arroz seguido de 2-3 años de pastura (Brachiaria). Reduce hasta 70% el uso de herbicidas, rompe el ciclo de malezas, mejora la estructura del suelo y deja el terreno listo para el siguiente ciclo de arroz."
+      "keywords": [
+        "sipas",
+        "rotacion",
+        "pastura",
+        "brachiaria",
+        "ciclo"
+      ],
+      "content": "Un año de arroz seguido de 2-3 años de pastura (Brachiaria). Reduce hasta 70% el uso de herbicidas, rompe el ciclo de malezas, mejora la estructura del suelo y deja el terreno listo para el siguiente ciclo de arroz.",
+      "fuente_pendiente": true
     },
     {
       "title": "Riego por fases",
-      "keywords": ["riego", "agua", "lamina", "inundacion", "humedad", "drenar"],
-      "content": "Germinación (0-15 días): suelo húmedo sin inundar. Macollamiento (15-45): lámina de 5-10 cm. Embuche (45-70): 10-15 cm. Floración (70-90): lámina constante de 10 cm, etapa crítica. Drenar 15 días antes de cosecha. El riego intermitente ahorra 20-30% de agua."
+      "keywords": [
+        "riego",
+        "agua",
+        "lamina",
+        "inundacion",
+        "humedad",
+        "drenar"
+      ],
+      "content": "Germinación (0-15 días): suelo húmedo sin inundar. Macollamiento (15-45): lámina de 5-10 cm. Embuche (45-70): 10-15 cm. Floración (70-90): lámina constante de 10 cm, etapa crítica. Drenar 15 días antes de cosecha. El riego intermitente ahorra 20-30% de agua.",
+      "fuente_pendiente": true
     },
     {
       "title": "Arroz rojo y malezas",
-      "keywords": ["arroz rojo", "maleza", "malezas", "herbicida", "semilla certificada"],
-      "content": "Usar semilla certificada, preparar el suelo con falsa siembra y rotar con pastura. La fase de pastura SIPAS agota el banco de semillas de arroz rojo en 2-3 años."
+      "keywords": [
+        "arroz rojo",
+        "maleza",
+        "malezas",
+        "herbicida",
+        "semilla certificada"
+      ],
+      "content": "Usar semilla certificada, preparar el suelo con falsa siembra y rotar con pastura. La fase de pastura SIPAS agota el banco de semillas de arroz rojo en 2-3 años.",
+      "fuente_pendiente": true
     },
     {
       "title": "Fertilización y zinc",
-      "keywords": ["fertilizacion", "nitrogeno", "urea", "zinc", "potasio", "nutricion", "abono"],
-      "content": "Referencia: N 100-150 kg/ha fraccionado en 3 aplicaciones (siembra, macollamiento, primordio floral). Zinc 5-10 kg/ha de sulfato de zinc si hay hojas con bandas cloróticas. Aplicar 2-3 t/ha de compost antes de la siembra."
+      "keywords": [
+        "fertilizacion",
+        "nitrogeno",
+        "urea",
+        "zinc",
+        "potasio",
+        "nutricion",
+        "abono"
+      ],
+      "content": "Referencia: N 100-150 kg/ha fraccionado en 3 aplicaciones (siembra, macollamiento, primordio floral). Zinc 5-10 kg/ha de sulfato de zinc si hay hojas con bandas cloróticas. Aplicar 2-3 t/ha de compost antes de la siembra.",
+      "fuente_pendiente": true
     },
     {
       "title": "Rendimiento y cosecha",
-      "keywords": ["rendimiento", "cosecha", "toneladas", "humedad grano", "paddy"],
-      "content": "Rendimiento esperado: 4-8 t/ha de paddy con buen riego y manejo. Cosechar con 20-24% de humedad del grano y secar hasta 13-14% para almacenamiento. La paja se incorpora o se usa en compost; no quemar."
+      "keywords": [
+        "rendimiento",
+        "cosecha",
+        "toneladas",
+        "humedad grano",
+        "paddy"
+      ],
+      "content": "Rendimiento esperado: 4-8 t/ha de paddy con buen riego y manejo. Cosechar con 20-24% de humedad del grano y secar hasta 13-14% para almacenamiento. La paja se incorpora o se usa en compost; no quemar.",
+      "fuente_pendiente": true
+    },
+    {
+      "title": "Quemado o piricularia (Pyricularia grisea)",
+      "keywords": [
+        "quemado",
+        "piricularia",
+        "pyricularia",
+        "pyricularia grisea",
+        "manchas en hojas",
+        "mancha en forma de rombo",
+        "cuello de la panicula",
+        "panicula blanca"
+      ],
+      "content": "Es una de las principales enfermedades del arroz en San Martín. En la hoja forma manchas en forma de huso o rombo con el centro grisáceo y el borde marrón, que pueden unirse y secar la hoja; también puede atacar el nudo y el cuello de la panícula. La favorecen la siembra intensiva de una misma variedad y la fertilización inadecuada. Manejo: semilla certificada, fertilización equilibrada, alternar variedades y usar fungicidas solo con asesoría técnica y en el momento indicado según la etapa del cultivo. Fuente: UNSM, control de Pyricularia en el INIA San Martín. La descripción de las manchas es técnica general y debe validarse con un técnico.",
+      "fuentes_ids": [
+        "arroz-unsm-pyr"
+      ]
+    },
+    {
+      "title": "Mancha carmelita o parda (Bipolaris oryzae) y cercosporiosis",
+      "keywords": [
+        "mancha carmelita",
+        "mancha parda",
+        "helmintosporiosis",
+        "bipolaris",
+        "cercospora",
+        "manchas ovaladas",
+        "manchas marrones",
+        "hojas con manchas"
+      ],
+      "content": "También figuran entre las principales enfermedades del arroz en San Martín. Se ven como manchas ovaladas marrón oscuro, pequeñas y numerosas, en hojas y también en las glumas del grano. Suelen asociarse a plantas con estrés o con deficiencias de nutrición, y a semilla infectada. Manejo: semilla certificada, fertilización equilibrada y consulta técnica para decidir si hace falta fungicida. Fuente: UNSM, control de Pyricularia en el INIA San Martín; UNSM, enfermedades fungosas en semilla de arroz en el Bajo Mayo (2006). La descripción de las manchas es técnica general y debe validarse con un técnico.",
+      "fuentes_ids": [
+        "arroz-unsm-pyr",
+        "arroz-unsm-semilla"
+      ]
+    },
+    {
+      "title": "Añublo de la vaina (Rhizoctonia solani)",
+      "keywords": [
+        "anublo de la vaina",
+        "anublo",
+        "rhizoctonia",
+        "vaina",
+        "manchas en la vaina",
+        "tallo",
+        "alta densidad"
+      ],
+      "content": "Ataca la vaina de las hojas y el tallo. Es más severo en plantas que crecen en suelos con alto contenido de nitrógeno y fósforo, con alta densidad de plantas y con muchas malezas; el potasio tiende a reducir el daño. El hongo tiene muchos hospederos. Manejo: evitar sembrar muy denso, controlar las malezas, fertilizar de forma equilibrada y consultar a un técnico antes de aplicar fungicidas. Fuente: UNSM, enfermedades fungosas en semilla de arroz en el Bajo Mayo (2006).",
+      "fuentes_ids": [
+        "arroz-unsm-semilla"
+      ]
+    },
+    {
+      "title": "Pudrición de la vaina (Sarocladium oryzae)",
+      "keywords": [
+        "pudricion de la vaina",
+        "sarocladium",
+        "acrocylindrium",
+        "vaina podrida",
+        "pudricion de tallo"
+      ],
+      "content": "Es otra enfermedad reportada en arroz del Perú: la vaina y el tallo presentan manchas oscuras. Un estudio en el valle del Chira (Piura) encontró pérdidas de rendimiento de 18,6 % por pudrición de vaina y tallo. La semilla no certificada lleva mucho más de este hongo que la certificada: usa semilla certificada. Fuente: Manglar (2017), pudrición de vaina y tallo en el valle del Chira; UNSM, enfermedades fungosas en semilla de arroz en el Bajo Mayo (2006).",
+      "fuentes_ids": [
+        "arroz-manglar",
+        "arroz-unsm-semilla"
+      ]
+    },
+    {
+      "title": "Manchado del grano y falso carbón",
+      "keywords": [
+        "manchado del grano",
+        "grano manchado",
+        "falso carbon",
+        "vaneamiento",
+        "granos vanos",
+        "glumas",
+        "bolas verdes"
+      ],
+      "content": "El manchado del grano se ve como manchas ovaladas marrón oscuro o negras en las glumas; si el ataque es severo se mancha todo el grano. Si es temprano causa vaneamiento (granos vacíos) y si es tardío baja el peso y la calidad. Lo causa un complejo de hongos, y la semilla no certificada tiene mucha más incidencia. El falso carbón (Ustilaginoidea virens) aparece más en plantas con alta fertilidad: maneja bien la fertilización. Usa semilla certificada. Fuente: UNSM, enfermedades fungosas en semilla de arroz en el Bajo Mayo (2006).",
+      "fuentes_ids": [
+        "arroz-unsm-semilla"
+      ]
+    },
+    {
+      "title": "Añublo bacteriano de la panícula (Burkholderia glumae)",
+      "keywords": [
+        "anublo bacteriano",
+        "burkholderia",
+        "burkholderia glumae",
+        "panicula",
+        "raquis verde",
+        "grano vano",
+        "grano manchado",
+        "base del grano",
+        "senasa"
+      ],
+      "content": "Lo describe el SENASA: las panículas afectadas mantienen el raquis (el eje central) verde y hay granos vanos y granos manchados, con mancha en la base del grano; la hoja bandera no presenta síntomas. Los síntomas se ven desde unos tres días después de la floración hasta el grano lechoso o pastoso. Lo favorecen las altas temperaturas, sobre todo nocturnas (28 °C), la alta humedad relativa y las lluvias frecuentes. Manejo: usar solo semilla certificada y avisar al SENASA si sospechas de la enfermedad. Fuente: SENASA, añublo bacteriano de la panícula del arroz.",
+      "fuentes_ids": [
+        "arroz-senasa"
+      ]
+    },
+    {
+      "title": "Cómo distinguir problemas en el arroz",
+      "keywords": [
+        "distinguir",
+        "diferencia",
+        "identificar",
+        "hoja amarilla",
+        "manchas",
+        "enfermedad o deficiencia",
+        "foto de arroz",
+        "panicula"
+      ],
+      "content": "Una foto ayuda más si incluye una hoja de cerca, la planta completa y el lote, y si indicas la etapa (macollamiento, embuche, floración o cosecha) y el nivel de agua. Manchas en forma de huso con centro grisáceo: posible quemado. Manchas ovaladas marrón oscuro, pequeñas y numerosas: posible mancha carmelita. Bandas amarillas o cloróticas en la hoja: revisar deficiencia de zinc (ver fertilización). Raquis verde y granos vanos después de la floración: posible añublo bacteriano. Amarillamiento general con estrés de agua: revisar el riego. Varias causas se parecen; confirma con un técnico del INIA o del SENASA. Fuente: SENASA, añublo bacteriano de la panícula del arroz; UNSM, control de Pyricularia en el INIA San Martín.",
+      "fuentes_ids": [
+        "arroz-senasa",
+        "arroz-unsm-pyr"
+      ]
+    },
+    {
+      "title": "Siembra y condiciones en San Martín",
+      "keywords": [
+        "san martin",
+        "alto mayo",
+        "bajo mayo",
+        "huallaga central",
+        "variedades",
+        "capirona",
+        "bijao",
+        "semilla certificada",
+        "corese"
+      ],
+      "content": "Las zonas arroceras de riego de San Martín son Alto Mayo, Huallaga Central, Bajo Mayo y Alto Huallaga. Un estudio hecho en el INIA San Martín señala como factores de riesgo para las enfermedades la siembra intensiva de una misma variedad (por ejemplo Capirona, Alto Mayo, Moro INIA o Bijao), la fertilización inadecuada y el uso excesivo y sin control de fungicidas, que hace que los hongos se vuelvan resistentes. Recomendación: usar semilla certificada (CORESE-San Martín o INIA), alternar variedades y buscar asistencia técnica. Fuente: DRASAM, diagnóstico de la cadena de valor del arroz y maíz (2016); UNSM, control de Pyricularia en el INIA San Martín.",
+      "fuentes_ids": [
+        "arroz-drasam",
+        "arroz-unsm-pyr"
+      ]
     }
-  ]
+  ],
+  "region": "Perú, región San Martín (Alto Mayo y Moyobamba)",
+  "estado": "Borrador técnico para validar con un técnico agrónomo (INIA, SENASA o cooperativa) antes de usarlo con agricultores. Es orientación general y no reemplaza el diagnóstico de un especialista.",
+  "fuentes": [
+    {
+      "id": "arroz-unsm-semilla",
+      "titulo": "Evaluación de enfermedades fungosas y prueba de fungicidas en semilla de arroz en el Bajo Mayo",
+      "institucion": "Universidad Nacional de San Martín",
+      "anio": 2006,
+      "url": "https://core.ac.uk/download/287329695.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "arroz-unsm-pyr",
+      "titulo": "Control químico de Pyricularia grisea en arroz, Estación Experimental El Porvenir, INIA San Martín",
+      "institucion": "Universidad Nacional de San Martín",
+      "url": "https://repositorio.unsm.edu.pe/bitstream/11458/1158/1/ITEM%4011458-416.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "arroz-senasa",
+      "titulo": "Añublo bacteriano de la panícula del arroz",
+      "institucion": "SENASA (Perú)",
+      "url": "https://repositorio.senasa.gob.pe/bitstreams/a0978463-c3e5-4566-8b3d-a46c3821cfc2/download",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "arroz-manglar",
+      "titulo": "Etiología de la pudrición de vaina y tallo en arroz var. Nir 1, valle del Chira, Piura",
+      "institucion": "Revista Manglar (Universidad Nacional de Tumbes)",
+      "anio": 2017,
+      "url": "https://doaj.org/article/9705a20a50ef416fa3ee4fe7011fc083",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "arroz-drasam",
+      "titulo": "Diagnóstico de la cadena de valor del cultivo de arroz y maíz",
+      "institucion": "Dirección Regional de Agricultura San Martín",
+      "anio": 2016,
+      "url": "https://sinia.minam.gob.pe/sites/default/files/siar-sanmartin/archivos/public/docs/diagnostico-arroz-maiz.pdf",
+      "consultado": "diciembre de 2026"
+    }
+  ],
+  "revisar_con_tecnico": [
+    "Descripción visual de las manchas del quemado y de la mancha carmelita (descripción técnica general; su presencia en San Martín viene de la tesis del INIA).",
+    "Asociación de la mancha carmelita con estrés o deficiencias de nutrición."
+  ],
+  "nota_fuentes": "Las secciones marcadas con fuente_pendiente no tienen fuente documentada todavía y deben verificarse con un técnico o con una fuente oficial antes de darlas por confiables."
 }
