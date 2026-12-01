@@ -110,6 +110,7 @@ export function RiceModule({ data, update }: RiceModuleProps) {
         analyze={createPhotoAnalyzer({ profile: CROP_PHOTO_PROFILES.arroz, guide: riceGuide, data, lang })}
         profile={CROP_PHOTO_PROFILES.arroz}
         lang={lang}
+        guide={riceGuide}
         guidePath="/docs/es/arroz/guia-arroz.json"
       />
     </div>

@@ -93,6 +93,7 @@ export function CacaoModule({ data, update }: CacaoModuleProps) {
         analyze={createPhotoAnalyzer({ profile: CROP_PHOTO_PROFILES.cacao, guide: cacaoGuide, data, lang })}
         profile={CROP_PHOTO_PROFILES.cacao}
         lang={lang}
+        guide={cacaoGuide}
         guidePath="/docs/es/cacao/guia-cacao.json"
       />
 

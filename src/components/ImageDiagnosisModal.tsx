@@ -1,32 +1,26 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { Camera, Check, ChevronDown, Image as ImageIcon, Loader2, Upload } from 'lucide-react';
+import { Camera, ChevronDown, ExternalLink, Image as ImageIcon, Loader2, Upload } from 'lucide-react';
 import { Modal } from '@/components/Modal';
 import { photoUiText, type CropPhotoProfile, type PhotoAnalysisContext } from '@/lib/cropPhotoProfiles';
+import type { LocalGuide } from '@/lib/localGuides';
 import type { Lang } from '@/lib/i18n';
-
-export interface VisualDiagnosisResult {
-  label: string;
-  confidence: number;
-  summary: string;
-  recommendations: string[];
-  severity: 'success' | 'warning' | 'danger';
-}
 
 interface ImageDiagnosisModalProps {
   open: boolean;
   title: string;
   description: string;
   accent: 'sky' | 'clay';
-  analyze: (photoDataUrl: string, context?: PhotoAnalysisContext) => Promise<VisualDiagnosisResult>;
+  analyze: (photoDataUrl: string, context?: PhotoAnalysisContext) => Promise<{ text?: string; error?: string }>;
   onClose: () => void;
   profile?: CropPhotoProfile;
   lang?: Lang;
   guidePath?: string;
+  guide?: LocalGuide | null;
 }
 
-export function ImageDiagnosisModal({ open, title, description, accent, analyze, onClose, profile, lang = 'es', guidePath }: ImageDiagnosisModalProps) {
+export function ImageDiagnosisModal({ open, title, description, accent, analyze, onClose, profile, lang = 'es', guidePath, guide }: ImageDiagnosisModalProps) {
   const [photo, setPhoto] = useState<string | null>(null);
-  const [result, setResult] = useState<VisualDiagnosisResult | null>(null);
+  const [result, setResult] = useState<{ text?: string; error?: string } | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [partKey, setPartKey] = useState('');
   const [stageKey, setStageKey] = useState('');
@@ -66,6 +60,8 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
     }
     setAnalyzing(false);
   };
+
+  const sources = guide?.fuentes ?? [];
 
   const accentClasses = accent === 'sky'
     ? { button: 'btn-primary', border: 'border-sky-200', background: 'bg-sky-50', text: 'text-sky-700' }
@@ -194,28 +190,52 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
         )}
         <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(event) => event.target.files?.[0] && handleFile(event.target.files[0])} />
 
-        {result && (
+        {result && result.text && (
           <>
-            <div className={`rounded-2xl border p-4 ${result.severity === 'danger' ? 'border-clay-200 bg-clay-50' : result.severity === 'warning' ? 'border-harvest-200 bg-harvest-50' : 'border-grove-200 bg-grove-50'}`}>
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-earth-500">Resultado estimado</p>
-                  <h3 className="mt-1 text-lg font-bold text-earth-900">{result.label}</h3>
-                </div>
-                <span className="rounded-full bg-white/70 px-2.5 py-1 text-xs font-bold text-earth-700">{Math.round(result.confidence * 100)}%</span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-earth-700">{result.summary}</p>
-              <div className="mt-3 space-y-2">
-                {result.recommendations.map((recommendation) => (
-                  <p key={recommendation} className="flex gap-2 text-sm text-earth-700">
-                    <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-grove-600" />
-                    <span>{recommendation}</span>
-                  </p>
-                ))}
-              </div>
+            <div className="rounded-2xl border border-harvest-200 bg-harvest-50 p-4">
+              <p className="text-xs font-bold uppercase tracking-wide text-harvest-700">{photoUiText('orientation_title', lang)}</p>
+              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-earth-800">{result.text}</p>
             </div>
+            <p className="rounded-2xl border border-earth-200 bg-white p-3 text-xs leading-relaxed text-earth-600 dark:bg-earth-800/60">
+              {photoUiText('disclaimer', lang)}
+            </p>
             {compareBlock}
+            {sources.length > 0 && (
+              <div className="rounded-2xl border border-earth-200 bg-white p-4 dark:bg-earth-800/60">
+                <p className="text-xs font-bold uppercase tracking-wide text-earth-500">{photoUiText('sources_title', lang)}</p>
+                <ul className="mt-2 space-y-1.5">
+                  {sources.map((fuente) => (
+                    <li key={fuente.url} className="text-sm">
+                      <a
+                        href={fuente.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-start gap-1 text-grove-700 hover:text-grove-800 hover:underline dark:text-grove-400"
+                      >
+                        <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                        {fuente.titulo}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </>
+        )}
+
+        {result && result.error && (
+          <div className="rounded-2xl border border-clay-200 bg-clay-50 p-4 text-center">
+            <p className="text-sm font-bold text-clay-800">{photoUiText('error_title', lang)}</p>
+            <p className="mt-1 text-sm text-clay-700">{result.error}</p>
+            <button type="button" onClick={handleAnalyze} className="btn-primary mt-3">
+              {photoUiText('retry', lang)}
+            </button>
+            {guidePath && (
+              <a href={guidePath} target="_blank" rel="noreferrer" className="mt-3 block text-xs font-semibold text-grove-600 hover:underline">
+                {profile ? profile.guideTitle[lang] : 'Guía local'} →
+              </a>
+            )}
+          </div>
         )}
       </div>
     </Modal>
