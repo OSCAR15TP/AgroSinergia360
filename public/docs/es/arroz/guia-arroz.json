@@ -79,8 +79,9 @@
         "cuello de la panicula",
         "panicula blanca"
       ],
-      "content": "Es una de las principales enfermedades del arroz en San Martín. En la hoja forma manchas en forma de huso o rombo con el centro grisáceo y el borde marrón, que pueden unirse y secar la hoja; también puede atacar el nudo y el cuello de la panícula. La favorecen la siembra intensiva de una misma variedad y la fertilización inadecuada. Manejo: semilla certificada, fertilización equilibrada, alternar variedades y usar fungicidas solo con asesoría técnica y en el momento indicado según la etapa del cultivo. Fuente: UNSM, control de Pyricularia en el INIA San Martín. La descripción de las manchas es técnica general y debe validarse con un técnico.",
+      "content": "Es una de las principales enfermedades del arroz en San Martín. En la hoja forma manchas en forma de huso o rombo con el centro grisáceo y el borde marrón, que pueden unirse y secar la hoja; también puede atacar el nudo y el cuello de la panícula. La favorecen la siembra intensiva de una misma variedad y la fertilización inadecuada. Manejo: semilla certificada, fertilización equilibrada, alternar variedades y usar fungicidas solo con asesoría técnica y en el momento indicado según la etapa del cultivo. Fuente: UNSM, tesis sobre la sogata y el virus de la hoja blanca en el Bajo Mayo (2010); UNSM, control de Pyricularia en el INIA San Martín. La descripción de las manchas es técnica general y debe validarse con un técnico.",
       "fuentes_ids": [
+        "arroz-mera",
         "arroz-unsm-pyr"
       ]
     },
@@ -134,17 +135,41 @@
       ]
     },
     {
-      "title": "Manchado del grano y falso carbón",
+      "title": "Manchado o decoloración del grano",
       "keywords": [
         "manchado del grano",
+        "decoloracion del grano",
         "grano manchado",
-        "falso carbon",
+        "manchas en la espiga",
+        "espiguillas",
+        "glumas",
+        "granos oscuros",
+        "grano negro",
         "vaneamiento",
         "granos vanos",
-        "glumas",
-        "bolas verdes"
+        "panicula manchada",
+        "bipolaris",
+        "curvularia",
+        "fusarium",
+        "alternaria"
       ],
-      "content": "El manchado del grano se ve como manchas ovaladas marrón oscuro o negras en las glumas; si el ataque es severo se mancha todo el grano. Si es temprano causa vaneamiento (granos vacíos) y si es tardío baja el peso y la calidad. Lo causa un complejo de hongos, y la semilla no certificada tiene mucha más incidencia. El falso carbón (Ustilaginoidea virens) aparece más en plantas con alta fertilidad: maneja bien la fertilización. Usa semilla certificada. Fuente: UNSM, enfermedades fungosas en semilla de arroz en el Bajo Mayo (2006).",
+      "content": "Se ve como manchas ovaladas o irregulares de color marrón oscuro, negro o rojizo en las glumas (la cubierta del grano) y en las espiguillas; si el ataque es severo se mancha todo el grano. Si es temprano puede causar vaneamiento (granos vacíos); si es tardío baja el peso y la calidad comercial. Lo causa un complejo de hongos, a veces junto con bacterias; entre los más citados están Bipolaris oryzae, Curvularia, Fusarium y Alternaria. La semilla no certificada tiene mucha más incidencia. Manejo: usar semilla certificada, fertilizar de forma equilibrada, alternar variedades y consultar a un técnico antes de aplicar fungicidas. Fuente: UNSM, enfermedades fungosas en semilla de arroz en el Bajo Mayo (2006). La lista de hongos citados es técnica general y debe validarse con un técnico.",
+      "fuentes_ids": [
+        "arroz-unsm-semilla"
+      ]
+    },
+    {
+      "title": "Falso carbón (Ustilaginoidea virens)",
+      "keywords": [
+        "falso carbon",
+        "ustilaginoidea",
+        "ustilaginoidea virens",
+        "bolas verdes",
+        "esferas",
+        "granos hinchados",
+        "polvillo verde"
+      ],
+      "content": "No es lo mismo que el manchado del grano: en la panícula algunos granos se transforman en bolas o masas verdosas, amarillentas o negruzcas, más grandes que un grano normal. Aparece más en plantas con alta fertilidad. Manejo: fertilizar de forma equilibrada y consultar a un técnico. Fuente: UNSM, enfermedades fungosas en semilla de arroz en el Bajo Mayo (2006). La descripción de las bolas es técnica general y debe validarse con un técnico.",
       "fuentes_ids": [
         "arroz-unsm-semilla"
       ]
@@ -179,7 +204,7 @@
         "foto de arroz",
         "panicula"
       ],
-      "content": "Una foto ayuda más si incluye una hoja de cerca, la planta completa y el lote, y si indicas la etapa (macollamiento, embuche, floración o cosecha) y el nivel de agua. Manchas en forma de huso con centro grisáceo: posible quemado. Manchas ovaladas marrón oscuro, pequeñas y numerosas: posible mancha carmelita. Bandas amarillas o cloróticas en la hoja: revisar deficiencia de zinc (ver fertilización). Raquis verde y granos vanos después de la floración: posible añublo bacteriano. Amarillamiento general con estrés de agua: revisar el riego. Varias causas se parecen; confirma con un técnico del INIA o del SENASA. Fuente: SENASA, añublo bacteriano de la panícula del arroz; UNSM, control de Pyricularia en el INIA San Martín.",
+      "content": "Una foto ayuda más si incluye una hoja de cerca, la planta completa y el lote, y si indicas la etapa (macollamiento, embuche, floración o cosecha) y el nivel de agua. Manchas en forma de huso con centro grisáceo: posible quemado. Manchas ovaladas marrón oscuro, pequeñas y numerosas: posible mancha carmelita. Bandas amarillas o cloróticas en la hoja: revisar deficiencia de zinc (ver fertilización). En la panícula: manchas marrón oscuro o negras en espiguillas o granos con el raquis normal, posible manchado del grano; raquis verde con granos vanos después de la floración, posible añublo bacteriano; bolas verdosas o negruzcas en lugar de granos, posible falso carbón. Amarillamiento general con estrés de agua: revisar el riego. Varias causas se parecen; confirma con un técnico del INIA o del SENASA. Fuente: SENASA, añublo bacteriano de la panícula del arroz; UNSM, control de Pyricularia en el INIA San Martín.",
       "fuentes_ids": [
         "arroz-senasa",
         "arroz-unsm-pyr"
@@ -203,6 +228,93 @@
         "arroz-drasam",
         "arroz-unsm-pyr"
       ]
+    },
+    {
+      "title": "Plagas importantes del arroz en San Martín",
+      "keywords": [
+        "plagas",
+        "insectos",
+        "cogollero",
+        "spodoptera",
+        "mosquilla",
+        "hydrellia",
+        "chinche",
+        "chinche de la panoja",
+        "rupela",
+        "barrenador",
+        "gorgojo acuatico",
+        "lissorhoptrus",
+        "babosas",
+        "roedores",
+        "gusano rojo",
+        "insecto en el arroz"
+      ],
+      "content": "En San Martín se reportan como plagas clave el cogollero (Spodoptera), la mosquilla (Hydrellia), el quemado y las malezas; en el Huallaga también los chinches de la panoja y, en el Alto Mayo, los roedores. Como secundarias figuran el crisomélido Diabrotica, el barrenador Rupela albinella, el gorgojo acuático Lissorhoptrus, la sogata, la mosca blanca, los saltamontes, las babosas y los chinches de la panoja. Un medio del sector agrario (2019) cita también al cañero (Diatraea saccharalis) y al chinche (Oebalus). La mosquilla ataca desde el almácigo y necesita control a tiempo; el gusano rojo (Chironomidae) actúa en las raíces. Las plagas, enfermedades y malezas pueden reducir el rendimiento en promedio cerca de 30 %. Si ves un insecto o un daño en hojas o granos, fotografía el insecto y la planta; un técnico debe identificarlo. Fuente: UNSM, tesis sobre la sogata y el virus de la hoja blanca en el Bajo Mayo (2010); Agraria.pe (2019), plagas, enfermedades y malezas del arroz.",
+      "fuentes_ids": [
+        "arroz-mera",
+        "arroz-agraria"
+      ]
+    },
+    {
+      "title": "Sogata y virus de la hoja blanca",
+      "keywords": [
+        "sogata",
+        "tagosodes",
+        "tagosodes orizicolus",
+        "virus de la hoja blanca",
+        "hoja blanca",
+        "vhba",
+        "bandas cloroticas",
+        "hojas blancas",
+        "enanismo",
+        "fumagina",
+        "manchones",
+        "pasto aleman",
+        "echinochloa",
+        "arrocillo"
+      ],
+      "content": "La sogata (Tagosodes orizicolus) es un insecto pequeño que se alimenta de la planta. Con ataques fuertes las hojas se ponen amarillas y luego de color chocolate claro, puede aparecer fumagina (un hollín negro) y el daño se ve en manchones que se extienden por el campo. También puede transmitir el virus de la hoja blanca: bandas amarillas que se unen hasta dejar las hojas blancas, hojas nuevas totalmente cloróticas, plantas enanas y panículas estériles si se infectan tarde. En una evaluación del Bajo Mayo (tesis UNSM 2010) la sogata no logró infectar con el virus a la planta de prueba, y el virus se considera una plaga ocasional con ciclos de 10 a 15 años, pero conviene vigilarlo. Las bandas amarillas también pueden ser falta de zinc (ver fertilización): si hay sogata, plantas enanas y hojas blancas, avisa al SENASA. El pasto alemán o arrocillo (Echinochloa) es hospedero de plagas y se recomienda controlarlo. Fuente: UNSM, tesis sobre la sogata y el virus de la hoja blanca en el Bajo Mayo (2010).",
+      "fuentes_ids": [
+        "arroz-mera"
+      ]
+    },
+    {
+      "title": "Deficiencias y toxicidades que se parecen a enfermedades en el arroz",
+      "keywords": [
+        "deficiencia",
+        "toxicidad",
+        "toxicidad de hierro",
+        "bronceado",
+        "hojas bronceadas",
+        "zinc",
+        "potasio",
+        "manchas pardas en la punta",
+        "amarillamiento",
+        "hojas amarillas",
+        "plantulas muertas"
+      ],
+      "content": "Zinc: bandas amarillas o cloróticas en la hoja (ver fertilización); es más probable con pH alto, temperaturas bajas y dosis altas de nitrógeno y fósforo, y con deficiencia fuerte las plántulas pueden morir. Toxicidad de hierro: pequeñas manchas pardas desde la punta de la hoja hacia la base, primero en hojas viejas; si es severa se afecta toda la hoja y se ve un bronceado; ocurre en suelos ácidos a neutros con poco potasio disponible, sobre todo en las primeras etapas, y puede haber manchas negras en las raíces. El bronceado también puede ser falta de potasio. Pista: estos problemas suelen verse en manchones o en muchas plantas a la vez y cambian con el suelo y el agua. Confirma con análisis de suelo y consulta técnica; las fuentes son secundarias y deben validarse con un técnico. Fuente: INPOFOS (2006), toxicidad de hierro en arroz; Documento académico sobre microelementos y deficiencia de zinc en arroz. Fuentes secundarias: validar con un técnico.",
+      "fuentes_ids": [
+        "arroz-inpofos",
+        "arroz-zinc"
+      ]
+    },
+    {
+      "title": "Guía de fotos y datos útiles para el análisis de imagen (arroz)",
+      "keywords": [
+        "foto",
+        "fotografia",
+        "como tomar la foto",
+        "imagen",
+        "calidad de la foto",
+        "datos utiles",
+        "panicula",
+        "hoja",
+        "lote",
+        "luz natural"
+      ],
+      "content": "Para que la IA analice mejor: (1) Hoja: una sola hoja con la mancha, de cerca, y otra de una planta sana. (2) Vaina y tallo: separa un poco las hojas para ver la base. (3) Panícula: de cerca, con los granos manchados, y una sana; si el raquis (el eje) parece verde, muéstralo. (4) Planta y lote: una foto de la planta entera y otra del lote para ver si el problema está en manchones. (5) Insectos: fotografía el insecto y el daño. Datos que ayudan: etapa (macollamiento, embuche, floración o cosecha), variedad, fecha de siembra, nivel de agua, si usó semilla certificada y qué fertilizantes aplicó. Evita fotos borrosas o a contraluz; si la imagen no alcanza, es mejor pedir otra foto que adivinar. Fuente: recomendación práctica del proyecto CultivaTech, no proviene de una publicación científica.",
+      "fuente": "recomendacion_proyecto"
     }
   ],
   "region": "Perú, región San Martín (Alto Mayo y Moyobamba)",
@@ -245,11 +357,48 @@
       "anio": 2016,
       "url": "https://sinia.minam.gob.pe/sites/default/files/siar-sanmartin/archivos/public/docs/diagnostico-arroz-maiz.pdf",
       "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "arroz-mera",
+      "titulo": "Determinación de la capacidad infecciosa de Tagosodes orizicolus, vector del VHBA, en el valle del Bajo Mayo",
+      "institucion": "Universidad Nacional de San Martín",
+      "anio": 2010,
+      "url": "https://core.ac.uk/download/287329948.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "arroz-agraria",
+      "titulo": "Plagas, enfermedades y malezas pueden causar pérdidas en promedio de 30 % en el rendimiento del arroz",
+      "institucion": "Agraria.pe",
+      "anio": 2019,
+      "url": "https://agraria.pe/noticias/plaga-enfermedades-y-malezas-pueden-causar-perdidas-en-prome-20303",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "arroz-inpofos",
+      "titulo": "Toxicidad de hierro en arroz",
+      "institucion": "INPOFOS (publicado en Engormix)",
+      "anio": 2006,
+      "url": "https://www.engormix.com/agricultura/cultivo-arroz/toxicidad-hierro-arroz_a26520/",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "arroz-zinc",
+      "titulo": "Microelementos y deficiencia de zinc en el cultivo de arroz",
+      "institucion": "Autor no identificado (core.ac.uk)",
+      "url": "https://core.ac.uk/download/344723689.pdf",
+      "consultado": "diciembre de 2026"
     }
   ],
   "revisar_con_tecnico": [
     "Descripción visual de las manchas del quemado y de la mancha carmelita (descripción técnica general; su presencia en San Martín viene de la tesis del INIA).",
-    "Asociación de la mancha carmelita con estrés o deficiencias de nutrición."
+    "Asociación de la mancha carmelita con estrés o deficiencias de nutrición.",
+    "Hongos citados en el manchado del grano (Bipolaris, Curvularia, Fusarium, Alternaria) y descripción del falso carbón.",
+    "SIPAS: 'reduce hasta 70 % el uso de herbicidas' (sin fuente documentada).",
+    "Riego por fases: los días por etapa varían según la variedad y el ciclo (sin fuente documentada).",
+    "Fertilización: dosis de nitrógeno y de sulfato de zinc (sin fuente documentada; ajustar con análisis de suelo).",
+    "Rendimiento esperado de 4 a 8 t/ha y humedad de cosecha de 20 a 24 % (sin fuente documentada)."
   ],
-  "nota_fuentes": "Las secciones marcadas con fuente_pendiente no tienen fuente documentada todavía y deben verificarse con un técnico o con una fuente oficial antes de darlas por confiables."
+  "nota_fuentes": "Las secciones marcadas con fuente_pendiente no tienen fuente documentada todavía y deben verificarse con un técnico o con una fuente oficial antes de darlas por confiables.",
+  "ultima_revision": "diciembre de 2026"
 }

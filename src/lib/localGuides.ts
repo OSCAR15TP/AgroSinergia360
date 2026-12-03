@@ -77,7 +77,12 @@ export function getActiveGuide(): LocalGuide | null {
 
 export function guideToText(guide: LocalGuide): string {
   const sections = guide.sections.map((s) => `### ${s.title}\n${s.content}`).join('\n\n');
-  return `Guía local activa: ${guide.title} (módulo: ${guide.module})\n${guide.summary}\n\n${sections}`;
+  const region = guide.region ? `\nRegión de referencia: ${guide.region}` : '';
+  const status = guide.estado ? `\nEstado de la guía: ${guide.estado}` : '';
+  const sources = guide.fuentes?.length
+    ? `\n\nFuentes documentales:\n${guide.fuentes.map((source) => `- ${source.titulo}: ${source.url}`).join('\n')}`
+    : '';
+  return `Guía local activa: ${guide.title} (módulo: ${guide.module})${region}${status}\n${guide.summary}${sources}\n\n${sections}`;
 }
 
 export function normalizeText(text: string): string {

@@ -99,8 +99,9 @@
         "mazorca podrida",
         "fitoftora"
       ],
-      "content": "Es una de las tres enfermedades más importantes del cacao en San Martín, junto con la monilia y la escoba de bruja. En la mazorca aparece una mancha marrón oscura (color chocolate) que crece rápido y puede cubrir todo el fruto hasta pudrirlo. Se favorece con humedad alta y lluvias frecuentes. Manejo: cosechar con frecuencia y sacar de la parcela las mazorcas enfermas, regular la sombra, podar para dar ventilación y mantener buen drenaje. Confirma con un técnico, porque se parece a la monilia. Fuente: ICT y UNSM, clones de cacao frente a monilia en Tarapoto; UNSM, tesis sobre enfermedades del cacao en Mariscal Cáceres (2023). Las fuentes confirman la enfermedad en la zona; la descripción de la mancha es técnica general y debe validarse con un técnico.",
+      "content": "Es una de las enfermedades más frecuentes del cacao en el Perú, junto con la escoba de bruja y la monilia. En la mazorca aparece una mancha marrón oscura (color chocolate) que crece rápido y puede cubrir todo el fruto hasta pudrirlo. Se favorece con humedad alta y lluvias frecuentes. Manejo: cosechar con frecuencia y sacar de la parcela las mazorcas enfermas, regular la sombra, podar para dar ventilación y mantener buen drenaje. Confirma con un técnico, porque se parece a la monilia. Fuente: UNAS, fitosanitización como estrategia de manejo de enfermedades del cacao en el Perú (2017); ICT y UNSM, clones de cacao frente a monilia en Tarapoto; UNSM, tesis sobre enfermedades del cacao en Mariscal Cáceres (2023). Las fuentes confirman la enfermedad en el Perú; la descripción de la mancha es técnica general y debe validarse con un técnico.",
       "fuentes_ids": [
+        "cacao-unas",
         "cacao-ict",
         "cacao-unsm"
       ]
@@ -188,6 +189,43 @@
       "fuentes_ids": [
         "cacao-senamhi"
       ]
+    },
+    {
+      "title": "Escoba de bruja: señales y manejo (fitosanitización)",
+      "keywords": [
+        "escoba de bruja",
+        "moniliophthora perniciosa",
+        "brotes hinchados",
+        "escobas secas",
+        "cojin floral",
+        "cojinete",
+        "flores hinchadas",
+        "mazorca en forma de fresa",
+        "fitosanitizacion",
+        "poda fitosanitaria"
+      ],
+      "content": "Aparece en tres lugares: brotes que se hinchan y forman 'escobas' (ramas con muchos brotes deformes), cojines florales con flores hinchadas o deformadas, y mazorcas deformes, a veces con forma de fresa. Las escobas secas se ven como ramas con hojas muertas colgando. En el Perú, junto con la pudrición parda, es de las enfermedades más frecuentes del cacao. La estrategia principal es la fitosanitización: cortar las ramas y mazorcas infectadas antes de que se sequen o formen las estructuras reproductivas del hongo, junto con podas regulares del cacao y de la sombra; el material cortado se quema o se entierra. La eficacia depende de hacer la poda en el momento oportuno; consulta a un técnico. Fuente: UNAS, fitosanitización como estrategia de manejo de enfermedades del cacao en el Perú (2017); FHIA, InfoCacao N.° 10 (2016), escoba de bruja; Programa de Vigilancia Epidemiológica Fitosanitaria de México (2019), guía de síntomas de la escoba de bruja.",
+      "fuentes_ids": [
+        "cacao-unas",
+        "cacao-fhia",
+        "cacao-senasica"
+      ]
+    },
+    {
+      "title": "Guía de fotos y datos útiles para el análisis de imagen (cacao)",
+      "keywords": [
+        "foto",
+        "fotografia",
+        "como tomar la foto",
+        "imagen",
+        "calidad de la foto",
+        "datos utiles",
+        "mazorca",
+        "foto de mazorca",
+        "luz natural"
+      ],
+      "content": "Para que la IA analice mejor: (1) Mazorca: entera y por ambos lados, más un primer plano de la mancha o del orificio; si puedes, una mazorca sana del mismo árbol, e indica si es joven, mediana o madura. (2) Brote o rama: el brote deformado y la rama completa. (3) Cojín floral: de cerca, para ver flores hinchadas o frutos pequeños deformes. (4) Hoja: haz y envés. (5) Árbol: una foto entera para ver el estado general, la sombra y si hay mazorcas secas colgando. Datos que ayudan: clon o variedad, edad de la plantación, nivel de sombra, lluvias recientes, cuándo cosechó por última vez y si retira las mazorcas enfermas. Evita fotos borrosas o a contraluz; si la imagen no alcanza, es mejor pedir otra foto que adivinar. Fuente: recomendación práctica del proyecto CultivaTech, no proviene de una publicación científica.",
+      "fuente": "recomendacion_proyecto"
     }
   ],
   "region": "Perú, región San Martín (Alto Mayo y Moyobamba)",
@@ -230,11 +268,40 @@
       "institucion": "SENAMHI (Perú)",
       "url": "https://www.senamhi.gob.pe/load/file/02953SENA-172.pdf",
       "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cacao-unas",
+      "titulo": "Fitosanitización como estrategia principal de manejo integrado de enfermedades en cacao en el Perú",
+      "institucion": "Universidad Nacional Agraria de la Selva (ICCO, ISCR 2017)",
+      "anio": 2017,
+      "url": "https://www.icco.org/wp-content/uploads/T1.121.-FITOSANITIZACION-COMO-ESTRATEGIA-PRINCIPAL-DE-MANEJO-INTEGRADO-DE-ENFERMEDADES-EN-CACAO-EN-EL-PERU-TRES-DECADAS-Y-ME.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cacao-fhia",
+      "titulo": "InfoCacao N.° 10: escoba de bruja del cacao",
+      "institucion": "FHIA (Honduras)",
+      "anio": 2016,
+      "url": "https://fhia.org.hn/wp-content/uploads/InfoCacao_No10_Nov_2016.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cacao-senasica",
+      "titulo": "Guía de síntomas y daños de la escoba de bruja del cacao (Moniliophthora perniciosa)",
+      "institucion": "Programa de Vigilancia Epidemiológica Fitosanitaria (México)",
+      "anio": 2019,
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/466402/4_GDSyD-EBC_Moniliophthora_perniciosaV2.pdf",
+      "consultado": "diciembre de 2026"
     }
   ],
   "revisar_con_tecnico": [
     "Descripción de los síntomas de la mazorca negra (descripción general).",
-    "Descripción del mal del machete (descripción general; su presencia en Mariscal Cáceres viene de la tesis UNSM)."
+    "Descripción del mal del machete (descripción general; su presencia en Mariscal Cáceres viene de la tesis UNSM).",
+    "Monilia: umbral de 5 % de mazorcas afectadas y retiro cada 7 a 10 días (sin fuente documentada; el INIA indica retiro oportuno de mazorcas esporuladas).",
+    "Escoba de bruja: variedades resistentes CCN-51, ICS-95 y TSH-565 (sin fuente documentada; confirmar con un técnico).",
+    "Cosecha sanitaria que 'reduce la monilia hasta 40 %' (sin fuente documentada).",
+    "Fertilización: dosis por árbol y por año (sin fuente documentada; ajustar con análisis de suelo)."
   ],
-  "nota_fuentes": "Las secciones marcadas con fuente_pendiente no tienen fuente documentada todavía y deben verificarse con un técnico o con una fuente oficial antes de darlas por confiables."
+  "nota_fuentes": "Las secciones marcadas con fuente_pendiente no tienen fuente documentada todavía y deben verificarse con un técnico o con una fuente oficial antes de darlas por confiables.",
+  "ultima_revision": "diciembre de 2026"
 }

@@ -31,7 +31,9 @@ function safetyFor(): string {
 }
 
 function sourceFor(guide: LocalGuide | null): string {
-  return guide ? `**Fuente consultada:** ${guide.title}. Confirma dosis, productos y normas con la autoridad o profesional de tu zona.` : '**Fuente:** no hay una ficha local disponible en este momento.';
+  if (!guide) return '**Fuente:** no hay una ficha local disponible en este momento.';
+  const sources = guide.fuentes?.slice(0, 3).map((source) => `- [${source.titulo}](${source.url})`).join('\n');
+  return `**Fuente consultada:** ${guide.title}.${sources ? `\n\n**Referencias de la guía**\n${sources}` : ''}\n\nConfirma dosis, productos y normas con la autoridad o profesional de tu zona.`;
 }
 
 export function generateResponse(query: string, data: AppData, guide: LocalGuide | null, area: AiArea = 'arroz'): string {
