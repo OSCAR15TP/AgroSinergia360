@@ -1,0 +1,404 @@
+{
+  "id": "cafe",
+  "module": "cafe",
+  "title": "Guía de Café",
+  "summary": "Café en San Martín, Perú: roya, ojo de gallo, mancha de hierro, antracnosis, moho de hilachas, problemas de raíz, broca y minador; además suelo, fertilización, sombra y cosecha.",
+  "sections": [
+    {
+      "title": "Roya del cafeto",
+      "keywords": [
+        "roya",
+        "hemileia",
+        "hongo",
+        "hoja amarilla",
+        "polvo naranja",
+        "defoliacion"
+      ],
+      "content": "Polvo amarillo-naranja en el envés de la hoja. Se favorece con lluvias y temperaturas de 18-24 °C. Umbral de acción: 5% de hojas afectadas. Control preventivo con fungicidas cúpricos cada 30-45 días en época lluviosa, poda sanitaria y nutrición con potasio (>0,3 cmol/kg). Variedades resistentes: Castillo, Colombia, Catimor, Cenicafé 1.",
+      "fuente_pendiente": true
+    },
+    {
+      "title": "Broca y minador",
+      "keywords": [
+        "broca",
+        "minador",
+        "plaga",
+        "insecto",
+        "fruto perforado",
+        "beauveria"
+      ],
+      "content": "Broca: trampas con alcohol metílico-etílico (1:1), Beauveria bassiana y cosecha sanitaria recogiendo frutos caídos. Minador: control biológico con parasitoides; intervenir químicamente solo si más del 30% de hojas están afectadas, aplicando al atardecer para proteger polinizadores.",
+      "fuente_pendiente": true
+    },
+    {
+      "title": "Suelo y pH",
+      "keywords": [
+        "ph",
+        "suelo",
+        "acidez",
+        "cal",
+        "encalado",
+        "materia organica",
+        "aluminio"
+      ],
+      "content": "pH óptimo entre 5,0 y 6,5. Con pH menor a 5 hay toxicidad de aluminio: aplicar cal dolomita según análisis (normalmente 1-2 t/ha). Mantener materia orgánica por encima de 3% con 2-3 kg de compost por planta al año.",
+      "fuente_pendiente": true
+    },
+    {
+      "title": "Fertilización",
+      "keywords": [
+        "fertilizacion",
+        "fertilizante",
+        "abono",
+        "nitrogeno",
+        "fosforo",
+        "potasio",
+        "npk",
+        "nutricion"
+      ],
+      "content": "Referencia anual por planta: N 80-120 g, P2O5 30-50 g, K2O 80-120 g. Fraccionar en 3-4 aplicaciones durante las lluvias. Ajustar siempre con análisis de suelo; el compost propio puede reemplazar parte del fertilizante químico.",
+      "fuente_pendiente": true
+    },
+    {
+      "title": "Sombra y variedades",
+      "keywords": [
+        "sombra",
+        "variedad",
+        "variedades",
+        "guamo",
+        "eritrina",
+        "altitud",
+        "caturra",
+        "geisha"
+      ],
+      "content": "Sombra ideal 30-40% con leguminosas (guamo, eritrina). El exceso favorece roya y ojo de gallo. Variedades de calidad: Caturra, Borbón, Geisha (1200-1800 m). Robusta para zonas de 0-800 m.",
+      "fuente_pendiente": true
+    },
+    {
+      "title": "Cosecha y poscosecha",
+      "keywords": [
+        "cosecha",
+        "beneficio",
+        "secado",
+        "fermentacion",
+        "calidad",
+        "pergamino",
+        "taza"
+      ],
+      "content": "Recolectar solo frutos maduros. Despulpar el mismo día, fermentar 12-18 horas y secar hasta 10-12% de humedad. La pulpa se composta y regresa al cafetal. Un buen beneficio mejora la calidad en taza y el precio de venta.",
+      "fuente_pendiente": true
+    },
+    {
+      "title": "Roya amarilla: cómo reconocerla y manejarla según la severidad",
+      "keywords": [
+        "roya",
+        "roya amarilla",
+        "hemileia",
+        "manchas amarillas",
+        "esporas",
+        "enves",
+        "polvo amarillo",
+        "defoliacion",
+        "severidad",
+        "grado de severidad",
+        "poda de renovacion"
+      ],
+      "content": "En el haz de la hoja aparecen manchas translúcidas que se oscurecen hasta volverse marrones y se unen; en el envés hay un polvillo amarillo-rojizo (esporas) que el viento, la lluvia y las personas dispersan. Una hoja con roya cae a los 3 o 4 meses; una sana puede permanecer de 14 a 16 meses. Manejo cultural: más luz y ventilación con podas y raleo de sombra, deshierbos oportunos y fertilización a tiempo. Según el INIA, con severidad 0 a 1 se usan fungicidas de contacto a base de cobre; con 2 a 3, fungicidas sistémicos con asesoría técnica; con severidad 4 se recomienda poda de renovación. Aplica solo productos registrados y sigue la etiqueta. Fuente: INIA, Manejo integrado de plagas en plantaciones de café.",
+      "fuentes_ids": [
+        "cafe-inia"
+      ]
+    },
+    {
+      "title": "Ojo de gallo (Mycena citricolor)",
+      "keywords": [
+        "ojo de gallo",
+        "ojo de pollo",
+        "mycena",
+        "mycena citricolor",
+        "mancha circular",
+        "perforaciones",
+        "hojas con huecos",
+        "frutos",
+        "humedad"
+      ],
+      "content": "Ataca hojas, frutos y tallos tiernos. Las manchas son oscuras al inicio y se aclaran con el tiempo; el tejido muerto se desprende y deja huecos en la hoja. Puede haber hasta unas 30 manchas por hoja. En épocas lluviosas causa defoliación y daña los frutos. Se favorece con alta humedad, exceso de sombra, baja altitud y manejo deficiente. Manejo: distanciamientos y podas adecuadas del cafeto y de la sombra; el INIA menciona fungicidas a base de cobre como apoyo. Confirma el diagnóstico con un técnico antes de aplicar. Fuente: INIA, Manejo integrado de plagas en plantaciones de café; SENAMHI, boletines agrometeorológicos del café.",
+      "fuentes_ids": [
+        "cafe-inia",
+        "cafe-senamhi"
+      ]
+    },
+    {
+      "title": "Mancha de hierro o mancha del fruto (Cercospora)",
+      "keywords": [
+        "mancha de hierro",
+        "cercospora",
+        "cercospora coffeicola",
+        "mancha del fruto",
+        "manchas redondas",
+        "centro blanco",
+        "frutos negros",
+        "arrugados"
+      ],
+      "content": "En la hoja forma pocas manchas redondas (2 o 3), visibles por ambos lados: marrones al inicio y con el centro cada vez más claro hasta quedar blanquecino. A diferencia del ojo de gallo, el centro seco no se cae. En las cerezas produce manchas negras, arrugamiento y caída; los frutos manchados pesan menos y cuesta más despulparlos. Manejo: fertilización oportuna y sombra adecuada; el INIA menciona fungicidas cúpricos. Confirma con un técnico. Fuente: INIA, Manejo integrado de plagas en plantaciones de café.",
+      "fuentes_ids": [
+        "cafe-inia"
+      ]
+    },
+    {
+      "title": "Antracnosis del cafeto (Colletotrichum)",
+      "keywords": [
+        "antracnosis",
+        "colletotrichum",
+        "lesiones oscuras",
+        "frutos momificados",
+        "necrosis",
+        "ramas secas"
+      ],
+      "content": "Produce lesiones oscuras y secas (necróticas) en hojas, frutos y ramas; los frutos verdes pueden secarse y momificarse. Los boletines del SENAMHI la reportan en cafetales de la selva norte, asociada a alta humedad y manejo agronómico inadecuado, sobre todo en zonas de menor altitud. Manejo: monitorear, podar para mejorar la ventilación y mantener una nutrición equilibrada. Consulta a un técnico antes de aplicar fungicidas. Fuente: SENAMHI, boletines agrometeorológicos del café. La descripción de los síntomas es técnica general y debe validarse con un técnico.",
+      "fuentes_ids": [
+        "cafe-senamhi"
+      ]
+    },
+    {
+      "title": "Moho de hilachas o arañero (Pellicularia koleroga)",
+      "keywords": [
+        "moho de hilachas",
+        "aranero",
+        "pellicularia",
+        "hilos negros",
+        "telarana",
+        "hojas negras",
+        "exceso de sombra"
+      ],
+      "content": "Las hojas se ven arrugadas, negras y muertas, sostenidas por hilos negros y finos como una telaraña, sobre todo en el lado inferior de ramas y hojas. Se favorece con ambiente muy húmedo y poca luz (cafetales con exceso de sombra). Manejo: recoger y quemar las hojas enfermas y ralear la sombra para dar más luz y aire; en ataques severos el INIA menciona fungicidas cúpricos. Fuente: INIA, Manejo integrado de plagas en plantaciones de café.",
+      "fuentes_ids": [
+        "cafe-inia"
+      ]
+    },
+    {
+      "title": "Pie negro (Rosellinia) y nematodos: problemas de raíz",
+      "keywords": [
+        "pie negro",
+        "rosellinia",
+        "nematodos",
+        "raiz",
+        "marchitez",
+        "amarillamiento",
+        "agallas",
+        "plantas que se secan",
+        "defoliacion"
+      ],
+      "content": "Pie negro: aparece en áreas localizadas y la planta se marchita y muere en pocas semanas; hay pudrición de la corteza en raíces y cuello, amarillamiento, marchitez y caída total de hojas. Manejo: limpiar el cafetal, drenar el suelo para evitar charcos y separar plantas enfermas de sanas con trincheras. Nematodos: ramas cortas, tallo delgado, penacho de hojas en las puntas, raíces con agallas y baja cosecha; usa plantas de viveros libres de la plaga y mantén la materia orgánica del suelo (2 a 4 %). Un técnico debe confirmar el problema de raíz. Fuente: INIA, Manejo integrado de plagas en plantaciones de café.",
+      "fuentes_ids": [
+        "cafe-inia"
+      ]
+    },
+    {
+      "title": "Cómo distinguir manchas en la hoja de café",
+      "keywords": [
+        "distinguir",
+        "diferencia",
+        "manchas en hojas",
+        "identificar enfermedad",
+        "foto de hoja",
+        "haz y enves",
+        "roya o ojo de gallo"
+      ],
+      "content": "Fotografía el haz y el envés. Polvillo amarillo-naranja en el envés: roya. Muchas manchas (hasta 30) cuyo centro se cae y deja huecos: ojo de gallo. Pocas manchas (2 o 3) redondas con centro blanquecino que no se cae: mancha de hierro. Manchas irregulares marrones dentro de la hoja, hechas por larvas (minas) y sin polvillo naranja: minador. Hojas negras colgando de hilos finos: moho de hilachas. Lesiones oscuras y secas en hojas, frutos o ramas: antracnosis. Varias causas se parecen y una deficiencia nutricional también puede dar manchas; confirma con un técnico. Fuente: INIA, Manejo integrado de plagas en plantaciones de café; SENAMHI, boletines agrometeorológicos del café.",
+      "fuentes_ids": [
+        "cafe-inia",
+        "cafe-senamhi"
+      ]
+    },
+    {
+      "title": "Condiciones de riesgo en San Martín",
+      "keywords": [
+        "san martin",
+        "alto mayo",
+        "moyobamba",
+        "humedad",
+        "lluvias",
+        "baja altitud",
+        "senamhi",
+        "monitoreo",
+        "clima"
+      ],
+      "content": "Los boletines agrometeorológicos del SENAMHI para café en San Martín (Alto Mayo) señalan que el exceso de humedad y las lluvias aumentan el riesgo de roya amarilla, ojo de gallo, antracnosis y mancha de hierro, sobre todo en zonas de menor altitud y con manejo deficiente. El exceso de humedad en el suelo también favorece las enfermedades de raíz. Recomendación: monitorear los lotes con frecuencia, controlar las malezas a tiempo y seguir los avisos del SENAMHI. Fuente: SENAMHI, boletines agrometeorológicos del café.",
+      "fuentes_ids": [
+        "cafe-senamhi"
+      ]
+    },
+    {
+      "title": "Broca del café (Hypothenemus hampei): cómo reconocerla y manejarla",
+      "keywords": [
+        "broca",
+        "broca del cafe",
+        "hypothenemus",
+        "hypothenemus hampei",
+        "fruto perforado",
+        "cereza perforada",
+        "orificio en la corona",
+        "ombligo",
+        "gorgojo",
+        "raspa",
+        "repase",
+        "trampas",
+        "cosecha sanitaria"
+      ],
+      "content": "Es un gorgojo negro o marrón oscuro de 1,5 a 1,7 mm. La hembra perfora la cereza por la corona u 'ombligo' del fruto y hace una galería hasta la almendra, donde pone sus huevos. En la foto busca un orificio pequeño en la corona de la cereza, a veces con restos de tejido; ataca frutos verdes, pintones, maduros y secos. Un fruto perforado puede infectarse con hongos como Aspergillus o Penicillium. Según el SENASA, una sola hembra puede dar 16 millones de hembras en 4 generaciones (3 a 4 meses), y el INIA reporta pérdidas de más de 40 % del rendimiento. Manejo cultural: raspa y repase (recoger todos los frutos que quedan al final de la cosecha) y trampas en la época de descanso y al inicio del llenado del fruto; según el SENASA, empezar el control durante la cosecha no es rentable. El INIA indica evaluar el porcentaje de frutos afectados (más de 5 % en el llenado de grano) para decidir con asesoría técnica si hace falta otro control. Fuente: SENASA, Manejo integrado de la broca del café con enfoque ecológico (2017); INIA, Manejo integrado de la broca del café; INIA, Manejo integrado de plagas en plantaciones de café; Cenicafé, Manual del cafetero colombiano: plagas del café; Univ. de Puerto Rico, La broca, insecto dañino del fruto del cafeto.",
+      "fuentes_ids": [
+        "cafe-senasa-broca",
+        "cafe-inia-broca",
+        "cafe-inia",
+        "cafe-cenicafe-plagas",
+        "cafe-uprm-broca"
+      ]
+    },
+    {
+      "title": "Minador de la hoja (Leucoptera coffeella): cómo reconocerlo",
+      "keywords": [
+        "minador",
+        "minador de la hoja",
+        "leucoptera",
+        "leucoptera coffeella",
+        "minas",
+        "manchas marrones irregulares",
+        "hojas secas",
+        "larvas dentro de la hoja"
+      ],
+      "content": "Las larvas de esta pequeña polilla se alimentan entre las capas de la hoja y forman manchas irregulares marrones (minas), visibles sobre todo en el haz; las hojas muy dañadas se secan y caen. No tiene el polvillo naranja de la roya. Manejo: control biológico con parasitoides y cuidado de los enemigos naturales; la intervención química solo se justifica en ataques fuertes y con asesoría técnica. Esta descripción es técnica general y debe validarse con un técnico. Sin fuente documentada todavía: descripción técnica general por validar con un técnico.",
+      "fuente_pendiente": true
+    },
+    {
+      "title": "Deficiencias nutricionales que se parecen a enfermedades en el café",
+      "keywords": [
+        "deficiencia",
+        "deficiencias nutricionales",
+        "falta de nutrientes",
+        "amarillamiento",
+        "clorosis",
+        "nitrogeno",
+        "potasio",
+        "magnesio",
+        "hierro",
+        "boro",
+        "zinc",
+        "manganeso",
+        "hojas amarillas",
+        "hojas viejas",
+        "hojas nuevas"
+      ],
+      "content": "Una falta de nutrientes puede parecer enfermedad. Nitrógeno: hojas viejas de verde pálido a amarillo y con menos brillo; si avanza, la rama pierde hojas. Potasio: amarillamiento que se vuelve pardo oscuro en bordes y puntas, empieza en las hojas de abajo y puede llegar a caída de hojas. Magnesio: manchas amarillas entre las nervaduras en hojas viejas, con las venas verde oscuro. Hierro: hojas nuevas verde pálido con nervaduras verdes; se asocia con suelos arcillosos y mal drenados. Calcio y boro: hojas jóvenes de bordes ondulados o corrugados y con clorosis entre las venas. Zinc: hojas alargadas de bordes ondulados y brotes nuevos afectados. Manganeso: amarillamiento general con moteado en hojas nuevas. Los suelos muy ácidos se asocian con falta de boro, zinc y hierro, y las lluvias fuertes lavan potasio, magnesio, calcio, zinc y boro. Pista: suele afectar a muchas plantas a la vez, sin polvillo ni manchas con borde definido. Confirma con análisis de suelo y foliar; las fuentes son secundarias y deben validarse con un técnico. Fuente: López, Pereira y Carvajal (1964), deficiencias minerales en café; Cenicafé, Manual del cafetero colombiano (1969); Material técnico sobre deficiencias nutricionales del café (autor no identificado). Fuentes secundarias: validar con un técnico.",
+      "fuentes_ids": [
+        "cafe-lopez1964",
+        "cafe-cenicafe1969",
+        "cafe-nutricion"
+      ]
+    },
+    {
+      "title": "Guía de fotos y datos útiles para el análisis de imagen (café)",
+      "keywords": [
+        "foto",
+        "fotografia",
+        "como tomar la foto",
+        "imagen",
+        "calidad de la foto",
+        "datos utiles",
+        "enves",
+        "corona",
+        "luz natural",
+        "foto borrosa"
+      ],
+      "content": "Para que la IA analice mejor: (1) Hoja: fotografía el haz y el envés de la misma hoja, de cerca (unos 15 a 20 cm), con luz natural y sin flash; una hoja por foto y, si puedes, otra hoja sana al lado para comparar. (2) Fruto: la cereza completa mostrando la corona (el 'ombligo') y un fruto sano para comparar. (3) Rama: un tramo con hojas y frutos. (4) Planta: una foto entera para ver si el problema es de una rama o de toda la planta. Datos que ayudan: variedad, altitud, edad del cafetal, nivel de sombra, lluvias recientes y si aplicaste fertilizantes o productos. Evita fotos borrosas, a contraluz o con los dedos tapando. Si la imagen no alcanza, es mejor pedir otra foto que adivinar. Fuente: recomendación práctica del proyecto CultivaTech, no proviene de una publicación científica.",
+      "fuente": "recomendacion_proyecto"
+    }
+  ],
+  "region": "Perú, región San Martín (Alto Mayo y Moyobamba)",
+  "estado": "Borrador técnico para validar con un técnico agrónomo (INIA, SENASA o cooperativa) antes de usarlo con agricultores. Es orientación general y no reemplaza el diagnóstico de un especialista.",
+  "fuentes": [
+    {
+      "id": "cafe-inia",
+      "titulo": "Manejo integrado de plagas en plantaciones de café (J. Benito Sullca)",
+      "institucion": "INIA (Perú)",
+      "url": "https://pgc-snia.inia.gob.pe:8443/jspui/bitstream/inia/858/4/Sullca-Manejo_plagas_en_plantaciones_de_caf%c3%a9.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cafe-senamhi",
+      "titulo": "Boletín agrometeorológico del café (selva norte y San Martín)",
+      "institucion": "SENAMHI (Perú)",
+      "url": "https://www.senamhi.gob.pe/load/file/02952SENA-192.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cafe-senamhi-2026",
+      "titulo": "Boletín agrometeorológico del café, abril 2026",
+      "institucion": "SENAMHI (Perú)",
+      "anio": 2026,
+      "url": "https://www.senamhi.gob.pe/load/file/02952SENA-201.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cafe-senasa-broca",
+      "titulo": "Manejo integrado de la broca del café con enfoque ecológico",
+      "institucion": "SENASA (Perú)",
+      "anio": 2017,
+      "url": "https://repositorio.senasa.gob.pe/bitstreams/0d0d485b-c4a4-4f96-b9e4-08b19e41ea19/download",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cafe-inia-broca",
+      "titulo": "Manejo integrado de la broca del café",
+      "institucion": "INIA, Sub Estación Experimental Agraria Pichanaki",
+      "url": "https://pgc-snia.inia.gob.pe:8443/jspui/bitstream/inia/527/1/Trip-Broca_de_cafe.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cafe-cenicafe-plagas",
+      "titulo": "Plagas del café: broca, minador, cochinillas harinosas, arañita roja y monalonion",
+      "institucion": "Cenicafé (Colombia)",
+      "url": "https://biblioteca.cenicafe.org/bitstream/10778/4340/1/cenbook-0026_24.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cafe-uprm-broca",
+      "titulo": "La broca: insecto dañino del fruto del cafeto (M. F. Monroig)",
+      "institucion": "Universidad de Puerto Rico, Mayagüez",
+      "url": "https://www.uprm.edu/ecosdelcafe/wp-content/uploads/sites/133/2018/11/LA_BROCA.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cafe-lopez1964",
+      "titulo": "Síntomas de deficiencias minerales combinadas en plantas de café",
+      "institucion": "Revista de Biología Tropical",
+      "anio": 1964,
+      "url": "https://tropicalstudies.org/rbt/attachments/volumes/vol12-2/07-Lopez-Cafe.pdf",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cafe-cenicafe1969",
+      "titulo": "Manual del cafetero colombiano",
+      "institucion": "Cenicafé (Colombia)",
+      "anio": 1969,
+      "url": "https://publicaciones.cenicafe.org/index.php/boe/article/download/2590/2378/2114",
+      "consultado": "diciembre de 2026"
+    },
+    {
+      "id": "cafe-nutricion",
+      "titulo": "Deficiencias nutricionales del café (presentación técnica)",
+      "institucion": "Autor no identificado",
+      "url": "https://library.sweetmarias.com/wp-content/uploads/2020/08/deficiciencias-nutricionales-cafe.pdf",
+      "consultado": "diciembre de 2026"
+    }
+  ],
+  "revisar_con_tecnico": [
+    "Síntomas de antracnosis (descripción general; la presencia en San Martín viene de SENAMHI).",
+    "Roya: umbral de acción de 5 % de hojas afectadas y control con cúpricos cada 30 a 45 días (sin fuente documentada).",
+    "Roya: variedades resistentes Castillo, Colombia y Cenicafé 1 son de origen colombiano; confirmar disponibilidad y comportamiento en San Martín.",
+    "Minador: umbral de 30 % de hojas afectadas para intervenir (sin fuente documentada).",
+    "Suelo y fertilización: pH, dosis de cal (1 a 2 t/ha) y dosis de N, P2O5 y K2O por planta (sin fuente documentada; ajustar con análisis de suelo).",
+    "Variedades de calidad (Caturra, Borbón, Geisha) y rangos de altitud: confirmar con un técnico; algunas variedades son susceptibles a la roya."
+  ],
+  "nota_fuentes": "Las secciones marcadas con fuente_pendiente no tienen fuente documentada todavía y deben verificarse con un técnico o con una fuente oficial antes de darlas por confiables.",
+  "ultima_revision": "diciembre de 2026"
+}
