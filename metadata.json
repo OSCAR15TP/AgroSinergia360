@@ -1,0 +1,8 @@
+{
+  "name": "CultivaTech",
+  "description": "CultivaTech: plataforma de agricultura de precisión y economía circular para café, arroz y cacao.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

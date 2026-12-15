@@ -18,7 +18,6 @@ export function CropRecordsPanel({ crop, data, update }: CropRecordsPanelProps) 
   const [section, setSection] = useState<'harvest' | 'diagnosis' | 'management'>(crop === 'cacao' ? 'diagnosis' : 'harvest');
 
   const title = crop === 'cafe' ? 'Cosecha y rendimiento del café' : crop === 'arroz' ? 'Cosecha y rendimiento del arroz' : 'Diagnóstico y manejo del cacao';
-  const records = crop === 'cafe' ? data.coffeeHarvests : crop === 'arroz' ? data.riceHarvests : data.cacaoDiagnoses;
 
   const total = useMemo(() => {
     if (crop === 'cafe') return data.coffeeHarvests.reduce((sum, item) => sum + item.totalKg, 0);
@@ -92,32 +91,35 @@ function RecordFormModal({ crop, section, open, onClose, data, update }: { crop:
   const [first, setFirst] = useState('');
   const [second, setSecond] = useState('');
   const [third, setThird] = useState('');
-  const [fourth, setFourth] = useState('');
   const [notes, setNotes] = useState('');
 
-  const close = () => { setLotName(''); setLotId(''); setDate(todayISO()); setFirst(''); setSecond(''); setThird(''); setFourth(''); setNotes(''); onClose(); };
+  const availableLots = crop === 'arroz' ? data.ricePlots : data.cacaoLots;
+  const canSave = crop === 'cafe' ? lotName.trim().length > 0 : lotId.length > 0;
+
+  const close = () => { setLotName(''); setLotId(''); setDate(todayISO()); setFirst(''); setSecond(''); setThird(''); setNotes(''); onClose(); };
   const save = () => {
+    if (!canSave) return;
     if (crop === 'cafe' && lotName.trim()) {
-      const record: CoffeeHarvest = { id: uid(), lotName: lotName.trim(), date, ripeKg: Number(first) || 0, totalKg: Number(second) || 0, quality: (third || 'mixta') as CoffeeHarvest['quality'], notes };
+      const record: CoffeeHarvest = { id: uid(), lotName: lotName.trim(), date, ripeKg: Math.max(0, Number(first) || 0), totalKg: Math.max(0, Number(second) || 0), quality: (third || 'mixta') as CoffeeHarvest['quality'], notes };
       update((prev) => ({ ...prev, coffeeHarvests: [record, ...prev.coffeeHarvests] }));
     } else if (crop === 'arroz' && lotId) {
-      const record: RiceHarvest = { id: uid(), plotId: lotId, date, productionKg: Number(first) || 0, areaHarvested: Number(second) || 0, grainMoisture: Number(third) || 0, rotationPhase: data.ricePlots.find((plot) => plot.id === lotId)?.rotationPhase ?? 0, notes };
+      const record: RiceHarvest = { id: uid(), plotId: lotId, date, productionKg: Math.max(0, Number(first) || 0), areaHarvested: Math.max(0, Number(second) || 0), grainMoisture: Math.max(0, Number(third) || 0), rotationPhase: data.ricePlots.find((plot) => plot.id === lotId)?.rotationPhase ?? 0, notes };
       update((prev) => ({ ...prev, riceHarvests: [record, ...prev.riceHarvests] }));
     } else if (crop === 'cacao' && lotId && section === 'diagnosis') {
-      const record: CacaoDiagnosis = { id: uid(), lotId, date, result: (first || 'sana') as CacaoDiagnosis['result'], affectedPods: Number(second) || 0, notes };
+      const record: CacaoDiagnosis = { id: uid(), lotId, date, result: (first || 'sana') as CacaoDiagnosis['result'], affectedPods: Math.min(100, Math.max(0, Number(second) || 0)), notes };
       update((prev) => ({ ...prev, cacaoDiagnoses: [record, ...prev.cacaoDiagnoses] }));
     } else if (crop === 'cacao' && lotId) {
-      const record: CacaoManagementRecord = { id: uid(), lotId, date, shadePercent: Number(first) || 0, shadeAction: (second || 'sin_cambio') as CacaoManagementRecord['shadeAction'], phytosanitaryAction: (third || 'ninguna') as CacaoManagementRecord['phytosanitaryAction'], notes };
+      const record: CacaoManagementRecord = { id: uid(), lotId, date, shadePercent: Math.min(100, Math.max(0, Number(first) || 0)), shadeAction: (second || 'sin_cambio') as CacaoManagementRecord['shadeAction'], phytosanitaryAction: (third || 'ninguna') as CacaoManagementRecord['phytosanitaryAction'], notes };
       update((prev) => ({ ...prev, cacaoManagement: [record, ...prev.cacaoManagement] }));
     } else return;
     close();
   };
 
   return <Modal open={open} onClose={close} title={crop === 'cacao' ? section === 'diagnosis' ? 'Diagnóstico de cacao' : 'Registro de sombra y manejo' : 'Registrar cosecha'}><div className="space-y-4">
-    {crop === 'cafe' ? <><Field label="Lote o sector" value={lotName} onChange={setLotName} placeholder="Ej: Lote alto" /><div className="grid grid-cols-2 gap-3"><Field label="Kg maduros" value={first} onChange={setFirst} type="number" /><Field label="Kg totales" value={second} onChange={setSecond} type="number" /></div><label className="label">Calidad<select value={third || 'mixta'} onChange={(event) => setThird(event.target.value)} className="input"><option value="selecta">Selecta</option><option value="mixta">Mixta</option><option value="baja">Baja</option></select></label></> : <><label className="label">Lote<select value={lotId} onChange={(event) => setLotId(event.target.value)} className="input"><option value="">Selecciona un lote</option>{(crop === 'arroz' ? data.ricePlots : data.cacaoLots).map((lot) => <option key={lot.id} value={lot.id}>{lot.name}</option>)}</select></label>{crop === 'arroz' ? <div className="grid grid-cols-3 gap-2"><Field label="Producción kg" value={first} onChange={setFirst} type="number" /><Field label="Área ha" value={second} onChange={setSecond} type="number" /><Field label="Humedad %" value={third} onChange={setThird} type="number" /></div> : section === 'diagnosis' ? <><label className="label">Resultado<select value={first || 'sana'} onChange={(event) => setFirst(event.target.value)} className="input"><option value="sana">Sin síntomas</option><option value="monilia">Monilia</option><option value="escoba_de_bruja">Escoba de bruja</option></select></label><Field label="Mazorcas afectadas %" value={second} onChange={setSecond} type="number" /></> : <div className="grid grid-cols-2 gap-3"><Field label="Sombra %" value={first} onChange={setFirst} type="number" /><SelectField label="Acción de sombra" value={second} onChange={setSecond} options={['sin_cambio', 'poda_sombra', 'siembra_sombra']} /><SelectField label="Manejo fitosanitario" value={third} onChange={setThird} options={['ninguna', 'poda_sanitaria', 'retiro_mazorcas', 'fungicida']} /></div>}</>}
-    <Field label="Fecha" value={date} onChange={setDate} type="date" /><label className="label">Notas<textarea value={notes} onChange={(event) => setNotes(event.target.value)} className="input" rows={2} /></label><button onClick={save} className="btn-primary w-full"><Check className="h-4 w-4" />Guardar registro</button>
+    {crop === 'cafe' ? <><Field label="Lote o sector" value={lotName} onChange={setLotName} placeholder="Ej: Lote alto" /><div className="grid grid-cols-2 gap-3"><Field label="Kg maduros" value={first} onChange={setFirst} type="number" /><Field label="Kg totales" value={second} onChange={setSecond} type="number" /></div><label className="label">Calidad<select value={third || 'mixta'} onChange={(event) => setThird(event.target.value)} className="input"><option value="selecta">Selecta</option><option value="mixta">Mixta</option><option value="baja">Baja</option></select></label></> : <><label className="label">Lote<select value={lotId} onChange={(event) => setLotId(event.target.value)} className="input"><option value="">Selecciona un lote</option>{availableLots.map((lot) => <option key={lot.id} value={lot.id}>{lot.name}</option>)}</select></label>{availableLots.length === 0 && <p className="text-xs text-harvest-700 bg-harvest-50 rounded-xl px-3 py-2">Primero crea al menos un lote en la pestaña principal del módulo para poder asociar este registro.</p>}{crop === 'arroz' ? <div className="grid grid-cols-3 gap-2"><Field label="Producción kg" value={first} onChange={setFirst} type="number" /><Field label="Área ha" value={second} onChange={setSecond} type="number" /><Field label="Humedad %" value={third} onChange={setThird} type="number" /></div> : section === 'diagnosis' ? <><label className="label">Resultado<select value={first || 'sana'} onChange={(event) => setFirst(event.target.value)} className="input"><option value="sana">Sin síntomas</option><option value="monilia">Monilia</option><option value="escoba_de_bruja">Escoba de bruja</option></select></label><Field label="Mazorcas afectadas %" value={second} onChange={setSecond} type="number" /></> : <div className="grid grid-cols-2 gap-3"><Field label="Sombra %" value={first} onChange={setFirst} type="number" /><SelectField label="Acción de sombra" value={second} onChange={setSecond} options={['sin_cambio', 'poda_sombra', 'siembra_sombra']} /><SelectField label="Manejo fitosanitario" value={third} onChange={setThird} options={['ninguna', 'poda_sanitaria', 'retiro_mazorcas', 'fungicida']} /></div>}</>}
+    <Field label="Fecha" value={date} onChange={setDate} type="date" /><label className="label">Notas<textarea value={notes} onChange={(event) => setNotes(event.target.value)} className="input" rows={2} /></label><button type="button" onClick={save} disabled={!canSave} className="btn-primary w-full disabled:opacity-50"><Check className="h-4 w-4" />Guardar registro</button>
   </div></Modal>;
 }
 
-function Field({ label, value, onChange, type = 'text', placeholder }: { label: string; value: string; onChange: (value: string) => void; type?: string; placeholder?: string }) { return <label className="label">{label}<input type={type} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} className="input" /></label>; }
+function Field({ label, value, onChange, type = 'text', placeholder }: { label: string; value: string; onChange: (value: string) => void; type?: string; placeholder?: string }) { return <label className="label">{label}<input type={type} min={type === 'number' ? '0' : undefined} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} className="input" /></label>; }
 function SelectField({ label, value, onChange, options }: { label: string; value: string; onChange: (value: string) => void; options: string[] }) { return <label className="label col-span-2">{label}<select value={value || options[0]} onChange={(event) => onChange(event.target.value)} className="input">{options.map((option) => <option key={option} value={option}>{option.replace(/_/g, ' ')}</option>)}</select></label>; }

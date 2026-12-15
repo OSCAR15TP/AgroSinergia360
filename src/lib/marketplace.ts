@@ -1,4 +1,18 @@
-import { supabase } from '@/lib/supabaseClient';
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getDocs,
+  limit,
+  query,
+  runTransaction,
+  serverTimestamp,
+  setDoc,
+  Timestamp,
+  updateDoc,
+  where,
+} from 'firebase/firestore';
+import { auth, clampStr, db, handleFirestoreError, OperationType, toValidDocId } from '@/lib/firebase';
 
 export const PLATFORM_COMMISSION_PERCENT = 10;
 
@@ -71,107 +85,267 @@ export interface PlaceOrderInput {
   deliveryNote: string;
 }
 
-const PRODUCT_COLUMNS = 'id, seller_id, name, description, category, unit, price, stock, is_active, created_at';
-const ORDER_COLUMNS = 'id, buyer_id, seller_id, product_id, product_name, quantity, unit, unit_price, total, commission_rate, commission, buyer_name, buyer_phone, delivery_note, status, created_at';
+function isoFromTimestamp(val: unknown): string {
+  if (val instanceof Timestamp) return val.toDate().toISOString();
+  if (typeof val === 'string') return val;
+  return new Date().toISOString();
+}
 
-function toProduct(row: Record<string, unknown>): MarketplaceProduct {
+function toProduct(id: string, row: Record<string, unknown>): MarketplaceProduct {
   return {
-    id: String(row.id),
-    seller_id: String(row.seller_id),
-    name: String(row.name),
+    id,
+    seller_id: String(row.sellerId ?? ''),
+    name: String(row.name ?? ''),
     description: String(row.description ?? ''),
     category: row.category as ProductCategory,
-    unit: String(row.unit),
-    price: Number(row.price),
-    stock: Number(row.stock),
-    is_active: Boolean(row.is_active),
-    created_at: String(row.created_at),
+    unit: String(row.unit ?? 'kg'),
+    price: Number(row.price ?? 0),
+    stock: Number(row.stock ?? 0),
+    is_active: Boolean(row.isActive),
+    created_at: isoFromTimestamp(row.createdAt),
   };
 }
 
-function toOrder(row: Record<string, unknown>): MarketplaceOrder {
+function toOrder(id: string, row: Record<string, unknown>): MarketplaceOrder {
   return {
-    id: String(row.id),
-    buyer_id: String(row.buyer_id),
-    seller_id: String(row.seller_id),
-    product_id: row.product_id ? String(row.product_id) : null,
-    product_name: String(row.product_name),
-    quantity: Number(row.quantity),
-    unit: String(row.unit),
-    unit_price: Number(row.unit_price),
-    total: Number(row.total),
-    commission_rate: Number(row.commission_rate),
-    commission: Number(row.commission),
-    buyer_name: String(row.buyer_name),
-    buyer_phone: String(row.buyer_phone),
-    delivery_note: String(row.delivery_note ?? ''),
+    id,
+    buyer_id: String(row.buyerId ?? ''),
+    seller_id: String(row.sellerId ?? ''),
+    product_id: row.productId ? String(row.productId) : null,
+    product_name: String(row.productName ?? ''),
+    quantity: Number(row.quantity ?? 0),
+    unit: String(row.unit ?? 'kg'),
+    unit_price: Number(row.unitPrice ?? 0),
+    total: Number(row.total ?? 0),
+    commission_rate: Number(row.commissionRate ?? 0),
+    commission: Number(row.commission ?? 0),
+    buyer_name: String(row.buyerName ?? ''),
+    buyer_phone: String(row.buyerPhone ?? ''),
+    delivery_note: String(row.deliveryNote ?? ''),
     status: row.status as OrderStatus,
-    created_at: String(row.created_at),
+    created_at: isoFromTimestamp(row.createdAt),
   };
 }
 
 export async function fetchStoreProducts(userId: string): Promise<MarketplaceProduct[]> {
-  const { data, error } = await supabase
-    .from('marketplace_products')
-    .select(PRODUCT_COLUMNS)
-    .eq('is_active', true)
-    .neq('seller_id', userId)
-    .order('created_at', { ascending: false });
-  if (error) throw error;
-  return (data ?? []).map((row) => toProduct(row as Record<string, unknown>));
+  if (!auth.currentUser) return [];
+  const path = 'marketplaceProducts';
+  try {
+    const q = query(
+      collection(db, path),
+      where('isActive', '==', true),
+      limit(50)
+    );
+    const snap = await getDocs(q);
+    return snap.docs
+      .map((d) => toProduct(d.id, d.data() as Record<string, unknown>))
+      .filter((p) => p.seller_id !== userId)
+      .sort((a, b) => b.created_at.localeCompare(a.created_at));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
 }
 
 export async function fetchMyProducts(userId: string): Promise<MarketplaceProduct[]> {
-  const { data, error } = await supabase
-    .from('marketplace_products')
-    .select(PRODUCT_COLUMNS)
-    .eq('seller_id', userId)
-    .order('created_at', { ascending: false });
-  if (error) throw error;
-  return (data ?? []).map((row) => toProduct(row as Record<string, unknown>));
+  if (!auth.currentUser) return [];
+  const path = 'marketplaceProducts';
+  try {
+    const q = query(
+      collection(db, path),
+      where('sellerId', '==', userId),
+      limit(50)
+    );
+    const snap = await getDocs(q);
+    return snap.docs
+      .map((d) => toProduct(d.id, d.data() as Record<string, unknown>))
+      .sort((a, b) => b.created_at.localeCompare(a.created_at));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
 }
 
 export async function createProduct(input: ProductInput): Promise<void> {
-  const { error } = await supabase.from('marketplace_products').insert(input);
-  if (error) throw error;
+  const uid = auth.currentUser?.uid;
+  if (!uid) throw new Error('Sign in required');
+  const docRef = doc(collection(db, 'marketplaceProducts'));
+  const path = `marketplaceProducts/${docRef.id}`;
+  try {
+    await setDoc(docRef, {
+      sellerId: uid,
+      name: clampStr(input.name, 120) || 'Producto',
+      description: clampStr(input.description, 1000),
+      category: input.category,
+      unit: clampStr(input.unit, 20) || 'kg',
+      price: Math.max(0.01, Math.round(Number(input.price) * 100) / 100),
+      stock: Math.max(0, Math.min(1_000_000, Math.trunc(Number(input.stock)))),
+      isActive: Boolean(input.is_active),
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, path);
+  }
 }
 
 export async function updateProduct(productId: string, input: ProductInput): Promise<void> {
-  const { error } = await supabase.from('marketplace_products').update(input).eq('id', productId);
-  if (error) throw error;
+  const validId = toValidDocId(productId);
+  const path = `marketplaceProducts/${validId}`;
+  try {
+    await updateDoc(doc(db, 'marketplaceProducts', validId), {
+      name: clampStr(input.name, 120) || 'Producto',
+      description: clampStr(input.description, 1000),
+      category: input.category,
+      unit: clampStr(input.unit, 20) || 'kg',
+      price: Math.max(0.01, Math.round(Number(input.price) * 100) / 100),
+      stock: Math.max(0, Math.min(1_000_000, Math.trunc(Number(input.stock)))),
+      isActive: Boolean(input.is_active),
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
 }
 
 export async function deleteProduct(productId: string): Promise<void> {
-  const { error } = await supabase.from('marketplace_products').delete().eq('id', productId);
-  if (error) throw error;
+  const validId = toValidDocId(productId);
+  const path = `marketplaceProducts/${validId}`;
+  try {
+    await deleteDoc(doc(db, 'marketplaceProducts', validId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
 }
 
 export async function fetchMyOrders(): Promise<MarketplaceOrder[]> {
-  const { data, error } = await supabase
-    .from('marketplace_orders')
-    .select(ORDER_COLUMNS)
-    .order('created_at', { ascending: false });
-  if (error) throw error;
-  return (data ?? []).map((row) => toOrder(row as Record<string, unknown>));
+  const uid = auth.currentUser?.uid;
+  if (!uid) return [];
+  const path = 'marketplaceOrders';
+  try {
+    const [buyerSnap, sellerSnap] = await Promise.all([
+      getDocs(query(collection(db, path), where('buyerId', '==', uid), limit(50))),
+      getDocs(query(collection(db, path), where('sellerId', '==', uid), limit(50))),
+    ]);
+    const byId = new Map<string, MarketplaceOrder>();
+    for (const d of [...buyerSnap.docs, ...sellerSnap.docs]) {
+      byId.set(d.id, toOrder(d.id, d.data() as Record<string, unknown>));
+    }
+    return Array.from(byId.values()).sort((a, b) => b.created_at.localeCompare(a.created_at));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
 }
 
 export async function placeOrder(input: PlaceOrderInput): Promise<void> {
-  const { error } = await supabase.rpc('place_marketplace_order', {
-    p_product_id: input.productId,
-    p_quantity: input.quantity,
-    p_buyer_name: input.buyerName,
-    p_buyer_phone: input.buyerPhone,
-    p_delivery_note: input.deliveryNote,
-  });
-  if (error) throw error;
+  const uid = auth.currentUser?.uid;
+  if (!uid) throw new Error('Sign in required');
+
+  const qty = Math.trunc(Number(input.quantity));
+  if (!Number.isInteger(qty) || qty < 1 || qty > 1000) {
+    throw new Error('Invalid quantity');
+  }
+
+  const productId = toValidDocId(input.productId);
+  const productRef = doc(db, 'marketplaceProducts', productId);
+  const orderRef = doc(collection(db, 'marketplaceOrders'));
+  const path = `marketplaceOrders/${orderRef.id}`;
+
+  try {
+    await runTransaction(db, async (tx) => {
+      const productSnap = await tx.get(productRef);
+      if (!productSnap.exists()) throw new Error('Product is not available');
+      const product = productSnap.data() as Record<string, unknown>;
+      if (!product.isActive) throw new Error('Product is not available');
+      const sellerId = String(product.sellerId ?? '');
+      if (sellerId === uid) throw new Error('You cannot buy your own product');
+
+      const currentStock = Number(product.stock ?? 0);
+      if (currentStock < qty) throw new Error('Not enough stock');
+
+      const unitPrice = Number(product.price ?? 0);
+      const total = Math.round(unitPrice * qty * 100) / 100;
+      const commission = commissionFor(total);
+
+      tx.update(productRef, {
+        stock: currentStock - qty,
+        lastOrderId: orderRef.id,
+        updatedAt: serverTimestamp(),
+      });
+
+      tx.set(orderRef, {
+        buyerId: uid,
+        sellerId,
+        productId,
+        productName: String(product.name ?? ''),
+        quantity: qty,
+        unit: String(product.unit ?? 'kg'),
+        unitPrice,
+        total,
+        commissionRate: PLATFORM_COMMISSION_PERCENT / 100,
+        commission,
+        buyerName: clampStr(input.buyerName, 120) || 'Comprador',
+        buyerPhone: clampStr(input.buyerPhone, 30),
+        deliveryNote: clampStr(input.deliveryNote, 500),
+        status: 'pending',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    });
+  } catch (error) {
+    if (error instanceof Error && KNOWN_ERRORS.some((entry) => error.message.includes(entry.match))) {
+      throw error;
+    }
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
 }
 
 export async function changeOrderStatus(orderId: string, status: OrderStatus): Promise<void> {
-  const { error } = await supabase.rpc('set_marketplace_order_status', {
-    p_order_id: orderId,
-    p_status: status,
-  });
-  if (error) throw error;
+  const uid = auth.currentUser?.uid;
+  if (!uid) throw new Error('Sign in required');
+
+  const validOrderId = toValidDocId(orderId);
+  const orderRef = doc(db, 'marketplaceOrders', validOrderId);
+  const path = `marketplaceOrders/${validOrderId}`;
+
+  try {
+    await runTransaction(db, async (tx) => {
+      const orderSnap = await tx.get(orderRef);
+      if (!orderSnap.exists()) throw new Error('Order not found');
+      const order = orderSnap.data() as Record<string, unknown>;
+      const currentStatus = order.status as OrderStatus;
+      const isSeller = order.sellerId === uid;
+      const isBuyer = order.buyerId === uid;
+
+      const allowed =
+        (currentStatus === 'pending' && (status === 'confirmed' || status === 'cancelled') && (isSeller || (isBuyer && status === 'cancelled'))) ||
+        (currentStatus === 'confirmed' && (status === 'delivered' || status === 'cancelled') && isSeller);
+
+      if (!allowed) throw new Error('Invalid status change');
+
+      if (status === 'cancelled' && typeof order.productId === 'string' && order.productId) {
+        const productRef = doc(db, 'marketplaceProducts', toValidDocId(order.productId));
+        const productSnap = await tx.get(productRef);
+        if (productSnap.exists()) {
+          const currentStock = Number(productSnap.data().stock ?? 0);
+          const qty = Number(order.quantity ?? 0);
+          tx.update(productRef, {
+            stock: currentStock + qty,
+            lastOrderId: validOrderId,
+            updatedAt: serverTimestamp(),
+          });
+        }
+      }
+
+      tx.update(orderRef, {
+        status,
+        updatedAt: serverTimestamp(),
+      });
+    });
+  } catch (error) {
+    if (error instanceof Error && KNOWN_ERRORS.some((entry) => error.message.includes(entry.match))) {
+      throw error;
+    }
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
 }
 
 const KNOWN_ERRORS: { match: string; message: string }[] = [
@@ -184,18 +358,18 @@ const KNOWN_ERRORS: { match: string; message: string }[] = [
 ];
 
 export function marketplaceErrorMessage(error: unknown): string {
-  const details = typeof error === 'object' && error !== null ? error as { message?: unknown; code?: unknown; status?: unknown } : {};
+  const details = typeof error === 'object' && error !== null ? (error as { message?: unknown; code?: unknown }) : {};
   const raw = error instanceof Error ? error.message : typeof details.message === 'string' ? details.message : '';
   const code = typeof details.code === 'string' ? details.code : '';
   const normalized = `${code} ${raw}`.toLowerCase();
   const known = KNOWN_ERRORS.find((entry) => raw.includes(entry.match));
 
   if (known) return known.message;
-  if (code === '42501' || normalized.includes('permission denied') || normalized.includes('jwt') || normalized.includes('sign in required') || normalized.includes('authenticated')) {
-    return 'La tienda requiere una cuenta iniciada. CultivaTech está funcionando en modo local y esta función necesita permisos de usuario.';
+  if (normalized.includes('permission') || normalized.includes('sign in required')) {
+    return 'La tienda requiere haber iniciado sesión con tu cuenta verificada.';
   }
-  if (normalized.includes('failed to fetch') || normalized.includes('networkerror') || normalized.includes('network request failed') || normalized.includes('load failed')) {
-    return 'No se pudo contactar el servicio de la tienda. Comprueba la conexión y vuelve a intentarlo.';
+  if (normalized.includes('failed to fetch') || normalized.includes('networkerror') || normalized.includes('unavailable')) {
+    return 'No se pudo contactar la base de datos. Comprueba la conexión y vuelve a intentarlo.';
   }
   return raw ? `Error del servicio de la tienda: ${raw}` : 'La tienda devolvió un error sin detalle.';
 }

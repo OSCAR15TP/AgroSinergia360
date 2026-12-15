@@ -1,0 +1,408 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing PII isolated under the user's own document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "FarmConfig": {
+      "title": "FarmConfig",
+      "description": "User's private farm configuration and enabled crop modules.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmName": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 160 },
+        "size": { "type": "number" },
+        "modules": { "type": "object" },
+        "lastBackup": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "farmName", "location", "size", "modules", "updatedAt"]
+    },
+    "CoffeeDiagnosis": {
+      "title": "CoffeeDiagnosis",
+      "description": "Coffee crop health diagnosis and soil analysis record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 32 },
+        "result": { "type": "string", "enum": ["sana", "roya", "minador", "antracnosis", "ojo_de_gallo"] },
+        "confidence": { "type": "number" },
+        "soilParams": { "type": "object" },
+        "recommendation": { "type": "string", "maxLength": 2000 },
+        "recommendationType": { "type": "string", "enum": ["none", "podar", "fertilizar", "mipe", "monitorear"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "date", "result", "confidence", "soilParams", "recommendation", "recommendationType", "notes", "createdAt"]
+    },
+    "CoffeeHarvest": {
+      "title": "CoffeeHarvest",
+      "description": "Coffee harvest record for a lot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lotName": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "maxLength": 32 },
+        "ripeKg": { "type": "number" },
+        "totalKg": { "type": "number" },
+        "quality": { "type": "string", "enum": ["selecta", "mixta", "baja"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "lotName", "date", "ripeKg", "totalKg", "quality", "notes", "createdAt"]
+    },
+    "RicePlot": {
+      "title": "RicePlot",
+      "description": "Rice plot with rotation phase and soil moisture status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "area": { "type": "number" },
+        "status": { "type": "string", "enum": ["produccion", "rotacion", "pastura", "preparacion"] },
+        "rotationPhase": { "type": "number" },
+        "soilMoisture": { "type": "number" },
+        "moistureZones": { "type": "array" },
+        "lastRotationDate": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "area", "status", "rotationPhase", "soilMoisture", "lastRotationDate", "notes", "updatedAt"]
+    },
+    "RiceHarvest": {
+      "title": "RiceHarvest",
+      "description": "Rice plot harvest record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "plotId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 32 },
+        "productionKg": { "type": "number" },
+        "areaHarvested": { "type": "number" },
+        "grainMoisture": { "type": "number" },
+        "rotationPhase": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "plotId", "date", "productionKg", "areaHarvested", "grainMoisture", "rotationPhase", "notes", "createdAt"]
+    },
+    "CacaoLot": {
+      "title": "CacaoLot",
+      "description": "Cacao plantation lot metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "area": { "type": "number" },
+        "trees": { "type": "number" },
+        "variety": { "type": "string", "maxLength": 120 },
+        "plantingYear": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "area", "trees", "variety", "notes", "updatedAt"]
+    },
+    "CacaoHarvest": {
+      "title": "CacaoHarvest",
+      "description": "Cacao harvest record linked to a cacao lot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lotId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 32 },
+        "pods": { "type": "number" },
+        "wetKg": { "type": "number" },
+        "dryKg": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "lotId", "date", "pods", "wetKg", "dryKg", "notes", "createdAt"]
+    },
+    "CacaoDiagnosis": {
+      "title": "CacaoDiagnosis",
+      "description": "Cacao phytosanitary diagnosis record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lotId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 32 },
+        "result": { "type": "string", "enum": ["sana", "monilia", "escoba_de_bruja"] },
+        "affectedPods": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "lotId", "date", "result", "affectedPods", "notes", "createdAt"]
+    },
+    "CacaoManagementRecord": {
+      "title": "CacaoManagementRecord",
+      "description": "Cacao shade and phytosanitary management log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lotId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 32 },
+        "shadePercent": { "type": "number" },
+        "shadeAction": { "type": "string", "enum": ["sin_cambio", "poda_sombra", "siembra_sombra"] },
+        "phytosanitaryAction": { "type": "string", "enum": ["ninguna", "poda_sanitaria", "retiro_mazorcas", "fungicida"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "lotId", "date", "shadePercent", "shadeAction", "phytosanitaryAction", "notes", "createdAt"]
+    },
+    "FarmEvent": {
+      "title": "FarmEvent",
+      "description": "Scheduled farm activity or task.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 32 },
+        "type": { "type": "string", "enum": ["diagnostico", "rotacion", "riego", "cosecha", "poda", "fertilizacion", "sanidad", "monitoreo"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "module": { "type": "string", "enum": ["coffee", "rice", "cacao", "general"] },
+        "done": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "date", "type", "title", "description", "module", "done", "updatedAt"]
+    },
+    "EconomicRecord": {
+      "title": "EconomicRecord",
+      "description": "Farm production costs and revenue record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "module": { "type": "string", "enum": ["coffee", "rice"] },
+        "date": { "type": "string", "maxLength": 32 },
+        "area": { "type": "number" },
+        "productionKg": { "type": "number" },
+        "pricePerKg": { "type": "number" },
+        "costs": { "type": "object" },
+        "mermaPct": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "module", "date", "area", "productionKg", "pricePerKg", "costs", "mermaPct", "notes", "updatedAt"]
+    },
+    "CarbonRecord": {
+      "title": "CarbonRecord",
+      "description": "Carbon footprint and shade sequestration record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 32 },
+        "area": { "type": "number" },
+        "fertilizerKg": { "type": "number" },
+        "fuelLiters": { "type": "number" },
+        "fuelType": { "type": "string", "enum": ["diesel", "gasolina", "electrico"] },
+        "electricityKwh": { "type": "number" },
+        "shadeTrees": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "date", "area", "fertilizerKg", "fuelLiters", "fuelType", "electricityKwh", "shadeTrees", "notes", "updatedAt"]
+    },
+    "AssistantMessage": {
+      "title": "AssistantMessage",
+      "description": "Private AgroIA conversation message.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "area": { "type": "string", "enum": ["cafe", "arroz", "cacao"] },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string", "maxLength": 12000 },
+        "sources": { "type": "array" },
+        "timestamp": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "area", "role", "text", "sources", "timestamp", "createdAt"]
+    },
+    "AssistantSavedChat": {
+      "title": "AssistantSavedChat",
+      "description": "Archived AgroIA conversation snapshot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "area": { "type": "string", "enum": ["cafe", "arroz", "cacao"] },
+        "messages": { "type": "array" },
+        "date": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "area", "messages", "date", "createdAt"]
+    },
+    "AssistantFeedback": {
+      "title": "AssistantFeedback",
+      "description": "User rating and optional review consent for an AgroIA answer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "messageId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "area": { "type": "string", "enum": ["cafe", "arroz", "cacao"] },
+        "guideTitle": { "type": "string", "maxLength": 160 },
+        "helpful": { "type": "boolean" },
+        "consentToReview": { "type": "boolean" },
+        "question": { "type": "string", "maxLength": 4000 },
+        "answer": { "type": "string", "maxLength": 12000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "messageId", "area", "helpful", "consentToReview", "createdAt"]
+    },
+    "MarketplaceProduct": {
+      "title": "MarketplaceProduct",
+      "description": "Agricultural product listing in the shared farmer marketplace.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["cacao", "cafe", "arroz", "frutas", "hortalizas", "otros"] },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "price": { "type": "number" },
+        "stock": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "lastOrderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "name", "description", "category", "unit", "price", "stock", "isActive", "createdAt", "updatedAt"]
+    },
+    "MarketplaceOrder": {
+      "title": "MarketplaceOrder",
+      "description": "Order placed between a buyer and a seller in the marketplace.",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "unitPrice": { "type": "number" },
+        "total": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "commission": { "type": "number" },
+        "buyerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "buyerPhone": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "deliveryNote": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "delivered", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "buyerId",
+        "sellerId",
+        "productId",
+        "productName",
+        "quantity",
+        "unit",
+        "unitPrice",
+        "total",
+        "commissionRate",
+        "commission",
+        "buyerName",
+        "buyerPhone",
+        "deliveryNote",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile containing PII."
+    },
+    "/users/{userId}/farmConfig/{configId}": {
+      "schema": { "$ref": "#/entities/FarmConfig" },
+      "description": "User's private farm configuration."
+    },
+    "/users/{userId}/coffeeDiagnoses/{itemId}": {
+      "schema": { "$ref": "#/entities/CoffeeDiagnosis" },
+      "description": "User's coffee diagnosis records."
+    },
+    "/users/{userId}/coffeeHarvests/{itemId}": {
+      "schema": { "$ref": "#/entities/CoffeeHarvest" },
+      "description": "User's coffee harvest records."
+    },
+    "/users/{userId}/ricePlots/{itemId}": {
+      "schema": { "$ref": "#/entities/RicePlot" },
+      "description": "User's rice plot records."
+    },
+    "/users/{userId}/riceHarvests/{itemId}": {
+      "schema": { "$ref": "#/entities/RiceHarvest" },
+      "description": "User's rice harvest records."
+    },
+    "/users/{userId}/cacaoLots/{itemId}": {
+      "schema": { "$ref": "#/entities/CacaoLot" },
+      "description": "User's cacao lots."
+    },
+    "/users/{userId}/cacaoHarvests/{itemId}": {
+      "schema": { "$ref": "#/entities/CacaoHarvest" },
+      "description": "User's cacao harvest records."
+    },
+    "/users/{userId}/cacaoDiagnoses/{itemId}": {
+      "schema": { "$ref": "#/entities/CacaoDiagnosis" },
+      "description": "User's cacao diagnosis records."
+    },
+    "/users/{userId}/cacaoManagement/{itemId}": {
+      "schema": { "$ref": "#/entities/CacaoManagementRecord" },
+      "description": "User's cacao management records."
+    },
+    "/users/{userId}/events/{itemId}": {
+      "schema": { "$ref": "#/entities/FarmEvent" },
+      "description": "User's scheduled farm events."
+    },
+    "/users/{userId}/economicRecords/{itemId}": {
+      "schema": { "$ref": "#/entities/EconomicRecord" },
+      "description": "User's economic records."
+    },
+    "/users/{userId}/carbonRecords/{itemId}": {
+      "schema": { "$ref": "#/entities/CarbonRecord" },
+      "description": "User's carbon records."
+    },
+    "/users/{userId}/assistantMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/AssistantMessage" },
+      "description": "User's active AgroIA chat messages."
+    },
+    "/users/{userId}/assistantSavedChats/{chatId}": {
+      "schema": { "$ref": "#/entities/AssistantSavedChat" },
+      "description": "User's saved AgroIA chat snapshots."
+    },
+    "/assistantFeedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/AssistantFeedback" },
+      "description": "User-submitted feedback on AgroIA answers."
+    },
+    "/marketplaceProducts/{productId}": {
+      "schema": { "$ref": "#/entities/MarketplaceProduct" },
+      "description": "Marketplace products listed by farmers."
+    },
+    "/marketplaceOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/MarketplaceOrder" },
+      "description": "Marketplace orders shared between buyer and seller."
+    }
+  }
+}

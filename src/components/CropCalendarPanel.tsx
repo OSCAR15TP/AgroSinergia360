@@ -5,7 +5,7 @@ import {
   BookOpen, ChevronDown, ChevronUp, CalendarDays, Info,
 } from 'lucide-react';
 import type { AppData, FarmEvent } from '@/types';
-import type { CropKey, PhenologyStage, CalendarActivity } from '@/lib/cropCalendar';
+import type { CropKey, CalendarActivity } from '@/lib/cropCalendar';
 import {
   getCropCalendar, getActivitiesForStage, findGuideSectionForActivity,
   CATEGORY_LABELS, CATEGORY_COLORS,
@@ -52,10 +52,10 @@ export function CropCalendarPanel({ crop, data, update, guide }: CropCalendarPan
   );
 
   const isActivityDone = (activityId: string): boolean => {
-    return cropEvents.some((e) => e.title.includes(activityId) || e.description.includes(activityId));
+    return cropEvents.some((e) => (e.title.includes(activityId) || e.description.includes(activityId)) && e.done);
   };
 
-  const toggleActivity = (activity: CalendarActivity, stage: PhenologyStage) => {
+  const toggleActivity = (activity: CalendarActivity) => {
     const existing = cropEvents.find((e) => e.title.includes(activity.id));
     if (existing) {
       update((prev) => ({
@@ -72,7 +72,7 @@ export function CropCalendarPanel({ crop, data, update, guide }: CropCalendarPan
         title: `${activity.id} — ${activity.title}`,
         description: activity.description,
         module: moduleKey as FarmEvent['module'],
-        done: false,
+        done: true,
       };
       update((prev) => ({ ...prev, events: [newEvent, ...prev.events] }));
     }
@@ -93,7 +93,7 @@ export function CropCalendarPanel({ crop, data, update, guide }: CropCalendarPan
 
         {/* Stage timeline */}
         <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2">
-          {calendar.stages.map((stage, index) => {
+          {calendar.stages.map((stage) => {
             const Icon = STAGE_ICONS[stage.icon] ?? Sprout;
             const isActive = stage.id === activeStageId;
             return (
@@ -144,7 +144,7 @@ export function CropCalendarPanel({ crop, data, update, guide }: CropCalendarPan
                     key={activity.id}
                     activity={activity}
                     done={isActivityDone(activity.id)}
-                    onToggle={() => toggleActivity(activity, stage)}
+                    onToggle={() => toggleActivity(activity)}
                     guide={guide}
                   />
                 ))}

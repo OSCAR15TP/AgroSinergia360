@@ -18,13 +18,86 @@ import { CarbonPage } from '@/pages/CarbonPage';
 import { BiomassPage } from '@/pages/BiomassPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { DocsPage } from '@/pages/DocsPage';
-import { UserProfile } from '@/components/UserProfile';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { LoginPage } from '@/pages/LoginPage';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, MailCheck, RefreshCw, LogOut } from 'lucide-react';
+
+function EmailVerificationGate({ email }: { email: string }) {
+  const { resendVerification, refreshUser, signOut } = useAuth();
+  const [status, setStatus] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState<'refresh' | 'resend' | null>(null);
+
+  const handleCheck = async () => {
+    setBusy('refresh');
+    setStatus(null);
+    setError(null);
+    const verified = await refreshUser();
+    setBusy(null);
+    if (!verified) {
+      setStatus('Tu correo aún aparece pendiente de verificación. Revisa tu bandeja de entrada o carpeta de spam.');
+    }
+  };
+
+  const handleResend = async () => {
+    setBusy('resend');
+    setStatus(null);
+    setError(null);
+    const res = await resendVerification();
+    setBusy(null);
+    if (res.error) setError(res.error);
+    else setStatus('Enviamos un nuevo enlace de verificación a tu correo.');
+  };
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-[#f8f7f4] px-4 dark:bg-earth-900">
+      <div className="card w-full max-w-md p-6 text-center space-y-4">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-grove-100 text-grove-700">
+          <MailCheck className="h-7 w-7" />
+        </div>
+        <div>
+          <h1 className="font-serif text-xl font-bold text-earth-900 dark:text-earth-100">Verifica tu correo electrónico</h1>
+          <p className="mt-2 text-sm text-earth-600 dark:text-earth-300">
+            Enviamos un enlace de confirmación a <span className="font-semibold">{email}</span>. Ábrelo para activar tu cuenta y sincronizar tus datos.
+          </p>
+        </div>
+
+        {status && <p className="rounded-xl bg-grove-50 px-3 py-2 text-xs text-grove-800">{status}</p>}
+        {error && <p className="rounded-xl bg-clay-50 px-3 py-2 text-xs text-clay-700">{error}</p>}
+
+        <div className="space-y-2 pt-1">
+          <button
+            type="button"
+            onClick={() => void handleCheck()}
+            disabled={busy !== null}
+            className="btn-primary w-full justify-center"
+          >
+            <RefreshCw className={`h-4 w-4 ${busy === 'refresh' ? 'animate-spin' : ''}`} />
+            Ya verifiqué mi correo
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleResend()}
+            disabled={busy !== null}
+            className="btn-secondary w-full justify-center"
+          >
+            Reenviar correo de verificación
+          </button>
+          <button
+            type="button"
+            onClick={() => void signOut()}
+            className="btn-ghost w-full justify-center text-clay-600"
+          >
+            <LogOut className="h-4 w-4" /> Usar otra cuenta
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function AppContent() {
-  const { user, loading } = useAuth();
+  const { user, loading, authReady } = useAuth();
 
   if (loading) {
     return <div className="flex min-h-screen items-center justify-center bg-[#f8f7f4] dark:bg-earth-900" />;
@@ -32,13 +105,16 @@ function AppContent() {
   if (!user) {
     return <LoginPage />;
   }
+  if (!user.emailVerified) {
+    return <EmailVerificationGate email={user.email} />;
+  }
 
-  return <FarmWorkspace key={user.id} user={user} />;
+  return <FarmWorkspace key={user.id} user={user} authReady={authReady} />;
 }
 
-function FarmWorkspace({ user }: { user: AppUser }) {
+function FarmWorkspace({ user, authReady }: { user: AppUser; authReady: boolean }) {
   const [page, setPage] = useState<Page>('dashboard');
-  const { data, update, isOnline, resetData, exportData, importData, cloudSynced } = useAppData(user.id, user.email);
+  const { data, update, isOnline, resetData, exportData, importData, cloudSynced } = useAppData(user.id, authReady);
   const { settings } = useSettings();
 
   useEffect(() => {

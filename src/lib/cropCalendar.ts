@@ -256,7 +256,6 @@ export function getActivitiesForStage(crop: CropKey, stageId: string): CalendarA
 }
 
 export function findGuideSectionForActivity(guide: LocalGuide, activity: CalendarActivity): GuideSection | null {
-  const query = activity.guideKeywords.join(' ');
   const sections = guide.sections;
   let best: { section: GuideSection; score: number } | null = null;
   for (const section of sections) {

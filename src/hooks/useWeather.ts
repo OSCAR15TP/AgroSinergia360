@@ -16,6 +16,7 @@ const CACHE_KEY = 'agro360_weather_cache';
 const CACHE_TTL = 30 * 60 * 1000; // 30 min
 
 interface WeatherCache {
+  query?: string;
   lat: number;
   lon: number;
   name: string;
@@ -33,11 +34,12 @@ function getLocalDateISO(): string {
   return `${year}-${month}-${day}`;
 }
 
-function loadCache(): WeatherCache | null {
+function loadCache(queryKey: string): WeatherCache | null {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as WeatherCache;
+    if ((parsed.query ?? '') !== queryKey) return null;
     if (Date.now() - parsed.timestamp > CACHE_TTL) return null;
     if (parsed.forecast[0]?.date !== getLocalDateISO()) return null;
     return parsed;
@@ -62,7 +64,9 @@ export function useWeather(locationQuery?: string) {
   const [error, setError] = useState<string | null>(null);
   const [locationName, setLocationName] = useState<string>(DEFAULT_NAME);
 
-  const loadWeather = useCallback(async (lat: number, lon: number, name?: string) => {
+  const normalizedQuery = (locationQuery ?? '').trim().toLowerCase();
+
+  const loadWeather = useCallback(async (lat: number, lon: number, name?: string, cacheQueryKey = normalizedQuery) => {
     setLoading(true);
     setError(null);
     try {
@@ -75,6 +79,7 @@ export function useWeather(locationQuery?: string) {
       setFungalRisk(f.fungalRisk);
       setLocationName(name ?? w.locationName);
       saveCache({
+        query: cacheQueryKey,
         lat, lon, name: name ?? w.locationName,
         weather: w, forecast: f.daily, fungalRisk: f.fungalRisk,
         timestamp: Date.now(),
@@ -84,10 +89,10 @@ export function useWeather(locationQuery?: string) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [normalizedQuery]);
 
   useEffect(() => {
-    const cached = loadCache();
+    const cached = loadCache(normalizedQuery);
     if (cached) {
       setWeather(cached.weather);
       setForecast(cached.forecast);
@@ -102,18 +107,18 @@ export function useWeather(locationQuery?: string) {
         try {
           const results = await geocodeLocation(locationQuery);
           if (results.length > 0) {
-            await loadWeather(results[0].lat, results[0].lon, results[0].name);
+            await loadWeather(results[0].lat, results[0].lon, results[0].name, normalizedQuery);
           } else {
-            await loadWeather(DEFAULT_LAT, DEFAULT_LON, DEFAULT_NAME);
+            await loadWeather(DEFAULT_LAT, DEFAULT_LON, DEFAULT_NAME, normalizedQuery);
           }
         } catch {
-          await loadWeather(DEFAULT_LAT, DEFAULT_LON, DEFAULT_NAME);
+          await loadWeather(DEFAULT_LAT, DEFAULT_LON, DEFAULT_NAME, normalizedQuery);
         }
       })();
     } else {
-      loadWeather(DEFAULT_LAT, DEFAULT_LON, DEFAULT_NAME);
+      loadWeather(DEFAULT_LAT, DEFAULT_LON, DEFAULT_NAME, '');
     }
-  }, [locationQuery, loadWeather]);
+  }, [locationQuery, normalizedQuery, loadWeather]);
 
   const searchLocation = useCallback(async (query: string) => {
     if (!query.trim()) return;
@@ -121,7 +126,7 @@ export function useWeather(locationQuery?: string) {
     try {
       const results = await geocodeLocation(query);
       if (results.length > 0) {
-        await loadWeather(results[0].lat, results[0].lon, results[0].name);
+        await loadWeather(results[0].lat, results[0].lon, results[0].name, query.trim().toLowerCase());
       } else {
         setError('No se encontró la ubicación');
         setLoading(false);

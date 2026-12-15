@@ -18,8 +18,9 @@ export function PlaceOrderModal({ product, onClose, onPlaced }: PlaceOrderModalP
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const maxQuantity = Math.min(product.stock, 1000);
   const quantityValue = Number(quantity);
-  const quantityValid = Number.isInteger(quantityValue) && quantityValue >= 1 && quantityValue <= product.stock;
+  const quantityValid = Number.isInteger(quantityValue) && quantityValue >= 1 && quantityValue <= maxQuantity;
   const valid = quantityValid && buyerName.trim().length > 0 && buyerPhone.trim().length >= 4;
   const total = quantityValid ? product.price * quantityValue : 0;
 
@@ -51,8 +52,8 @@ export function PlaceOrderModal({ product, onClose, onPlaced }: PlaceOrderModalP
         {error && <Alert type="danger">{error}</Alert>}
         <div>
           <label className="label">Cantidad ({product.unit})</label>
-          <input type="number" min="1" max={product.stock} step="1" value={quantity} onChange={(e) => setQuantity(e.target.value)} className="input" />
-          <p className="text-xs text-earth-500 mt-1">Disponible: {product.stock} {product.unit}</p>
+          <input type="number" min="1" max={maxQuantity} step="1" value={quantity} onChange={(e) => setQuantity(e.target.value)} className="input" />
+          <p className="text-xs text-earth-500 mt-1">Disponible: {product.stock} {product.unit}{product.stock > 1000 ? ' (máximo 1000 por pedido)' : ''}</p>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>

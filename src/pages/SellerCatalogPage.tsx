@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Alert } from '@/components/Alert';
 import { EmptyState } from '@/components/UI';
+import { Modal } from '@/components/Modal';
 import { TabButton } from '@/components/TabButton';
 import { OrderList } from '@/components/marketplace/OrderList';
 import { ProductFormModal } from '@/components/marketplace/ProductFormModal';
@@ -31,6 +32,8 @@ export function SellerCatalogPage({ userId }: SellerCatalogPageProps) {
   const [actionError, setActionError] = useState<string | null>(null);
   const [editing, setEditing] = useState<MarketplaceProduct | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [deletingProduct, setDeletingProduct] = useState<MarketplaceProduct | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const loadAll = useCallback(async () => {
     setLoadError(null);
@@ -60,15 +63,19 @@ export function SellerCatalogPage({ userId }: SellerCatalogPageProps) {
     setShowForm(true);
   };
 
-  const handleDelete = async (product: MarketplaceProduct) => {
-    if (!window.confirm(`¿Eliminar "${product.name}" de tu tienda?`)) return;
+  const confirmDelete = async () => {
+    if (!deletingProduct || deleting) return;
+    setDeleting(true);
     setActionError(null);
     try {
-      await deleteProduct(product.id);
+      await deleteProduct(deletingProduct.id);
+      setDeletingProduct(null);
       await loadAll();
     } catch (cause) {
       console.error('product delete failed', cause);
       setActionError(marketplaceErrorMessage(cause));
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -136,7 +143,7 @@ export function SellerCatalogPage({ userId }: SellerCatalogPageProps) {
                     <button onClick={() => openEdit(product)} className="flex h-9 w-9 items-center justify-center rounded-lg text-earth-500 hover:bg-earth-100 transition-colors" aria-label="Editar producto">
                       <Pencil className="h-4 w-4" />
                     </button>
-                    <button onClick={() => handleDelete(product)} className="flex h-9 w-9 items-center justify-center rounded-lg text-earth-400 hover:bg-clay-50 hover:text-clay-600 transition-colors" aria-label="Eliminar producto">
+                    <button onClick={() => setDeletingProduct(product)} className="flex h-9 w-9 items-center justify-center rounded-lg text-earth-400 hover:bg-clay-50 hover:text-clay-600 transition-colors" aria-label="Eliminar producto">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
@@ -166,6 +173,37 @@ export function SellerCatalogPage({ userId }: SellerCatalogPageProps) {
           onSaved={loadAll}
         />
       )}
+
+      <Modal
+        open={Boolean(deletingProduct)}
+        onClose={() => !deleting && setDeletingProduct(null)}
+        title="Eliminar producto"
+        size="sm"
+      >
+        <div className="space-y-4">
+          <p className="text-sm text-earth-600 dark:text-earth-300">
+            ¿Eliminar <span className="font-semibold text-earth-900 dark:text-earth-100">{deletingProduct?.name}</span> de tu tienda? Esta acción no se puede deshacer.
+          </p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setDeletingProduct(null)}
+              disabled={deleting}
+              className="btn-ghost flex-1"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              onClick={() => void confirmDelete()}
+              disabled={deleting}
+              className="btn-clay flex-1"
+            >
+              <Trash2 className="h-4 w-4" /> {deleting ? 'Eliminando...' : 'Eliminar'}
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

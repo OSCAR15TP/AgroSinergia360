@@ -41,10 +41,21 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
   };
 
   const handleFile = (file: File) => {
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setResult({ error: 'Elige una fotografía en formato JPG, PNG o WebP.' });
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      setResult({ error: 'La fotografía debe pesar menos de 8 MB.' });
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       setPhoto(typeof reader.result === 'string' ? reader.result : null);
       setResult(null);
+    };
+    reader.onerror = () => {
+      setResult({ error: 'No se pudo leer la fotografía seleccionada.' });
     };
     reader.readAsDataURL(file);
   };
@@ -188,7 +199,7 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
             {profile && <p className="text-[11px] text-earth-400">{photoUiText('crop_check', lang)}</p>}
           </div>
         )}
-        <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(event) => event.target.files?.[0] && handleFile(event.target.files[0])} />
+        <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(event) => { if (event.target.files?.[0]) handleFile(event.target.files[0]); event.target.value = ''; }} />
 
         {result && result.text && (
           <>

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Camera, Image as ImageIcon, Loader2, MessageCircle, RotateCcw, Upload, X } from 'lucide-react';
 import type { AppData } from '@/types';
 import type { AiArea } from '@/lib/agronomistAI';
-import { getAIImageResponse } from '@/lib/aiService';
+import { getAIImageResponse, type AISource } from '@/lib/aiService';
 import type { LocalGuide } from '@/lib/localGuides';
 
 interface AgroImageAnalyzerProps {
@@ -10,7 +10,7 @@ interface AgroImageAnalyzerProps {
   data: AppData;
   guide: LocalGuide | null;
   disabled?: boolean;
-  onAnalysis: (result: { text: string; source: 'groq' | 'local'; sources: string[] }) => void;
+  onAnalysis: (result: { text: string; source: AISource; sources: string[]; error?: string }) => void;
 }
 
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;

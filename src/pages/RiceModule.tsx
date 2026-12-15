@@ -6,7 +6,7 @@ import { Badge, EmptyState, ProgressBar } from '@/components/UI';
 import { StatCard } from '@/components/StatCard';
 import {
   Wheat, Plus, Trash2, Check, Droplets, CloudSun, Map, RefreshCw, Camera,
-  Sprout, AlertTriangle, Calculator, X, ArrowRight, CalendarDays, ClipboardList,
+  Sprout, AlertTriangle, Calculator, CalendarDays, ClipboardList,
 } from 'lucide-react';
 import { uid, formatDate, todayISO } from '@/hooks/useAppData';
 import { ImageDiagnosisModal } from '@/components/ImageDiagnosisModal';
@@ -39,7 +39,6 @@ export function RiceModule({ data, update }: RiceModuleProps) {
   const { guide: riceGuide } = useCropGuide('arroz');
   const { lang } = useI18n();
 
-  const totalArea = data.ricePlots.reduce((s, p) => s + p.area, 0);
   const inProduction = data.ricePlots.filter(p => p.status === 'produccion').length;
   const lowMoisture = data.ricePlots.filter(p => p.soilMoisture < 30).length;
   const avgMoisture = data.ricePlots.length > 0

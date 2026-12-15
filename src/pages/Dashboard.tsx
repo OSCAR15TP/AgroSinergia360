@@ -98,7 +98,7 @@ export function Dashboard({ data, onNavigate, isOnline, cloudSynced }: Dashboard
             <Badge color="grove" dot>{t('dash.operational')}</Badge>
             <span className={`inline-flex items-center gap-1 text-xs font-medium ${isOnline ? 'text-grove-200' : 'text-harvest-200'}`}>
               {isOnline ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
-              {isOnline ? t('dash.synced') : t('dash.offline_mode')}
+              {isOnline ? (cloudSynced ? t('dash.synced') : t('farm.syncing_badge')) : t('dash.offline_mode')}
             </span>
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-balance">
@@ -256,6 +256,12 @@ export function Dashboard({ data, onNavigate, isOnline, cloudSynced }: Dashboard
         <StatCard icon={<Leaf className="h-5 w-5" />} label={t('dash.modules_active')} value={activeModules} color="grove" />
         <StatCard icon={<Coffee className="h-5 w-5" />} label={t('dash.coffee_diag')} value={data.coffeeDiagnoses.length} color="harvest" />
         <StatCard icon={<Wheat className="h-5 w-5" />} label={t('dash.rice_plots')} value={data.ricePlots.length} color="sky" />
+        <StatCard
+          icon={<Sprout className="h-5 w-5" />}
+          label={lang === 'en' ? 'Cocoa Lots' : lang === 'pt' ? 'Lotes de Cacau' : 'Lotes de Cacao'}
+          value={data.cacaoLots.length}
+          color="grove"
+        />
       </div>
 
       {/* Alerts */}
@@ -329,11 +335,14 @@ export function Dashboard({ data, onNavigate, isOnline, cloudSynced }: Dashboard
           <div className="space-y-2">
             {upcomingEvents.map((e) => {
               const days = daysUntil(e.date);
-              const urgency = days < 0 ? 'danger' : days <= 2 ? 'warning' : 'info';
-              const urgencyColor = urgency === 'danger' ? 'clay' : urgency === 'warning' ? 'harvest' : 'sky';
+              const urgencyStyles = days < 0
+                ? { iconBox: 'bg-clay-100 text-clay-600', text: 'text-clay-600' }
+                : days <= 2
+                ? { iconBox: 'bg-harvest-100 text-harvest-600', text: 'text-harvest-600' }
+                : { iconBox: 'bg-sky-100 text-sky-600', text: 'text-sky-600' };
               return (
                 <div key={e.id} className="card p-4 flex items-center gap-3">
-                  <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-${urgencyColor}-100 text-${urgencyColor}-600`}>
+                  <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl ${urgencyStyles.iconBox}`}>
                     <EventIcon type={e.type} />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -342,7 +351,7 @@ export function Dashboard({ data, onNavigate, isOnline, cloudSynced }: Dashboard
                   </div>
                   <div className="text-right flex-shrink-0">
                     <p className="text-xs font-bold text-earth-700">{formatDate(e.date)}</p>
-                    <p className={`text-xs font-medium text-${urgencyColor}-600`}>
+                    <p className={`text-xs font-medium ${urgencyStyles.text}`}>
                       {days < 0 ? t('dash.overdue') : days === 0 ? t('dash.today') : `${t('dash.in_days')} ${days}d`}
                     </p>
                   </div>

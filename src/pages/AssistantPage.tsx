@@ -5,7 +5,7 @@ import { Alert } from '@/components/Alert';
 import { AssistantFeedback } from '@/components/AssistantFeedback';
 import type { AppData } from '@/types';
 import { AI_AREAS, getSuggestedQuestions, type AiArea, type ChatMessage } from '@/lib/agronomistAI';
-import { getAIResponse } from '@/lib/aiService';
+import { getAIResponse, type AISource } from '@/lib/aiService';
 import { fetchGuide, fetchGuideIndex, type LocalGuide, type LocalGuideMeta } from '@/lib/localGuides';
 import { useI18n } from '@/lib/i18n';
 import { clearCurrentMessages, deleteSavedChat, fetchCurrentMessages, fetchSavedChats, saveChat, saveCurrentMessage, type SavedChat } from '@/lib/assistantHistory';
@@ -15,10 +15,10 @@ function historyErrorMessage(cause: unknown): string {
   const details = typeof cause === 'object' && cause !== null ? cause as { message?: unknown; code?: unknown } : {};
   const raw = cause instanceof Error ? cause.message : typeof details.message === 'string' ? details.message : '';
   const normalized = `${String(details.code ?? '')} ${raw}`.toLowerCase();
-  if (normalized.includes('42501') || normalized.includes('permission denied') || normalized.includes('jwt') || normalized.includes('authenticated')) {
-    return 'El historial en la nube requiere una cuenta iniciada. La conversación actual sigue disponible en modo local.';
+  if (normalized.includes('permission-denied') || normalized.includes('missing or insufficient permissions') || normalized.includes('unauthenticated')) {
+    return 'El historial en la nube requiere una cuenta verificada. La conversación actual sigue disponible en modo local.';
   }
-  if (normalized.includes('failed to fetch') || normalized.includes('networkerror') || normalized.includes('network request failed') || normalized.includes('load failed')) {
+  if (normalized.includes('unavailable') || normalized.includes('failed to fetch') || normalized.includes('networkerror') || normalized.includes('network request failed') || normalized.includes('load failed')) {
     return 'No se pudo contactar el servicio del historial. Comprueba la conexión y vuelve a intentarlo.';
   }
   return raw ? `Error del historial: ${raw}` : 'El servicio del historial devolvió un error sin detalle.';
@@ -29,18 +29,30 @@ function renderMarkdown(text: string): string {
   let list: 'ul' | 'ol' | null = null;
   const closeList = () => { if (list) html.push(`</${list}>`); list = null; };
   for (const line of text.split('\n')) {
-    const bullet = line.match(/^\s*[-•]\s+(.+)/);
+    const heading = line.match(/^\s*#{1,3}\s+(.+)/);
+    const bullet = line.match(/^\s*[-•*]\s+(.+)/);
     const numbered = line.match(/^\s*\d+[.)]\s+(.+)/);
-    if (bullet || numbered) {
+    if (heading) {
+      closeList();
+      html.push(`<p class="mb-1.5 mt-2 first:mt-0 font-bold text-earth-900 dark:text-earth-100">${inline(heading[1])}</p>`);
+    } else if (bullet || numbered) {
       const next = bullet ? 'ul' : 'ol';
       if (list !== next) { closeList(); list = next; html.push(`<${list} class="my-2 space-y-1 pl-5 ${list === 'ul' ? 'list-disc' : 'list-decimal'}">`); }
       html.push(`<li>${inline((bullet ?? numbered)?.[1] ?? '')}</li>`);
-    } else { closeList(); if (line.trim()) html.push(`<p class="mb-2 last:mb-0">${inline(line)}</p>`); }
+    } else {
+      closeList();
+      if (line.trim()) html.push(`<p class="mb-2 last:mb-0">${inline(line)}</p>`);
+    }
   }
   closeList();
   return html.join('');
 }
-function inline(value: string): string { return escapeHtml(value).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/_(.+?)_/g, '<em>$1</em>'); }
+function inline(value: string): string {
+  return escapeHtml(value)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code class="rounded bg-earth-100 px-1 py-0.5 text-xs dark:bg-earth-700">$1</code>')
+    .replace(/(^|\s)_([^_]+)_(?=\s|[.,;:!?]|$)/g, '$1<em>$2</em>');
+}
 function iconFor(area: AiArea) { return area === 'arroz' ? Wheat : Leaf; }
 
 export function AssistantPage({ data }: AssistantPageProps) {
@@ -53,7 +65,7 @@ export function AssistantPage({ data }: AssistantPageProps) {
   const [aiError, setAiError] = useState<string | null>(null);
   const [input, setInput] = useState('');
   const [thinking, setThinking] = useState(false);
-  const [source, setSource] = useState<'groq' | 'local' | null>(null);
+  const [source, setSource] = useState<AISource | null>(null);
   const [savedChats, setSavedChats] = useState<SavedChat[]>([]);
   const [historyOpen, setHistoryOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -87,7 +99,7 @@ export function AssistantPage({ data }: AssistantPageProps) {
     setSource(result.source); setAiError(result.error ?? null); setThinking(false);
   };
   const clear = () => { setMessages([]); setSource(null); clearCurrentMessages().catch(reportHistoryError); };
-  const addImageResult = (result: { text: string; source: 'groq' | 'local'; sources: string[]; error?: string }) => {
+  const addImageResult = (result: { text: string; source: AISource; sources: string[]; error?: string }) => {
     const assistantMessage: ChatMessage = { id: crypto.randomUUID(), role: 'assistant', text: result.text, timestamp: Date.now(), area, sources: result.sources };
     setMessages((current) => [...current, assistantMessage]);
     persistMessage(assistantMessage);
@@ -115,13 +127,13 @@ export function AssistantPage({ data }: AssistantPageProps) {
     {historyError && <Alert type="danger">{historyError}</Alert>}
     {aiError && <Alert type="danger">{aiError}</Alert>}
 
-    <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-earth-200/80 bg-earth-50 px-4 py-2.5 dark:border-earth-700 dark:bg-earth-800/60"><div className="flex min-w-0 items-center gap-2 text-sm text-earth-700 dark:text-earth-200"><BookOpen className="h-4 w-4 flex-shrink-0 text-grove-600" /><span className="truncate">{guideLoading ? 'Cargando ficha local...' : guide ? guide.title : 'Ficha local no disponible'}</span></div><div className="flex flex-shrink-0 items-center gap-1.5 text-xs font-medium text-earth-500 dark:text-earth-400">{source === 'groq' ? <Cloud className="h-3.5 w-3.5 text-grove-600" /> : <CloudOff className="h-3.5 w-3.5" />}{source === 'groq' ? 'IA conectada' : 'Biblioteca local'}</div></div>
+    <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-earth-200/80 bg-earth-50 px-4 py-2.5 dark:border-earth-700 dark:bg-earth-800/60"><div className="flex min-w-0 items-center gap-2 text-sm text-earth-700 dark:text-earth-200"><BookOpen className="h-4 w-4 flex-shrink-0 text-grove-600" /><span className="truncate">{guideLoading ? 'Cargando ficha local...' : guide ? guide.title : 'Ficha local no disponible'}</span></div><div className="flex flex-shrink-0 items-center gap-1.5 text-xs font-medium text-earth-500 dark:text-earth-400">{source === 'cloud' ? <Cloud className="h-3.5 w-3.5 text-grove-600" /> : <CloudOff className="h-3.5 w-3.5" />}{source === 'cloud' ? 'IA conectada' : 'Biblioteca local'}</div></div>
 
     <AgroImageAnalyzer area={area} data={data} guide={guide} disabled={guideLoading || thinking} onAnalysis={addImageResult} />
 
     <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-1 pb-3 no-scrollbar">{messages.length === 0 && <div className="flex min-h-[250px] flex-col items-center justify-center rounded-3xl border border-dashed border-earth-200 px-5 py-8 text-center dark:border-earth-700"><div className="mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-grove-100 text-grove-600"><MessageCircle className="h-8 w-8" /></div><h2 className="font-serif text-xl text-earth-800 dark:text-earth-100">Hola, soy AgroIA</h2><p className="mt-2 max-w-lg text-sm leading-relaxed text-earth-500 dark:text-earth-400">Te ayudaré a comprender qué observar, qué puedes hacer con seguridad y cuándo conviene buscar ayuda especializada.</p><div className="mt-5 w-full max-w-xl"><div className="mb-2 flex items-center gap-1.5 text-left text-xs font-semibold uppercase tracking-wide text-earth-400"><Lightbulb className="h-3.5 w-3.5" /> Ejemplos para {selected.label}</div><div className="grid gap-2 md:grid-cols-3">{getSuggestedQuestions(area).map((question) => <button key={question} onClick={() => void send(question)} disabled={thinking || guideLoading} className="rounded-xl border border-earth-200 bg-white px-3 py-2.5 text-left text-sm text-earth-700 transition-all hover:border-grove-300 hover:bg-grove-50 disabled:opacity-50 dark:border-earth-700 dark:bg-earth-800 dark:text-earth-200">{question}</button>)}</div></div></div>}{messages.map((message, index) => <MessageBubble key={message.id} message={message} question={messages[index - 1]?.role === 'user' ? messages[index - 1].text : null} />)}{thinking && <div className="flex gap-2.5 animate-fade-in"><div className="flex h-8 w-8 items-center justify-center rounded-full bg-grove-600 text-white"><Sparkles className="h-4 w-4" /></div><div className="card rounded-2xl rounded-tl-sm px-4 py-3"><div className="flex gap-1"><span className="h-2 w-2 animate-bounce rounded-full bg-grove-400" /><span className="h-2 w-2 animate-bounce rounded-full bg-grove-400 [animation-delay:150ms]" /><span className="h-2 w-2 animate-bounce rounded-full bg-grove-400 [animation-delay:300ms]" /></div></div></div>}</div>
 
-    <div className="border-t border-earth-200/60 bg-white/80 pt-3 backdrop-blur dark:border-earth-700/40 dark:bg-earth-800/80"><div className="flex items-end gap-2"><textarea value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void send(input); } }} placeholder={`Pregunta sobre ${selected.label.toLowerCase()}...`} rows={1} className="input max-h-32 flex-1 resize-none" style={{ minHeight: '44px' }} /><button onClick={() => void send(input)} disabled={!input.trim() || thinking || guideLoading} className="btn-primary h-[44px] w-[44px] flex-shrink-0 !px-0"><Send className="h-4 w-4" /></button></div><p className="mt-1.5 text-center text-[10px] text-earth-400">{source === 'groq' ? 'La IA conectada redacta usando la ficha seleccionada.' : aiError ? 'La biblioteca local está disponible mientras se corrige el error mostrado.' : 'La biblioteca local está disponible para orientar tu consulta.'}</p></div>
+    <div className="border-t border-earth-200/60 bg-white/80 pt-3 backdrop-blur dark:border-earth-700/40 dark:bg-earth-800/80"><div className="flex items-end gap-2"><textarea value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void send(input); } }} placeholder={`Pregunta sobre ${selected.label.toLowerCase()}...`} rows={1} className="input max-h-32 flex-1 resize-none" style={{ minHeight: '44px' }} /><button onClick={() => void send(input)} disabled={!input.trim() || thinking || guideLoading} className="btn-primary h-[44px] w-[44px] flex-shrink-0 !px-0"><Send className="h-4 w-4" /></button></div><p className="mt-1.5 text-center text-[10px] text-earth-400">{source === 'cloud' ? 'La IA conectada redacta usando la ficha seleccionada.' : aiError ? 'La biblioteca local está disponible mientras se corrige el error mostrado.' : 'La biblioteca local está disponible para orientar tu consulta.'}</p></div>
 
     {historyOpen && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setHistoryOpen(false)}><div className="w-full max-w-md rounded-2xl bg-white shadow-2xl dark:bg-earth-800" onClick={(event) => event.stopPropagation()}><div className="flex items-center justify-between border-b border-earth-100 p-4 dark:border-earth-700"><div className="flex items-center gap-2"><History className="h-5 w-5 text-grove-600" /><h3 className="font-bold text-earth-900 dark:text-earth-100">Historial</h3></div><button onClick={() => setHistoryOpen(false)} className="flex h-8 w-8 items-center justify-center rounded-lg text-earth-400 hover:bg-earth-100"><X className="h-4 w-4" /></button></div><div className="max-h-96 space-y-2 overflow-y-auto p-4">{savedChats.length === 0 ? <p className="py-8 text-center text-sm text-earth-500">No hay conversaciones guardadas aún.</p> : savedChats.map((chat) => <div key={chat.id} className="flex items-center justify-between rounded-xl border border-earth-200 p-3 dark:border-earth-700"><button onClick={() => { setArea(chat.area); setMessages(chat.messages); setHistoryOpen(false); }} className="min-w-0 flex-1 text-left"><p className="truncate text-sm font-semibold text-earth-800 dark:text-earth-100">{chat.name}</p><p className="mt-0.5 text-xs text-earth-500">{chat.area} · {chat.messages.length} mensajes · {new Date(chat.date).toLocaleDateString(lang)}</p></button><button onClick={() => removeSavedChat(chat.id)} className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-earth-400 hover:bg-clay-50 hover:text-clay-600"><Trash2 className="h-4 w-4" /></button></div>)}</div></div></div>}
   </div>;

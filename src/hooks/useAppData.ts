@@ -78,13 +78,15 @@ function loadLocal(userId: string): AppData {
   return defaultData;
 }
 
-export function useAppData(userId: string, userEmail?: string) {
+export function useAppData(userId: string, authReady = true) {
   const [data, setData] = useState<AppData>(() => loadLocal(userId));
   const [isOnline, setIsOnline] = useState(
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
   const [cloudSynced, setCloudSynced] = useState(false);
+  const [cloudReady, setCloudReady] = useState(false);
   const loadedCloud = useRef(false);
+  const lastSyncedRef = useRef<AppData | undefined>(undefined);
 
   useEffect(() => {
     const on = () => setIsOnline(true);
@@ -98,32 +100,67 @@ export function useAppData(userId: string, userEmail?: string) {
   }, []);
 
   useEffect(() => {
-    if (loadedCloud.current) return;
+    if (!authReady || !userId || loadedCloud.current) return;
     loadedCloud.current = true;
-    loadCloudData().then((cloud) => {
-      if (!cloud) return;
-      setData((current) => {
-        const cloudHasData = cloud.coffeeDiagnoses.length + cloud.ricePlots.length + cloud.events.length
-          + cloud.economicRecords.length + cloud.carbonRecords.length > 0 || cloud.farmConfig.farmName !== 'Mi Finca';
-        if (!cloudHasData) return current;
-        return {
-          ...current,
-          ...cloud,
-          farmConfig: { ...current.farmConfig, ...cloud.farmConfig },
-        };
+    loadCloudData(userId)
+      .then((cloud) => {
+        if (!cloud) return;
+        setData((current) => {
+          const cloudCount =
+            cloud.coffeeDiagnoses.length +
+            cloud.coffeeHarvests.length +
+            cloud.ricePlots.length +
+            cloud.riceHarvests.length +
+            cloud.cacaoLots.length +
+            cloud.cacaoHarvests.length +
+            cloud.cacaoDiagnoses.length +
+            cloud.cacaoManagement.length +
+            cloud.events.length +
+            cloud.economicRecords.length +
+            cloud.carbonRecords.length;
+          const cloudHasData = cloudCount > 0 || cloud.farmConfig.farmName !== 'Mi Finca';
+          if (!cloudHasData) {
+            lastSyncedRef.current = undefined;
+            return current;
+          }
+          const merged = {
+            ...current,
+            ...cloud,
+            farmConfig: { ...current.farmConfig, ...cloud.farmConfig },
+          };
+          lastSyncedRef.current = merged;
+          return merged;
+        });
+        setCloudReady(true);
+        setCloudSynced(true);
+      })
+      .catch((err) => {
+        console.error('Failed to load Firestore farm data:', err);
       });
-      setCloudSynced(true);
-    });
-  }, []);
+  }, [authReady, userId]);
 
   useEffect(() => {
-    if (!cloudSynced) return;
+    if (!authReady || !userId || !cloudReady || !isOnline) return;
+    const prev = lastSyncedRef.current;
+    if (prev && JSON.stringify(prev) === JSON.stringify(data)) {
+      setCloudSynced(true);
+      return;
+    }
+
     const timer = setTimeout(() => {
-      syncAllData({ ...data, farmConfig: { ...data.farmConfig, lastBackup: new Date().toISOString() } })
-        .catch(() => setCloudSynced(false));
+      const snapshot = data;
+      syncAllData(userId, snapshot, prev)
+        .then(() => {
+          lastSyncedRef.current = snapshot;
+          setCloudSynced(true);
+        })
+        .catch((err) => {
+          console.error('Firestore sync error:', err);
+          setCloudSynced(false);
+        });
     }, 1500);
     return () => clearTimeout(timer);
-  }, [data, cloudSynced]);
+  }, [authReady, userId, data, cloudReady, isOnline]);
 
   useEffect(() => {
     try {
@@ -131,7 +168,7 @@ export function useAppData(userId: string, userEmail?: string) {
     } catch {
       // storage full or unavailable
     }
-  }, [data]);
+  }, [data, userId]);
 
   const update = useCallback((updater: (prev: AppData) => AppData) => {
     setData(updater);
@@ -173,6 +210,10 @@ export function todayISO(): string {
 }
 
 export function daysUntil(iso: string): number {
-  const diff = new Date(iso).getTime() - Date.now();
-  return Math.ceil(diff / (1000 * 60 * 60 * 24));
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+  if (!y || !m || !d) return 0;
+  const target = new Date(y, m - 1, d).getTime();
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  return Math.round((target - today) / (1000 * 60 * 60 * 24));
 }

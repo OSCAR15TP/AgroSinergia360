@@ -1,12 +1,12 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import type { AppData, CoffeeDiagnosis, DiagnosisResult, SoilParams } from '@/types';
 import { Modal } from '@/components/Modal';
 import { Alert } from '@/components/Alert';
-import { Badge, EmptyState, ProgressBar } from '@/components/UI';
+import { Badge, EmptyState } from '@/components/UI';
 import { StatCard } from '@/components/StatCard';
 import {
-  Camera, Coffee, Image as ImageIcon, Plus, Trash2, Check, Scissors,
-  Sprout, Bug, Eye, History, FlaskConical, Leaf, ClipboardList, X, Upload,
+  Camera, Coffee, Image as ImageIcon, Plus, Trash2, Check,
+  Bug, History, FlaskConical, Leaf, ClipboardList, X, Upload,
 } from 'lucide-react';
 import { DIAGNOSIS_INFO, RECOMMENDATION_INFO, generateRecommendation } from '@/lib/coffeeEngine';
 import { getAIImageResponse } from '@/lib/aiService';
@@ -26,12 +26,45 @@ interface CoffeeModuleProps {
 
 type Tab = 'diagnostic' | 'history' | 'climate' | 'calendar' | 'records';
 
+const SOIL_STORAGE_KEY = 'agro360_coffee_soil_params';
+const DEFAULT_SOIL_PARAMS: SoilParams = { ph: 5.5, phosphorus: 15, potassium: 0.4, organicMatter: 3.5 };
+
+const REC_STYLE_MAP: Record<string, { box: string; title: string }> = {
+  grove: { box: 'bg-grove-50 border-grove-200', title: 'text-grove-700' },
+  sky: { box: 'bg-sky-50 border-sky-200', title: 'text-sky-700' },
+  harvest: { box: 'bg-harvest-50 border-harvest-200', title: 'text-harvest-700' },
+  clay: { box: 'bg-clay-50 border-clay-200', title: 'text-clay-700' },
+};
+
+function loadSavedSoilParams(fallback?: SoilParams): SoilParams {
+  try {
+    const raw = localStorage.getItem(SOIL_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<SoilParams>;
+      if (typeof parsed.ph === 'number' && typeof parsed.phosphorus === 'number') {
+        return { ...DEFAULT_SOIL_PARAMS, ...parsed };
+      }
+    }
+  } catch {
+    // ignore invalid cache
+  }
+  return fallback ?? DEFAULT_SOIL_PARAMS;
+}
+
 export function CoffeeModule({ data, update }: CoffeeModuleProps) {
   const [tab, setTab] = useState<Tab>('diagnostic');
   const [showNewDiagnosis, setShowNewDiagnosis] = useState(false);
   const [showSoilModal, setShowSoilModal] = useState(false);
-  const [soilParams, setSoilParams] = useState<SoilParams>({ ph: 5.5, phosphorus: 15, potassium: 0.4, organicMatter: 3.5 });
+  const [soilParams, setSoilParams] = useState<SoilParams>(() => loadSavedSoilParams(data.coffeeDiagnoses[0]?.soilParams));
   const { guide: coffeeGuide } = useCropGuide('cafe');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SOIL_STORAGE_KEY, JSON.stringify(soilParams));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [soilParams]);
 
   const healthy = data.coffeeDiagnoses.filter(d => d.result === 'sana').length;
   const issues = data.coffeeDiagnoses.length - healthy;
@@ -226,6 +259,7 @@ function SoilIndicator({ label, value, unit, optimal, good }: { label: string; v
 function DiagnosisCard({ diagnosis }: { diagnosis: CoffeeDiagnosis }) {
   const info = DIAGNOSIS_INFO[diagnosis.result];
   const recInfo = RECOMMENDATION_INFO[diagnosis.recommendationType];
+  const recStyles = REC_STYLE_MAP[recInfo.color] ?? REC_STYLE_MAP.sky;
   const sevColor = info.severity === 'success' ? 'grove' : info.severity === 'warning' ? 'harvest' : 'clay';
   return (
     <div className="card overflow-hidden animate-slide-up">
@@ -252,8 +286,8 @@ function DiagnosisCard({ diagnosis }: { diagnosis: CoffeeDiagnosis }) {
           <p className="text-xs font-semibold text-earth-500 uppercase tracking-wide mb-1">Síntomas</p>
           <p className="text-sm text-earth-600 italic">{info.symptoms}</p>
         </div>
-        <div className={`rounded-xl p-3 bg-${recInfo.color}-50 border border-${recInfo.color}-200`}>
-          <p className={`text-xs font-bold uppercase tracking-wide text-${recInfo.color}-700 mb-1`}>Recomendación: {recInfo.label}</p>
+        <div className={`rounded-xl border p-3 ${recStyles.box}`}>
+          <p className={`text-xs font-bold uppercase tracking-wide ${recStyles.title} mb-1`}>Recomendación: {recInfo.label}</p>
           <p className="text-sm text-earth-700 whitespace-pre-line">{diagnosis.recommendation}</p>
         </div>
         {diagnosis.notes && (
@@ -280,11 +314,22 @@ function NewDiagnosisModal({ open, onClose, soilParams, data, guide, onSave }: {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (file: File) => {
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setAiError('Elige una fotografía en formato JPG, PNG o WebP.');
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      setAiError('La fotografía debe pesar menos de 8 MB.');
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       setPhoto(reader.result as string);
       setAiResult(null);
       setAiError(null);
+    };
+    reader.onerror = () => {
+      setAiError('No se pudo leer la fotografía seleccionada.');
     };
     reader.readAsDataURL(file);
   };
@@ -322,7 +367,7 @@ function NewDiagnosisModal({ open, onClose, soilParams, data, guide, onSave }: {
       id: uid(),
       date: todayISO(),
       result: category,
-      confidence: 1,
+      confidence: 0.85,
       photoDataUrl: photo || undefined,
       soilParams,
       recommendation: aiResult.text,
@@ -362,10 +407,10 @@ function NewDiagnosisModal({ open, onClose, soilParams, data, guide, onSave }: {
             <input
               ref={fileRef}
               type="file"
-              accept="image/*"
+              accept="image/jpeg,image/png,image/webp"
               capture="environment"
               className="hidden"
-              onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])}
+              onChange={(e) => { if (e.target.files?.[0]) handleFile(e.target.files[0]); e.target.value = ''; }}
             />
           </div>
         )}
@@ -453,6 +498,9 @@ function SoilParamsModal({ open, onClose, params, onSave }: {
   onSave: (params: SoilParams) => void;
 }) {
   const [local, setLocal] = useState<SoilParams>(params);
+  useEffect(() => {
+    if (open) setLocal(params);
+  }, [open, params]);
   const handleSave = () => { onSave(local); onClose(); };
 
   return (

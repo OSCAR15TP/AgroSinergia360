@@ -8,7 +8,7 @@ import { useState } from 'react';
 import {
   Settings as SettingsIcon, Globe, Ruler, Thermometer,
   Bell, Sun, Moon, Monitor, LogOut, Trash2,
-  Languages, Clock, Info, Recycle, AlertCircle, KeyRound, ExternalLink,
+  Languages, Clock, Info, Recycle, AlertCircle, Sparkles, ArrowRight,
 } from 'lucide-react';
 
 interface SettingsPageProps {
@@ -21,6 +21,7 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
   const { settings, updateSettings, updateNotificationSetting, resetSettings } = useSettings();
   const { t } = useI18n();
   const [showSignOutConfirm, setShowSignOutConfirm] = useState(false);
+  const [showResetConfirm, setShowResetConfirm] = useState(false);
 
   const name = user.fullName;
 
@@ -52,13 +53,15 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
         </div>
       </div>
 
-      <SettingsSection icon={<KeyRound className="h-4 w-4" />} title="Conexión de AgroIA">
+      <SettingsSection icon={<Sparkles className="h-4 w-4" />} title="Asistente AgroIA">
         <div className="px-4 py-4">
-          <p className="text-sm font-semibold text-earth-800 dark:text-earth-100">Clave de Groq protegida</p>
-          <p className="mt-1 text-xs leading-relaxed text-earth-500 dark:text-earth-400">AgroIA usa una conexión interna segura. La clave no se guarda en este dispositivo ni se muestra en la aplicación.</p>
-          <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer" className="btn-secondary mt-3 inline-flex text-xs">
-            Obtener o administrar clave en Groq <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+          <p className="text-sm font-semibold text-earth-800 dark:text-earth-100">AgroIA conectada en servidor</p>
+          <p className="mt-1 text-xs leading-relaxed text-earth-500 dark:text-earth-400">
+            El análisis de texto y fotografías funciona directamente con la configuración del servidor, sin necesidad de ingresar claves en este dispositivo.
+          </p>
+          <button type="button" onClick={() => onNavigate('assistant')} className="btn-secondary mt-3 inline-flex text-xs">
+            Ir a AgroIA <ArrowRight className="h-3.5 w-3.5" />
+          </button>
         </div>
       </SettingsSection>
 
@@ -166,7 +169,7 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
       <SettingsSection icon={<Info className="h-4 w-4" />} title={t('settings.about')}>
         <div className="px-4 py-3 space-y-2">
           <AboutRow label={t('settings.version')} value="1.0.0" />
-          <AboutRow label={t('settings.platform')} value="CultivaTech" />
+          <AboutRow label={t('settings.platform')} value="CulticaTech" />
           <AboutRow label={t('settings.type')} value="PWA · Gratis" />
           <div className="flex items-center gap-2 pt-2 text-xs text-earth-400 dark:text-earth-500">
             <Recycle className="h-3.5 w-3.5" />
@@ -177,11 +180,8 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
 
       {/* Reset settings */}
       <button
-        onClick={() => {
-          if (confirm('¿Restablecer toda la configuración a los valores por defecto?')) {
-            resetSettings();
-          }
-        }}
+        type="button"
+        onClick={() => setShowResetConfirm(true)}
         className="w-full flex items-center justify-center gap-2 rounded-xl border border-earth-200 bg-white px-4 py-3 text-sm font-semibold text-earth-600 hover:bg-earth-50 transition-colors dark:border-earth-600 dark:bg-earth-800 dark:text-earth-300 dark:hover:bg-earth-700"
       >
         <Trash2 className="h-4 w-4" />
@@ -190,6 +190,7 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
 
       {/* Sign out */}
       <button
+        type="button"
         onClick={() => setShowSignOutConfirm(true)}
         className="w-full flex items-center justify-center gap-2 rounded-xl border border-clay-200 bg-clay-50 px-4 py-3 text-sm font-semibold text-clay-600 hover:bg-clay-100 transition-colors"
       >
@@ -197,16 +198,39 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
         {t('settings.sign_out')}
       </button>
 
+      <Modal open={showResetConfirm} onClose={() => setShowResetConfirm(false)} title={t('settings.reset')} size="sm">
+        <div className="space-y-4">
+          <p className="text-sm text-earth-600 dark:text-earth-300">
+            ¿Restablecer toda la configuración de idioma, unidades, notificaciones y apariencia a los valores por defecto?
+          </p>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => setShowResetConfirm(false)} className="btn-ghost flex-1">
+              {t('settings.cancel')}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                resetSettings();
+                setShowResetConfirm(false);
+              }}
+              className="btn-clay flex-1"
+            >
+              <Trash2 className="h-4 w-4" /> Restablecer
+            </button>
+          </div>
+        </div>
+      </Modal>
+
       <Modal open={showSignOutConfirm} onClose={() => setShowSignOutConfirm(false)} title={t('settings.sign_out')} size="sm">
         <div className="space-y-4">
           <p className="text-sm text-earth-600 dark:text-earth-300">
             {t('settings.sign_out_confirm')}
           </p>
           <div className="flex gap-2">
-            <button onClick={() => setShowSignOutConfirm(false)} className="btn-ghost flex-1">
+            <button type="button" onClick={() => setShowSignOutConfirm(false)} className="btn-ghost flex-1">
               {t('settings.cancel')}
             </button>
-            <button onClick={() => signOut()} className="btn-clay flex-1">
+            <button type="button" onClick={() => signOut()} className="btn-clay flex-1">
               <LogOut className="h-4 w-4" /> {t('settings.confirm')}
             </button>
           </div>

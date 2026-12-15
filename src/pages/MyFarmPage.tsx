@@ -1,11 +1,11 @@
 import { useState, useRef } from 'react';
-import type { AppData, FarmConfig, Page } from '@/types';
+import type { AppData, Page } from '@/types';
 import { Alert } from '@/components/Alert';
 import { Badge } from '@/components/UI';
 import { StatCard } from '@/components/StatCard';
 import {
-  Tractor, Check, Wifi, WifiOff, Download, Upload, Trash2, Coffee, Wheat, Sprout,
-  Info, MapPin, Maximize, Database, Shield, Cloud, CloudOff, Sparkles, ExternalLink, ArrowRight,
+  Tractor, Check, Download, Upload, Trash2, Coffee, Wheat, Sprout,
+  Info, MapPin, Maximize, Database, Shield, Cloud, CloudOff, Sparkles, ArrowRight,
 } from 'lucide-react';
 import { formatDate } from '@/hooks/useAppData';
 import { useI18n } from '@/lib/i18n';
@@ -146,23 +146,22 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-earth-800 dark:text-earth-100">Configuración de IA (Groq)</h3>
-            <p className="mt-1 text-xs leading-relaxed text-earth-600 dark:text-earth-300">Potencia AgroIA con respuestas avanzadas. La clave se mantiene protegida en el servidor y no se guarda en este dispositivo.</p>
+            <h3 className="text-sm font-bold text-earth-800 dark:text-earth-100">{t('farm.ai_settings')}</h3>
+            <p className="mt-1 text-xs leading-relaxed text-earth-600 dark:text-earth-300">{t('farm.ai_description')}</p>
           </div>
         </div>
         <div className="space-y-3 p-5">
           <div className="flex items-center gap-2 text-sm font-semibold text-grove-700 dark:text-grove-300">
             <span className="h-2.5 w-2.5 rounded-full bg-grove-500" />
-            Conexión segura disponible para el asistente
+            {t('farm.ai_enabled')}
           </div>
-          <p className="text-xs leading-relaxed text-earth-500 dark:text-earth-400">AgroIA usa la guía técnica del área seleccionada y tus datos de finca para darte una orientación más útil. Si Groq no responde, la biblioteca local continúa disponible.</p>
+          <p className="text-xs leading-relaxed text-earth-500 dark:text-earth-400">
+            AgroIA usa la guía técnica del área seleccionada y los datos de tu finca para responder consultas de texto y analizar fotografías de tus cultivos. Cuando no hay internet, la biblioteca técnica local sigue disponible.
+          </p>
           <div className="flex flex-wrap gap-2">
             <button onClick={() => onNavigate('assistant')} className="btn-primary text-sm">
               <Sparkles className="h-4 w-4" /> Abrir AgroIA <ArrowRight className="h-4 w-4" />
             </button>
-            <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer" className="btn-secondary text-sm">
-              <ExternalLink className="h-4 w-4" /> Administrar clave en Groq
-            </a>
           </div>
         </div>
       </div>
@@ -290,8 +289,8 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
       </div>
 
       <div className="text-center py-4">
-        <p className="text-xs text-earth-400">CultivaTech — Plataforma open-source de agricultura de precisión</p>
-        <p className="text-xs text-earth-300 mt-1">Tecnologías libres · Offline-First · PWA · IA con Groq</p>
+        <p className="text-xs text-earth-400">CulticaTech — Plataforma open-source de agricultura de precisión</p>
+        <p className="text-xs text-earth-300 mt-1">Agricultura de precisión · Economía circular · Offline-First</p>
       </div>
     </div>
   );
