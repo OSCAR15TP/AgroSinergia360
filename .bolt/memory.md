@@ -2,41 +2,37 @@
 
 ## Product intent & audience
 
-- Open-source progressive web application (PWA) for precision agriculture and circular economy tooling.
-- Target users: coffee, rice, and livestock farmers.
-- Offline-first architecture; designed to function without persistent connectivity.
-- Includes "AgroIA": AI-powered photo analysis feature for coffee plant disease/pest detection; identifies roya, minador, antracnosis, ojo de gallo, broca, or indicates plant is healthy.
+- Open-source PWA for precision agriculture and circular economy tooling; offline-first.
+- Target users: coffee, rice, cacao, and livestock farmers; Spanish-speaking, non-technical audience.
+- "AgroIA": AI photo analysis for coffee plant disease/pest detection (roya, broca, minador, mancha de hierro, ojo de gallo, antracnosis, moho de hilachas, problemas de raíz, no determinado). Cacao and rice have their own diagnosis flows.
+- Modules include: harvests, lots, economy, carbon footprint ("huella de carbono"), events.
 
 ## Brand personality & voice
 
-- Practical, field-oriented, instructional tone.
-- Spanish used in user-facing interactions, including AI responses.
-- Accessibility and clarity prioritized for non-technical farming audience.
+- Practical, field-oriented, instructional tone; Spanish in all user-facing interactions including AI responses.
+- Avoid showing unfounded certainty (e.g., no fixed 100% confidence values).
 
 ## Visual design & UX direction
 
-- Built with Vite + React.
-- Includes a login/authentication screen gating app functionality.
-- PWA-capable: installable, offline support expected.
-- Vercel deployment; client-side environment variables use `VITE_` prefix.
-- AgroIA results displayed as plain AI text in a guidance card ("tarjeta de orientación"); no confidence percentages or app-generated labels.
-- Known non-blocking production bundle warning (~568 kB); acceptable for now but should be monitored.
+- Vite + React; PWA-capable; login screen gates app functionality.
+- Vercel deployment; client-side env vars use `VITE_` prefix.
+- AgroIA results shown as AI text in a guidance card ("tarjeta de orientación"); no confidence percentages or app-generated labels; full guidance text preserved in history.
 
 ## Decisions, constraints & rationale
 
-- Backend/auth provider: Supabase (URL + anon key via `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`).
-- Environment variables must be configured in Vercel Project Settings → Environment Variables, scoped to Production, followed by a redeploy.
-- Local `.env` file exists as reference for required variables; do not commit secrets.
-- AgroIA prompt instruction made specific: response starts with **"Posible causa:"** naming the pest/disease (or noting healthy plant), followed by observations and recommended actions.
-- AI validates whether the uploaded photo is actually a coffee plant; if not, it says so rather than fabricating a diagnosis.
-- Bundle size warning treated as non-critical; not blocking current deployment or login flow.
+- Backend/auth: Supabase (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`); env vars configured in Vercel Project Settings, followed by redeploy. Keep references to secure storage; never commit secrets.
+- Data integrity priorities (current phase):
+  - Cloud load must not overwrite local data when a collection is missing or not yet synced; cloud load/save failures must be surfaced, not hidden.
+  - Deletes (coffee, rice, cacao, economy, carbon footprint, events) must propagate to the cloud; support pending offline deletions that sync later; warn if a deletion can't reach the cloud; deleting a cacao lot must handle dependent harvests/records.
+- Coffee diagnosis unified with cacao/rice flow: multi-possibility AI responses must not collapse to the first matched word; store "no determinado" when uncertain (never default to "Planta sana"); remove fixed 100% confidence.
+- Explicit non-goals for this phase: source guides, source tracking, auth on `agro-ai` edge function, Groq vision model configuration.
+- Known non-blocking production bundle warning (~568 kB); monitored, code-splitting deferred.
 
 ## Open questions & assumptions
 
-- Assumed Supabase project is provisioned and schema/migrations are applied; status not yet confirmed.
-- Offline persistence strategy (IndexedDB / local storage / service worker caching) not yet identified.
-- Unknown whether multi-tenant or single-org Supabase setup is intended.
-- Unknown which additional environment variables may be needed beyond Supabase pair.
-- AI model/provider used by AgroIA not yet identified (e.g., API endpoint, model name).
-- Whether AgroIA should eventually support rice and livestock photo analysis (currently coffee-focused).
-- Bundle optimization (code-splitting, lazy loading) deferred but may be needed later.
+- Second-phase issues identified: `fuente_pendiente` sections still sent to AI as valid; local mode doesn't track per-section sources; chat reference links render as plain text; `agro-ai` function has no user session check or per-user consumption limit; Groq vision model availability depends on active account.
+- Supabase shows independent warnings (store functions, leaked-password protection); not part of priority fixes.
+- Supabase schema/migration status unconfirmed; tenant model (multi-tenant vs single-org) unknown.
+- Offline persistence strategy not yet identified.
+- Whether AgroIA will support rice/livestock photo analysis beyond coffee is undecided.
+- Bundle optimization may be needed later.
