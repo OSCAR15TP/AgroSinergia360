@@ -18,6 +18,9 @@ async function responseError(response: Response): Promise<string> {
   if (body && typeof body === 'object' && 'error' in body && typeof (body as { error: unknown }).error === 'string') {
     return (body as { error: string }).error;
   }
+  if (response.status === 404) {
+    return 'No se encontró la ruta de IA en el servidor (/api/agro-ai). Verifica que la función de servidor esté publicada y que GEMINI_API_KEY esté configurada.';
+  }
   return `La consulta conectada devolvió el estado ${response.status}.`;
 }
 
