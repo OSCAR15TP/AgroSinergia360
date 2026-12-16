@@ -71,8 +71,8 @@ export function CarbonPage({ data, update }: CarbonPageProps) {
           <Footprints className="h-6 w-6" />
         </div>
         <div className="flex-1">
-          <h1 className="text-xl font-bold text-earth-900">Huella de Carbono</h1>
-          <p className="text-sm text-earth-500">Emisiones de tu finca y compensación por árboles de sombra</p>
+          <h1 className="text-xl font-bold text-earth-900 dark:text-zinc-100">Huella de Carbono</h1>
+          <p className="text-sm text-earth-500 dark:text-zinc-400">Emisiones de tu finca y compensación por árboles de sombra</p>
         </div>
         <button onClick={() => setShowForm(true)} className="btn-primary text-sm py-2 px-3">
           <Plus className="h-4 w-4" /> Nuevo
@@ -83,8 +83,8 @@ export function CarbonPage({ data, update }: CarbonPageProps) {
       {records.length > 0 && (
         <div className="card p-5">
           <div className="flex items-center gap-2 mb-4">
-            <Recycle className="h-5 w-5 text-grove-600" />
-            <h2 className="text-sm font-bold text-earth-800">Resumen de tu finca</h2>
+            <Recycle className="h-5 w-5 text-grove-600 dark:text-grove-400" />
+            <h2 className="text-sm font-bold text-earth-800 dark:text-zinc-100">Resumen de tu finca</h2>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
@@ -95,10 +95,10 @@ export function CarbonPage({ data, update }: CarbonPageProps) {
           </div>
 
           {/* Comparison bar */}
-          <div className="rounded-xl bg-earth-50 p-3">
+          <div className="rounded-xl bg-earth-50 dark:bg-[#1a1a1f] dark:border dark:border-zinc-800 p-3">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs font-medium text-earth-600">Tu huella vs. promedio mundial</span>
-              <span className="text-xs font-bold text-earth-800">
+              <span className="text-xs font-medium text-earth-600 dark:text-zinc-300">Tu huella vs. promedio mundial</span>
+              <span className="text-xs font-bold text-earth-800 dark:text-zinc-100 tabular-nums">
                 {comparisonPct < 0 ? 'Carbono-negativa' : `${comparisonPct.toFixed(0)}% del promedio`}
               </span>
             </div>
@@ -108,15 +108,15 @@ export function CarbonPage({ data, update }: CarbonPageProps) {
               color={avgPerHa < 0 ? 'grove' : avgPerHa < WORLD_AVG_CACAO_PER_HA * 0.5 ? 'grove' : 'clay'}
               unit=" kg"
             />
-            <p className="mt-1.5 text-[10px] text-earth-400">
+            <p className="mt-1.5 text-[10px] text-earth-400 dark:text-zinc-500">
               Promedio de referencia: ~{WORLD_AVG_CACAO_PER_HA} kg CO₂e/ha/año (cultivos tropicales)
             </p>
           </div>
 
           {totals.netEmissions < 0 && (
-            <div className="mt-3 rounded-xl bg-grove-50 border border-grove-200 p-3 flex items-start gap-2 animate-slide-down">
-              <Leaf className="h-4 w-4 text-grove-600 flex-shrink-0 mt-0.5" />
-              <p className="text-xs text-grove-800">
+            <div className="mt-3 rounded-xl bg-grove-50 border border-grove-200 dark:bg-grove-950/40 dark:border-grove-900 p-3 flex items-start gap-2 animate-slide-down">
+              <Leaf className="h-4 w-4 text-grove-600 dark:text-grove-400 flex-shrink-0 mt-0.5" />
+              <p className="text-xs text-grove-800 dark:text-grove-200">
                 <strong>¡Tu finca es carbono-negativa!</strong> Tus árboles de sombra capturan más CO₂ del que emites. Estás ayudando a revertir el cambio climático.
               </p>
             </div>
@@ -144,14 +144,14 @@ export function CarbonPage({ data, update }: CarbonPageProps) {
               <div key={r.id} className="card p-4 animate-slide-up">
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div>
-                    <p className="text-sm font-bold text-earth-900">{formatDate(r.date)}</p>
-                    <p className="text-xs text-earth-500">{r.area} ha · {r.shadeTrees} árboles de sombra</p>
+                    <p className="text-sm font-bold text-earth-900 dark:text-zinc-100">{formatDate(r.date)}</p>
+                    <p className="text-xs text-earth-500 dark:text-zinc-400">{r.area} ha · {r.shadeTrees} árboles de sombra</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge color={c.isCarbonNegative ? 'grove' : 'clay'} dot>
                       {c.isCarbonNegative ? 'Carbono-negativa' : 'Emite CO₂'}
                     </Badge>
-                    <button onClick={() => deleteRecord(r.id)} className="text-earth-300 hover:text-clay-500 transition-colors">
+                    <button onClick={() => deleteRecord(r.id)} className="text-earth-300 hover:text-clay-500 dark:text-zinc-600 dark:hover:text-clay-400 transition-colors">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
@@ -164,14 +164,14 @@ export function CarbonPage({ data, update }: CarbonPageProps) {
                   <CarbonMetric icon={<TreePine className="h-3.5 w-3.5" />} label="Captura" value={`${c.sequestration.toFixed(1)} kg`} sub={`${r.shadeTrees} árboles`} color="grove" />
                 </div>
 
-                <div className="flex items-center justify-between rounded-xl bg-earth-50 px-3 py-2">
-                  <span className="text-sm font-semibold text-earth-700">Neto</span>
-                  <span className={`text-lg font-bold ${c.isCarbonNegative ? 'text-grove-700' : 'text-clay-600'}`}>
+                <div className="flex items-center justify-between rounded-xl bg-earth-50 dark:bg-[#1a1a1f] dark:border dark:border-zinc-800 px-3 py-2">
+                  <span className="text-sm font-semibold text-earth-700 dark:text-zinc-300">Neto</span>
+                  <span className={`text-lg font-bold tabular-nums ${c.isCarbonNegative ? 'text-grove-700 dark:text-grove-400' : 'text-clay-600 dark:text-clay-400'}`}>
                     {c.netEmissions > 0 ? '+' : ''}{c.netEmissions.toFixed(1)} kg CO₂e
                   </span>
                 </div>
 
-                {r.notes && <p className="mt-2 text-xs text-earth-400">{r.notes}</p>}
+                {r.notes && <p className="mt-2 text-xs text-earth-400 dark:text-zinc-500">{r.notes}</p>}
               </div>
             );
           })}
@@ -179,12 +179,12 @@ export function CarbonPage({ data, update }: CarbonPageProps) {
       )}
 
       {/* Info card */}
-      <div className="card p-4 bg-grove-50 border-grove-200">
+      <div className="card p-4 bg-grove-50 border-grove-200 dark:bg-grove-950/35 dark:border-grove-900">
         <div className="flex items-start gap-2.5">
-          <Leaf className="h-5 w-5 text-grove-600 flex-shrink-0 mt-0.5" />
+          <Leaf className="h-5 w-5 text-grove-600 dark:text-grove-400 flex-shrink-0 mt-0.5" />
           <div>
-            <h3 className="text-sm font-bold text-grove-900">¿Cómo se calcula?</h3>
-            <p className="mt-1 text-xs text-grove-800 leading-relaxed">
+            <h3 className="text-sm font-bold text-grove-900 dark:text-grove-200">¿Cómo se calcula?</h3>
+            <p className="mt-1 text-xs text-grove-800 dark:text-grove-300 leading-relaxed">
               Los factores de emisión siguen lineamientos del IPCC: ~3 kg CO₂e por kg de nitrógeno sintético aplicado,
               ~2.63 kg CO₂e por litro de diésel (2.27 gasolina), y ~0.4 kg CO₂e por kWh de la red eléctrica.
               Cada árbol de sombra captura aproximadamente 22 kg CO₂/año.
@@ -200,8 +200,8 @@ export function CarbonPage({ data, update }: CarbonPageProps) {
 
 function SummaryCard({ label, value, sub, icon, color }: { label: string; value: string; sub: string; icon: React.ReactNode; color: 'grove' | 'clay' }) {
   const colors = {
-    grove: 'bg-grove-50 border-grove-200 text-grove-700',
-    clay: 'bg-clay-50 border-clay-200 text-clay-700',
+    grove: 'bg-grove-50 border-grove-200 text-grove-700 dark:bg-grove-950/40 dark:border-grove-900 dark:text-grove-300',
+    clay: 'bg-clay-50 border-clay-200 text-clay-700 dark:bg-clay-950/40 dark:border-clay-900 dark:text-clay-300',
   };
   return (
     <div className={`rounded-xl border p-3 ${colors[color]}`}>
@@ -209,22 +209,22 @@ function SummaryCard({ label, value, sub, icon, color }: { label: string; value:
         {icon}
         <span className="text-xs font-medium opacity-80">{label}</span>
       </div>
-      <p className="text-lg font-bold">{value}</p>
+      <p className="text-lg font-bold tabular-nums">{value}</p>
       <p className="text-[10px] opacity-70">{sub}</p>
     </div>
   );
 }
 
 function CarbonMetric({ icon, label, value, sub, color }: { icon: React.ReactNode; label: string; value: string; sub: string; color?: 'grove' }) {
-  const bg = color === 'grove' ? 'bg-grove-50' : 'bg-earth-50';
+  const bg = color === 'grove' ? 'bg-grove-50 dark:bg-grove-950/40 dark:border dark:border-grove-900 text-grove-700 dark:text-grove-300' : 'bg-earth-50 dark:bg-[#1a1a1f] dark:border dark:border-zinc-800 text-earth-600 dark:text-zinc-300';
   return (
     <div className={`rounded-xl ${bg} px-3 py-2`}>
       <div className="flex items-center gap-1 mb-0.5">
         {icon}
-        <span className="text-xs text-earth-500 font-medium">{label}</span>
+        <span className="text-xs text-earth-500 dark:text-zinc-400 font-medium">{label}</span>
       </div>
-      <p className="text-sm font-bold text-earth-900">{value}</p>
-      <p className="text-[10px] text-earth-400">{sub}</p>
+      <p className="text-sm font-bold text-earth-900 dark:text-zinc-100 tabular-nums">{value}</p>
+      <p className="text-[10px] text-earth-400 dark:text-zinc-500">{sub}</p>
     </div>
   );
 }
@@ -266,8 +266,8 @@ function CarbonForm({ onAdd, onCancel }: { onAdd: (r: CarbonRecord) => void; onC
           </div>
         </div>
 
-        <div className="border-t border-earth-100 pt-3">
-          <p className="text-sm font-semibold text-earth-700 mb-2 flex items-center gap-1.5">
+        <div className="border-t border-earth-100 dark:border-zinc-800 pt-3">
+          <p className="text-sm font-semibold text-earth-700 dark:text-zinc-200 mb-2 flex items-center gap-1.5">
             <TrendingDown className="h-4 w-4" /> Fuentes de emisión
           </p>
           <div className="space-y-3">
@@ -310,12 +310,12 @@ function CarbonForm({ onAdd, onCancel }: { onAdd: (r: CarbonRecord) => void; onC
           });
           if (c.totalEmissions === 0 && c.sequestration === 0) return null;
           return (
-            <div className={`rounded-xl border p-3 ${c.isCarbonNegative ? 'bg-grove-50 border-grove-200' : 'bg-clay-50 border-clay-200'}`}>
-              <p className="text-xs font-semibold mb-1.5" style={{ color: c.isCarbonNegative ? '#244d2c' : '#a73b32' }}>Vista previa</p>
-              <div className="grid grid-cols-3 gap-2 text-sm">
-                <div><span className="text-earth-500 text-xs">Emisiones:</span> <span className="font-bold text-earth-900">{c.totalEmissions.toFixed(1)} kg</span></div>
-                <div><span className="text-earth-500 text-xs">Captura:</span> <span className="font-bold text-grove-700">{c.sequestration.toFixed(1)} kg</span></div>
-                <div><span className="text-earth-500 text-xs">Neto:</span> <span className={`font-bold ${c.isCarbonNegative ? 'text-grove-700' : 'text-clay-600'}`}>{c.netEmissions > 0 ? '+' : ''}{c.netEmissions.toFixed(1)} kg</span></div>
+            <div className={`rounded-xl border p-3 ${c.isCarbonNegative ? 'bg-grove-50 border-grove-200 dark:bg-grove-950/40 dark:border-grove-900' : 'bg-clay-50 border-clay-200 dark:bg-clay-950/40 dark:border-clay-900'}`}>
+              <p className={`text-xs font-semibold mb-1.5 ${c.isCarbonNegative ? 'text-grove-800 dark:text-grove-300' : 'text-clay-700 dark:text-clay-300'}`}>Vista previa</p>
+              <div className="grid grid-cols-3 gap-2 text-sm tabular-nums">
+                <div><span className="text-earth-500 dark:text-zinc-400 text-xs">Emisiones:</span> <span className="font-bold text-earth-900 dark:text-zinc-100">{c.totalEmissions.toFixed(1)} kg</span></div>
+                <div><span className="text-earth-500 dark:text-zinc-400 text-xs">Captura:</span> <span className="font-bold text-grove-700 dark:text-grove-400">{c.sequestration.toFixed(1)} kg</span></div>
+                <div><span className="text-earth-500 dark:text-zinc-400 text-xs">Neto:</span> <span className={`font-bold ${c.isCarbonNegative ? 'text-grove-700 dark:text-grove-400' : 'text-clay-600 dark:text-clay-400'}`}>{c.netEmissions > 0 ? '+' : ''}{c.netEmissions.toFixed(1)} kg</span></div>
               </div>
             </div>
           );

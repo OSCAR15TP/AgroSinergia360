@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { createContext, useContext } from 'react';
 
 export interface UserSettings {
   displayName: string;
@@ -13,9 +13,9 @@ export interface UserSettings {
   theme: 'light' | 'dark' | 'auto';
 }
 
-const SETTINGS_KEY = 'agro360_user_settings';
+export const SETTINGS_KEY = 'agro360_user_settings';
 
-const defaultSettings: UserSettings = {
+export const defaultSettings: UserSettings = {
   displayName: '',
   language: 'es',
   units: 'metric',
@@ -28,42 +28,46 @@ const defaultSettings: UserSettings = {
   theme: 'light',
 };
 
-function loadSettings(): UserSettings {
+export function loadSettings(): UserSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return defaultSettings;
-    const parsed = JSON.parse(raw);
-    return { ...defaultSettings, ...parsed, notifications: { ...defaultSettings.notifications, ...(parsed.notifications ?? {}) } };
+    const parsed = JSON.parse(raw) as Partial<UserSettings>;
+    return {
+      ...defaultSettings,
+      ...parsed,
+      notifications: {
+        ...defaultSettings.notifications,
+        ...(parsed.notifications ?? {}),
+      },
+    };
   } catch {
     return defaultSettings;
   }
 }
 
+export interface SettingsContextValue {
+  settings: UserSettings;
+  resolvedTheme: 'light' | 'dark';
+  updateSettings: (partial: Partial<UserSettings>) => void;
+  updateNotificationSetting: (key: keyof UserSettings['notifications'], value: boolean) => void;
+  resetSettings: () => void;
+  toggleDarkTheme: () => void;
+  formatTemperature: (celsius: number) => string;
+}
+
+const noop = () => {};
+
+export const SettingsContext = createContext<SettingsContextValue>({
+  settings: defaultSettings,
+  resolvedTheme: 'light',
+  updateSettings: noop,
+  updateNotificationSetting: noop,
+  resetSettings: noop,
+  toggleDarkTheme: noop,
+  formatTemperature: (celsius: number) => `${Math.round(celsius)}°C`,
+});
+
 export function useSettings() {
-  const [settings, setSettings] = useState<UserSettings>(loadSettings);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-    } catch {
-      // storage full
-    }
-  }, [settings]);
-
-  const updateSettings = useCallback((partial: Partial<UserSettings>) => {
-    setSettings(prev => ({ ...prev, ...partial }));
-  }, []);
-
-  const updateNotificationSetting = useCallback((key: keyof UserSettings['notifications'], value: boolean) => {
-    setSettings(prev => ({
-      ...prev,
-      notifications: { ...prev.notifications, [key]: value },
-    }));
-  }, []);
-
-  const resetSettings = useCallback(() => {
-    setSettings(defaultSettings);
-  }, []);
-
-  return { settings, updateSettings, updateNotificationSetting, resetSettings };
+  return useContext(SettingsContext);
 }

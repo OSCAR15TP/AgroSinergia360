@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext } from 'react';
 
 export type Lang = 'es' | 'en' | 'pt';
 
@@ -19,6 +19,9 @@ const es: Dict = {
   'nav.assistant': 'Asistente IA',
   'nav.docs': 'Guías',
   'nav.settings': 'Configuración',
+  'nav.current_farm': 'Finca Actual',
+  'nav.theme_light': 'Modo claro',
+  'nav.theme_dark': 'Modo negro',
 
   // Dashboard
   'dash.welcome': 'Bienvenido a',
@@ -149,6 +152,9 @@ const en: Dict = {
   'nav.assistant': 'AI Assistant',
   'nav.docs': 'Guides',
   'nav.settings': 'Settings',
+  'nav.current_farm': 'Current Farm',
+  'nav.theme_light': 'Light mode',
+  'nav.theme_dark': 'Black mode',
 
   'dash.welcome': 'Welcome to',
   'dash.tagline': 'Precision agriculture and circular economy platform. Manage coffee, rice, and cacao in one place.',
@@ -275,6 +281,9 @@ const pt: Dict = {
   'nav.assistant': 'Assistente IA',
   'nav.docs': 'Guias',
   'nav.settings': 'Configurações',
+  'nav.current_farm': 'Fazenda Atual',
+  'nav.theme_light': 'Modo claro',
+  'nav.theme_dark': 'Modo preto',
 
   'dash.welcome': 'Bem-vindo a',
   'dash.tagline': 'Plataforma de agricultura de precisão e economia circular. Gerencie café, arroz e cacau em um só lugar.',
@@ -401,16 +410,6 @@ export const I18nContext = createContext<I18nContextValue>({
 
 export function getDict(lang: Lang): Dict {
   return dicts[lang] ?? dicts.es;
-}
-
-export function I18nProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
-  const dict = getDict(lang);
-  const t = (key: string): string => dict[key] ?? key;
-  return (
-    <I18nContext.Provider value={{ lang, t }}>
-      {children}
-    </I18nContext.Provider>
-  );
 }
 
 export function useI18n() {

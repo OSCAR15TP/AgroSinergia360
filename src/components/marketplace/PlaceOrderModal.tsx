@@ -53,7 +53,7 @@ export function PlaceOrderModal({ product, onClose, onPlaced }: PlaceOrderModalP
         <div>
           <label className="label">Cantidad ({product.unit})</label>
           <input type="number" min="1" max={maxQuantity} step="1" value={quantity} onChange={(e) => setQuantity(e.target.value)} className="input" />
-          <p className="text-xs text-earth-500 mt-1">Disponible: {product.stock} {product.unit}{product.stock > 1000 ? ' (máximo 1000 por pedido)' : ''}</p>
+          <p className="text-xs text-earth-500 dark:text-zinc-400 mt-1">Disponible: {product.stock} {product.unit}{product.stock > 1000 ? ' (máximo 1000 por pedido)' : ''}</p>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
@@ -69,9 +69,9 @@ export function PlaceOrderModal({ product, onClose, onPlaced }: PlaceOrderModalP
           <label className="label">Lugar o indicaciones de entrega (opcional)</label>
           <textarea value={deliveryNote} onChange={(e) => setDeliveryNote(e.target.value)} rows={2} className="input" maxLength={500} />
         </div>
-        <div className="rounded-xl bg-earth-50 p-4 text-sm text-earth-700">
-          <div className="flex justify-between"><span>Total a pagar</span><span className="font-bold text-earth-900">{formatMoney(total)}</span></div>
-          <p className="text-xs text-earth-500 mt-2">El pago se acuerda directamente con el vendedor (efectivo o transferencia) al confirmar la entrega.</p>
+        <div className="rounded-xl bg-earth-50 dark:bg-[#1a1a1f] dark:border dark:border-zinc-800 p-4 text-sm text-earth-700 dark:text-zinc-300">
+          <div className="flex justify-between"><span>Total a pagar</span><span className="font-bold text-earth-900 dark:text-zinc-100 tabular-nums">{formatMoney(total)}</span></div>
+          <p className="text-xs text-earth-500 dark:text-zinc-400 mt-2">El pago se acuerda directamente con el vendedor (efectivo o transferencia) al confirmar la entrega.</p>
         </div>
         <button onClick={handleOrder} disabled={!valid || saving} className="btn-primary w-full disabled:opacity-50">
           <Check className="h-4 w-4" /> {saving ? 'Enviando pedido...' : 'Confirmar pedido'}

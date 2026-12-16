@@ -1,9 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { Page } from '@/types';
-import { AuthProvider, useAuth, type AppUser } from '@/hooks/useAuth';
+import { AuthProvider } from '@/components/AuthProvider';
+import { useAuth, type AppUser } from '@/hooks/useAuth';
 import { useAppData } from '@/hooks/useAppData';
 import { useSettings } from '@/hooks/useSettings';
-import { I18nProvider } from '@/lib/i18n';
+import { SettingsProvider } from '@/components/SettingsProvider';
+import { I18nProvider } from '@/components/I18nProvider';
 import { Sidebar, BottomNav, MobileHeader } from '@/components/Navigation';
 import { Dashboard } from '@/pages/Dashboard';
 import { CoffeeModule } from '@/pages/CoffeeModule';
@@ -50,20 +52,20 @@ function EmailVerificationGate({ email }: { email: string }) {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f8f7f4] px-4 dark:bg-earth-900">
+    <div className="flex min-h-screen items-center justify-center bg-[#f8f7f4] px-4 dark:bg-[#09090b]">
       <div className="card w-full max-w-md p-6 text-center space-y-4">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-grove-100 text-grove-700">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-grove-100 text-grove-700 dark:bg-grove-950/60 dark:text-grove-300">
           <MailCheck className="h-7 w-7" />
         </div>
         <div>
-          <h1 className="font-serif text-xl font-bold text-earth-900 dark:text-earth-100">Verifica tu correo electrónico</h1>
-          <p className="mt-2 text-sm text-earth-600 dark:text-earth-300">
-            Enviamos un enlace de confirmación a <span className="font-semibold">{email}</span>. Ábrelo para activar tu cuenta y sincronizar tus datos.
+          <h1 className="font-serif text-xl font-bold text-earth-900 dark:text-zinc-100">Verifica tu correo electrónico</h1>
+          <p className="mt-2 text-sm text-earth-600 dark:text-zinc-400">
+            Enviamos un enlace de confirmación a <span className="font-semibold text-earth-900 dark:text-zinc-100">{email}</span>. Ábrelo para activar tu cuenta y sincronizar tus datos.
           </p>
         </div>
 
-        {status && <p className="rounded-xl bg-grove-50 px-3 py-2 text-xs text-grove-800">{status}</p>}
-        {error && <p className="rounded-xl bg-clay-50 px-3 py-2 text-xs text-clay-700">{error}</p>}
+        {status && <p className="rounded-xl bg-grove-50 px-3 py-2 text-xs text-grove-800 dark:bg-grove-950/50 dark:text-grove-300">{status}</p>}
+        {error && <p className="rounded-xl bg-clay-50 px-3 py-2 text-xs text-clay-700 dark:bg-clay-950/50 dark:text-clay-300">{error}</p>}
 
         <div className="space-y-2 pt-1">
           <button
@@ -86,7 +88,7 @@ function EmailVerificationGate({ email }: { email: string }) {
           <button
             type="button"
             onClick={() => void signOut()}
-            className="btn-ghost w-full justify-center text-clay-600"
+            className="btn-ghost w-full justify-center text-clay-600 dark:text-clay-400"
           >
             <LogOut className="h-4 w-4" /> Usar otra cuenta
           </button>
@@ -100,7 +102,7 @@ function AppContent() {
   const { user, loading, authReady } = useAuth();
 
   if (loading) {
-    return <div className="flex min-h-screen items-center justify-center bg-[#f8f7f4] dark:bg-earth-900" />;
+    return <div className="flex min-h-screen items-center justify-center bg-[#f8f7f4] dark:bg-[#09090b]" />;
   }
   if (!user) {
     return <LoginPage />;
@@ -117,19 +119,6 @@ function FarmWorkspace({ user, authReady }: { user: AppUser; authReady: boolean 
   const { data, update, isOnline, resetData, exportData, importData, cloudSynced } = useAppData(user.id, authReady);
   const { settings } = useSettings();
 
-  useEffect(() => {
-    const root = document.documentElement;
-    if (settings.theme === 'dark') {
-      root.classList.add('dark');
-    } else if (settings.theme === 'auto') {
-      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (isDark) root.classList.add('dark');
-      else root.classList.remove('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-  }, [settings.theme]);
-
   const handleNavigate = (p: Page) => {
     setPage(p);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -140,7 +129,7 @@ function FarmWorkspace({ user, authReady }: { user: AppUser; authReady: boolean 
 
   return (
     <I18nProvider lang={settings.language}>
-      <div className="min-h-screen bg-[#f8f7f4] dark:bg-earth-900 transition-colors duration-300">
+      <div className="min-h-screen bg-[#f8f7f4] dark:bg-[#09090b] transition-colors duration-300">
         <Sidebar current={page} onNavigate={handleNavigate} farmName={farmName} user={user} />
 
         <div className="md:pl-64">
@@ -235,9 +224,11 @@ function FarmWorkspace({ user, authReady }: { user: AppUser; authReady: boolean 
 function App() {
   return (
     <ErrorBoundary>
-      <AuthProvider>
-        <AppContent />
-      </AuthProvider>
+      <SettingsProvider>
+        <AuthProvider>
+          <AppContent />
+        </AuthProvider>
+      </SettingsProvider>
     </ErrorBoundary>
   );
 }

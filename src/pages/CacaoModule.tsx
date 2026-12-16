@@ -41,8 +41,8 @@ export function CacaoModule({ data, update }: CacaoModuleProps) {
           <Sprout className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-earth-900">Módulo Cacao</h1>
-          <p className="text-sm text-earth-500">Lotes, árboles y registro de cosechas</p>
+          <h1 className="text-xl font-bold text-earth-900 dark:text-zinc-100">Módulo Cacao</h1>
+          <p className="text-sm text-earth-500 dark:text-zinc-400">Lotes, árboles y registro de cosechas</p>
           <button onClick={() => setShowImageDiagnosis(true)} className="btn-secondary mt-2 text-xs py-1.5">
             <Camera className="h-3.5 w-3.5" /> Diagnóstico por imagen
           </button>
@@ -56,7 +56,7 @@ export function CacaoModule({ data, update }: CacaoModuleProps) {
         <StatCard icon={<Scale className="h-5 w-5" />} label="Cacao seco (kg)" value={totalDryKg} color="clay" />
       </div>
 
-      <div className="flex min-w-0 gap-1 overflow-hidden rounded-xl bg-earth-100 p-1">
+      <div className="flex min-w-0 gap-1 overflow-hidden rounded-xl bg-earth-100 dark:bg-[#1a1a1f] dark:border dark:border-zinc-800 p-1">
         <TabButton active={tab === 'lots'} onClick={() => setTab('lots')} icon={<Map className="h-4 w-4" />}>Lotes</TabButton>
         <TabButton active={tab === 'harvests'} onClick={() => setTab('harvests')} icon={<Wheat className="h-4 w-4" />}>Cosechas</TabButton>
         <TabButton active={tab === 'climate'} onClick={() => setTab('climate')} icon={<CloudSun className="h-4 w-4" />}>Clima</TabButton>
@@ -125,7 +125,7 @@ function LotsTab({ data, update, totalArea, onAdd }: {
       </Alert>
 
       <div className="flex items-center justify-between">
-        <h3 className="section-title">Mis Lotes <span className="text-sm font-normal text-earth-500">({totalArea} ha)</span></h3>
+        <h3 className="section-title">Mis Lotes <span className="text-sm font-normal text-earth-500 dark:text-zinc-400">({totalArea} ha)</span></h3>
         <button onClick={onAdd} className="btn-primary text-sm py-2">
           <Plus className="h-4 w-4" /> Agregar Lote
         </button>
@@ -164,20 +164,20 @@ function LotCard({ lot, harvests, onDelete }: { lot: CacaoLot; harvests: CacaoHa
     <div className="card p-4 animate-slide-up">
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
-          <h4 className="text-base font-bold text-earth-900">{lot.name}</h4>
-          <p className="text-xs text-earth-500 mt-0.5">
+          <h4 className="text-base font-bold text-earth-900 dark:text-zinc-100">{lot.name}</h4>
+          <p className="text-xs text-earth-500 dark:text-zinc-400 mt-0.5 tabular-nums">
             {lot.area} ha · {lot.trees} árboles{lot.variety ? ` · ${lot.variety}` : ''}{lot.plantingYear ? ` · Sembrado en ${lot.plantingYear}` : ''}
           </p>
         </div>
-        <button onClick={onDelete} className="flex h-8 w-8 items-center justify-center rounded-lg text-earth-400 hover:bg-clay-50 hover:text-clay-600 transition-colors" aria-label="Eliminar lote">
+        <button onClick={onDelete} className="flex h-8 w-8 items-center justify-center rounded-lg text-earth-400 hover:bg-clay-50 hover:text-clay-600 dark:text-zinc-500 dark:hover:bg-clay-950/40 dark:hover:text-clay-400 transition-colors" aria-label="Eliminar lote">
           <Trash2 className="h-4 w-4" />
         </button>
       </div>
-      <div className="mt-3 flex items-center justify-between text-xs text-earth-500">
+      <div className="mt-3 flex items-center justify-between text-xs text-earth-500 dark:text-zinc-400 tabular-nums">
         <span>{harvests.length} cosechas registradas</span>
-        <span className="font-semibold text-earth-700">{dryKg} kg secos acumulados</span>
+        <span className="font-semibold text-earth-700 dark:text-zinc-200">{dryKg} kg secos acumulados</span>
       </div>
-      {lot.notes && <p className="mt-2 text-xs text-earth-600">{lot.notes}</p>}
+      {lot.notes && <p className="mt-2 text-xs text-earth-600 dark:text-zinc-400">{lot.notes}</p>}
     </div>
   );
 }
@@ -287,28 +287,28 @@ function HarvestsTab({ data, update, onAdd }: {
             <div key={harvest.id} className="card p-4 animate-slide-up">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h4 className="text-sm font-bold text-earth-900">{lotName(harvest.lotId)}</h4>
-                  <p className="text-xs text-earth-500 mt-0.5">{formatDate(harvest.date)} · {harvest.pods} mazorcas</p>
+                  <h4 className="text-sm font-bold text-earth-900 dark:text-zinc-100">{lotName(harvest.lotId)}</h4>
+                  <p className="text-xs text-earth-500 dark:text-zinc-400 mt-0.5">{formatDate(harvest.date)} · {harvest.pods} mazorcas</p>
                 </div>
                 <button
                   onClick={() => update(prev => ({ ...prev, cacaoHarvests: prev.cacaoHarvests.filter(h => h.id !== harvest.id) }))}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-earth-400 hover:bg-clay-50 hover:text-clay-600 transition-colors"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg text-earth-400 hover:bg-clay-50 hover:text-clay-600 dark:text-zinc-500 dark:hover:bg-clay-950/40 dark:hover:text-clay-400 transition-colors"
                   aria-label="Eliminar cosecha"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <div className="rounded-xl bg-earth-50 p-2.5">
-                  <p className="text-[10px] font-medium uppercase tracking-wide text-earth-500">Cacao en baba</p>
-                  <p className="text-sm font-bold text-earth-800">{harvest.wetKg} kg</p>
+                <div className="rounded-xl bg-earth-50 dark:bg-[#1a1a1f] dark:border dark:border-zinc-800 p-2.5">
+                  <p className="text-[10px] font-medium uppercase tracking-wide text-earth-500 dark:text-zinc-400">Cacao en baba</p>
+                  <p className="text-sm font-bold text-earth-800 dark:text-zinc-100 tabular-nums">{harvest.wetKg} kg</p>
                 </div>
-                <div className="rounded-xl bg-earth-50 p-2.5">
-                  <p className="text-[10px] font-medium uppercase tracking-wide text-earth-500">Cacao seco</p>
-                  <p className="text-sm font-bold text-earth-800">{harvest.dryKg} kg</p>
+                <div className="rounded-xl bg-earth-50 dark:bg-[#1a1a1f] dark:border dark:border-zinc-800 p-2.5">
+                  <p className="text-[10px] font-medium uppercase tracking-wide text-earth-500 dark:text-zinc-400">Cacao seco</p>
+                  <p className="text-sm font-bold text-earth-800 dark:text-zinc-100 tabular-nums">{harvest.dryKg} kg</p>
                 </div>
               </div>
-              {harvest.notes && <p className="mt-2 text-xs text-earth-600">{harvest.notes}</p>}
+              {harvest.notes && <p className="mt-2 text-xs text-earth-600 dark:text-zinc-400">{harvest.notes}</p>}
             </div>
           ))}
         </div>

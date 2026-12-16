@@ -15,8 +15,8 @@ interface EconomicsPageProps {
 }
 
 const MODULE_META = {
-  coffee: { label: 'Café', icon: Coffee, color: 'harvest' as const, bg: 'bg-harvest-50', text: 'text-harvest-700' },
-  rice: { label: 'Arroz', icon: Wheat, color: 'sky' as const, bg: 'bg-sky-50', text: 'text-sky-700' },
+  coffee: { label: 'Café', icon: Coffee, color: 'harvest' as const, bg: 'bg-harvest-50 dark:bg-harvest-950/50', text: 'text-harvest-700 dark:text-harvest-300' },
+  rice: { label: 'Arroz', icon: Wheat, color: 'sky' as const, bg: 'bg-sky-50 dark:bg-sky-950/50', text: 'text-sky-700 dark:text-sky-300' },
 };
 
 function calcEconomics(r: EconomicRecord) {
@@ -68,8 +68,8 @@ export function EconomicsPage({ data, update }: EconomicsPageProps) {
           <TrendingUp className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-earth-900">Análisis Económico</h1>
-          <p className="text-sm text-earth-500">Rentabilidad, punto de equilibrio y márgenes por cosecha</p>
+          <h1 className="text-xl font-bold text-earth-900 dark:text-zinc-100">Análisis Económico</h1>
+          <p className="text-sm text-earth-500 dark:text-zinc-400">Rentabilidad, punto de equilibrio y márgenes por cosecha</p>
         </div>
       </div>
 
@@ -81,23 +81,23 @@ export function EconomicsPage({ data, update }: EconomicsPageProps) {
 
       {/* What this module does */}
       <section className="card p-5" aria-label="Cómo funciona este módulo">
-        <p className="text-sm text-earth-700 leading-relaxed">
+        <p className="text-sm text-earth-700 dark:text-zinc-300 leading-relaxed">
           Aquí registras cada cosecha con su <strong>área</strong>, los <strong>kilos producidos</strong>, el
           {' '}<strong>precio por kilo</strong>, la <strong>merma</strong> y tus <strong>costos</strong> (plantas,
           fertilizantes, mano de obra, transporte y otros). Con eso la app calcula automáticamente tu
           {' '}<strong>ganancia neta</strong>, el <strong>margen</strong>, el <strong>costo por kilo</strong> y el
           {' '}<strong>punto de equilibrio</strong>: los kilos que necesitas vender solo para cubrir costos.
         </p>
-        <div className="mt-3 rounded-xl bg-earth-50 border border-earth-200 p-3">
-          <p className="text-xs font-semibold text-earth-800 mb-1">Cómo se calcula</p>
-          <ul className="text-xs text-earth-600 leading-relaxed space-y-1">
+        <div className="mt-3 rounded-xl bg-earth-50 border border-earth-200 dark:bg-[#1a1a1f] dark:border-zinc-800 p-3">
+          <p className="text-xs font-semibold text-earth-800 dark:text-zinc-200 mb-1">Cómo se calcula</p>
+          <ul className="text-xs text-earth-600 dark:text-zinc-400 leading-relaxed space-y-1">
             <li>· Producción usable = kilos cosechados − merma.</li>
             <li>· Ingreso bruto = producción usable × precio por kilo.</li>
             <li>· Ganancia neta = ingreso bruto − costos totales.</li>
             <li>· Punto de equilibrio = costos totales ÷ precio por kilo.</li>
           </ul>
         </div>
-        <p className="mt-3 text-xs text-earth-500 leading-relaxed">
+        <p className="mt-3 text-xs text-earth-500 dark:text-zinc-400 leading-relaxed">
           Todo se guarda en tu finca y funciona sin internet. Usa un análisis por cada cosecha para comparar
           lotes, campañas y decidir con números, no a ojo.
         </p>
@@ -105,7 +105,7 @@ export function EconomicsPage({ data, update }: EconomicsPageProps) {
 
       {/* Summary cards */}
       {records.length > 0 && (
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <SummaryCard label="Ingresos Brutos" value={`$${money(totals.grossIncome)}`} icon={<DollarSign className="h-4 w-4" />} color="grove" />
           <SummaryCard label="Costos Totales" value={`$${money(totals.totalCosts)}`} icon={<ArrowDownRight className="h-4 w-4" />} color="clay" />
           <SummaryCard label="Ganancia Neta" value={`$${money(totals.netIncome)}`} icon={totals.netIncome >= 0 ? <ArrowUpRight className="h-4 w-4" /> : <ArrowDownRight className="h-4 w-4" />} color={totals.netIncome >= 0 ? 'grove' : 'clay'} />
@@ -114,13 +114,13 @@ export function EconomicsPage({ data, update }: EconomicsPageProps) {
 
       {/* Filter + Add */}
       <div className="flex items-center gap-2 flex-wrap">
-        <div className="flex gap-1 rounded-xl bg-earth-100 p-1">
+        <div className="flex gap-1 rounded-xl bg-earth-100 dark:bg-[#1a1a1f] dark:border dark:border-zinc-800 p-1">
           {(['all', 'coffee', 'rice'] as const).map(m => (
             <button
               key={m}
               onClick={() => setFilterModule(m)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
-                filterModule === m ? 'bg-white text-earth-900 shadow-sm' : 'text-earth-500 hover:text-earth-700'
+                filterModule === m ? 'bg-white text-earth-900 shadow-sm dark:bg-[#121215] dark:text-zinc-100 dark:shadow-none' : 'text-earth-500 hover:text-earth-700 dark:text-zinc-400 dark:hover:text-zinc-200'
               }`}
             >
               {m === 'all' ? 'Todos' : MODULE_META[m].label}
@@ -159,11 +159,11 @@ export function EconomicsPage({ data, update }: EconomicsPageProps) {
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-earth-900">{meta.label}</p>
-                      <p className="text-xs text-earth-500">{formatDate(r.date)} · {r.area} ha</p>
+                      <p className="text-sm font-bold text-earth-900 dark:text-zinc-100">{meta.label}</p>
+                      <p className="text-xs text-earth-500 dark:text-zinc-400">{formatDate(r.date)} · {r.area} ha</p>
                     </div>
                   </div>
-                  <button onClick={() => deleteRecord(r.id)} className="text-earth-300 hover:text-clay-500 transition-colors">
+                  <button onClick={() => deleteRecord(r.id)} className="text-earth-300 hover:text-clay-500 dark:text-zinc-600 dark:hover:text-clay-400 transition-colors">
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
@@ -188,7 +188,7 @@ export function EconomicsPage({ data, update }: EconomicsPageProps) {
                       <Target className="h-3 w-3" /> ${money(c.profitPerHa)}/ha
                     </Badge>
                   )}
-                  {r.notes && <span className="text-xs text-earth-400 truncate">· {r.notes}</span>}
+                  {r.notes && <span className="text-xs text-earth-400 dark:text-zinc-500 truncate">· {r.notes}</span>}
                 </div>
               </div>
             );
@@ -203,8 +203,8 @@ export function EconomicsPage({ data, update }: EconomicsPageProps) {
 
 function SummaryCard({ label, value, icon, color }: { label: string; value: string; icon: React.ReactNode; color: 'grove' | 'clay' }) {
   const colors = {
-    grove: 'bg-grove-50 border-grove-200 text-grove-700',
-    clay: 'bg-clay-50 border-clay-200 text-clay-700',
+    grove: 'bg-grove-50 border-grove-200 text-grove-700 dark:bg-grove-950/40 dark:border-grove-900 dark:text-grove-300',
+    clay: 'bg-clay-50 border-clay-200 text-clay-700 dark:bg-clay-950/40 dark:border-clay-900 dark:text-clay-300',
   };
   return (
     <div className={`rounded-2xl border p-3 ${colors[color]}`}>
@@ -212,18 +212,18 @@ function SummaryCard({ label, value, icon, color }: { label: string; value: stri
         {icon}
         <span className="text-xs font-medium opacity-80">{label}</span>
       </div>
-      <p className="text-lg font-bold">{value}</p>
+      <p className="text-lg font-bold tabular-nums">{value}</p>
     </div>
   );
 }
 
 function Metric({ label, value, sub, highlight }: { label: string; value: string; sub?: string; highlight?: 'positive' | 'negative' }) {
-  const hl = highlight === 'positive' ? 'text-grove-700' : highlight === 'negative' ? 'text-clay-600' : 'text-earth-900';
+  const hl = highlight === 'positive' ? 'text-grove-700 dark:text-grove-400' : highlight === 'negative' ? 'text-clay-600 dark:text-clay-400' : 'text-earth-900 dark:text-zinc-100';
   return (
-    <div className="rounded-xl bg-earth-50 px-3 py-2">
-      <p className="text-xs text-earth-500 font-medium">{label}</p>
-      <p className={`text-sm font-bold ${hl}`}>{value}</p>
-      {sub && <p className="text-[10px] text-earth-400">{sub}</p>}
+    <div className="rounded-xl bg-earth-50 dark:bg-[#1a1a1f] dark:border dark:border-zinc-800 px-3 py-2">
+      <p className="text-xs text-earth-500 dark:text-zinc-400 font-medium">{label}</p>
+      <p className={`text-sm font-bold tabular-nums ${hl}`}>{value}</p>
+      {sub && <p className="text-[10px] text-earth-400 dark:text-zinc-500">{sub}</p>}
     </div>
   );
 }
@@ -276,7 +276,7 @@ function EconomicForm({ onAdd, onCancel }: { onAdd: (r: EconomicRecord) => void;
                   key={m}
                   onClick={() => setModule(m)}
                   className={`flex-1 flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-all ${
-                    module === m ? `${meta.bg} ${meta.text} border-current` : 'border-earth-200 text-earth-500 hover:bg-earth-50'
+                    module === m ? `${meta.bg} ${meta.text} border-current` : 'border-earth-200 text-earth-500 hover:bg-earth-50 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-[#1a1a1f]'
                   }`}
                 >
                   <Icon className="h-4 w-4" /> {meta.label}
@@ -305,8 +305,8 @@ function EconomicForm({ onAdd, onCancel }: { onAdd: (r: EconomicRecord) => void;
           </div>
         </div>
 
-        <div className="border-t border-earth-100 pt-3">
-          <p className="text-sm font-semibold text-earth-700 mb-2 flex items-center gap-1.5">
+        <div className="border-t border-earth-100 dark:border-zinc-800 pt-3">
+          <p className="text-sm font-semibold text-earth-700 dark:text-zinc-200 mb-2 flex items-center gap-1.5">
             <Scale className="h-4 w-4" /> Costos ($)
           </p>
           <div className="grid grid-cols-2 gap-3">
@@ -349,12 +349,12 @@ function EconomicForm({ onAdd, onCancel }: { onAdd: (r: EconomicRecord) => void;
           });
           if (c.grossIncome === 0 && c.totalCosts === 0) return null;
           return (
-            <div className="rounded-xl bg-grove-50 border border-grove-200 p-3">
-              <p className="text-xs font-semibold text-grove-700 mb-1.5">Vista previa</p>
-              <div className="grid grid-cols-3 gap-2 text-sm">
-                <div><span className="text-earth-500 text-xs">Bruto:</span> <span className="font-bold text-earth-900">${money(c.grossIncome)}</span></div>
-                <div><span className="text-earth-500 text-xs">Neto:</span> <span className={`font-bold ${c.netIncome >= 0 ? 'text-grove-700' : 'text-clay-600'}`}>${money(c.netIncome)}</span></div>
-                <div><span className="text-earth-500 text-xs">Margen:</span> <span className={`font-bold ${c.netIncome >= 0 ? 'text-grove-700' : 'text-clay-600'}`}>{c.marginPct.toFixed(1)}%</span></div>
+            <div className="rounded-xl bg-grove-50 border border-grove-200 dark:bg-grove-950/40 dark:border-grove-900 p-3">
+              <p className="text-xs font-semibold text-grove-700 dark:text-grove-300 mb-1.5">Vista previa</p>
+              <div className="grid grid-cols-3 gap-2 text-sm tabular-nums">
+                <div><span className="text-earth-500 dark:text-zinc-400 text-xs">Bruto:</span> <span className="font-bold text-earth-900 dark:text-zinc-100">${money(c.grossIncome)}</span></div>
+                <div><span className="text-earth-500 dark:text-zinc-400 text-xs">Neto:</span> <span className={`font-bold ${c.netIncome >= 0 ? 'text-grove-700 dark:text-grove-400' : 'text-clay-600 dark:text-clay-400'}`}>${money(c.netIncome)}</span></div>
+                <div><span className="text-earth-500 dark:text-zinc-400 text-xs">Margen:</span> <span className={`font-bold ${c.netIncome >= 0 ? 'text-grove-700 dark:text-grove-400' : 'text-clay-600 dark:text-clay-400'}`}>{c.marginPct.toFixed(1)}%</span></div>
               </div>
             </div>
           );

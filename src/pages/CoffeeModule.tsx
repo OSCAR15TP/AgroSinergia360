@@ -30,10 +30,10 @@ const SOIL_STORAGE_KEY = 'agro360_coffee_soil_params';
 const DEFAULT_SOIL_PARAMS: SoilParams = { ph: 5.5, phosphorus: 15, potassium: 0.4, organicMatter: 3.5 };
 
 const REC_STYLE_MAP: Record<string, { box: string; title: string }> = {
-  grove: { box: 'bg-grove-50 border-grove-200', title: 'text-grove-700' },
-  sky: { box: 'bg-sky-50 border-sky-200', title: 'text-sky-700' },
-  harvest: { box: 'bg-harvest-50 border-harvest-200', title: 'text-harvest-700' },
-  clay: { box: 'bg-clay-50 border-clay-200', title: 'text-clay-700' },
+  grove: { box: 'bg-grove-50 border-grove-200 dark:bg-grove-950/40 dark:border-grove-900', title: 'text-grove-700 dark:text-grove-300' },
+  sky: { box: 'bg-sky-50 border-sky-200 dark:bg-sky-950/40 dark:border-sky-900', title: 'text-sky-700 dark:text-sky-300' },
+  harvest: { box: 'bg-harvest-50 border-harvest-200 dark:bg-harvest-950/40 dark:border-harvest-900', title: 'text-harvest-700 dark:text-harvest-300' },
+  clay: { box: 'bg-clay-50 border-clay-200 dark:bg-clay-950/40 dark:border-clay-900', title: 'text-clay-700 dark:text-clay-300' },
 };
 
 function loadSavedSoilParams(fallback?: SoilParams): SoilParams {
@@ -78,8 +78,8 @@ export function CoffeeModule({ data, update }: CoffeeModuleProps) {
           <Coffee className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-earth-900">Módulo Café</h1>
-          <p className="text-sm text-earth-500">Diagnóstico por IA y asistente agronómico</p>
+          <h1 className="text-xl font-bold text-earth-900 dark:text-zinc-100">Módulo Café</h1>
+          <p className="text-sm text-earth-500 dark:text-zinc-400">Diagnóstico por IA y asistente agronómico</p>
         </div>
       </div>
 
@@ -98,7 +98,7 @@ export function CoffeeModule({ data, update }: CoffeeModuleProps) {
       </div>
 
       {/* Tabs */}
-      <div className="flex min-w-0 gap-1 overflow-hidden rounded-xl bg-earth-100 p-1">
+      <div className="flex min-w-0 gap-1 overflow-hidden rounded-xl bg-earth-100 dark:bg-[#1a1a1f] dark:border dark:border-zinc-800 p-1">
         <TabButton active={tab === 'diagnostic'} onClick={() => setTab('diagnostic')} icon={<Camera className="h-4 w-4" />}>Diagnosticar</TabButton>
         <TabButton active={tab === 'history'} onClick={() => setTab('history')} icon={<History className="h-4 w-4" />}>Historial</TabButton>
         <TabButton active={tab === 'climate'} onClick={() => setTab('climate')} icon={<CloudSun className="h-4 w-4" />}>Clima</TabButton>
@@ -146,7 +146,7 @@ function TabButton({ active, onClick, icon, children }: { active: boolean; onCli
     <button
       onClick={onClick}
       className={`min-w-0 flex-1 flex items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-xs font-semibold transition-all sm:gap-1.5 sm:px-3 sm:text-sm ${
-        active ? 'bg-white text-harvest-700 shadow-sm' : 'text-earth-500 hover:text-earth-700'
+        active ? 'bg-white text-harvest-700 shadow-sm dark:bg-[#121215] dark:text-harvest-300 dark:shadow-none' : 'text-earth-500 hover:text-earth-700 dark:text-zinc-400 dark:hover:text-zinc-200'
       }`}
     >
       {icon}
@@ -176,8 +176,8 @@ function DiagnosticTab({
       <div className="card p-4">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <FlaskConical className="h-5 w-5 text-sky-600" />
-            <h3 className="text-sm font-bold text-earth-800">Parámetros del Suelo</h3>
+            <FlaskConical className="h-5 w-5 text-sky-600 dark:text-sky-400" />
+            <h3 className="text-sm font-bold text-earth-800 dark:text-zinc-100">Parámetros del Suelo</h3>
           </div>
           <button onClick={() => setShowSoilModal(true)} className="btn-secondary text-xs py-1.5 px-3">
             Editar
@@ -192,12 +192,12 @@ function DiagnosticTab({
       </div>
 
       {/* CTA */}
-      <div className="card p-6 text-center bg-gradient-to-br from-harvest-50 to-white border-harvest-200">
+      <div className="card p-6 text-center bg-gradient-to-br from-harvest-50 to-white border-harvest-200 dark:from-[#181612] dark:to-[#121215] dark:border-harvest-900/60">
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-harvest-500 text-white shadow-lg">
           <Camera className="h-8 w-8" />
         </div>
-        <h3 className="text-lg font-bold text-earth-900">Diagnóstico de Hoja de Café</h3>
-        <p className="mt-1 text-sm text-earth-500 max-w-md mx-auto">
+        <h3 className="text-lg font-bold text-earth-900 dark:text-zinc-100">Diagnóstico de Hoja de Café</h3>
+        <p className="mt-1 text-sm text-earth-500 dark:text-zinc-400 max-w-md mx-auto">
           Toma o sube una foto de la hoja. El sistema analiza signos visuales de plagas y enfermedades y recomienda acciones.
         </p>
         <button onClick={() => setShowNewDiagnosis(true)} className="btn-harvest mt-4">
@@ -246,12 +246,12 @@ function DiagnosticTab({
 
 function SoilIndicator({ label, value, unit, optimal, good }: { label: string; value: number; unit: string; optimal: string; good: boolean }) {
   return (
-    <div className={`rounded-xl p-3 border ${good ? 'bg-grove-50 border-grove-200' : 'bg-clay-50 border-clay-200'}`}>
-      <p className="text-xs font-medium text-earth-500">{label}</p>
-      <p className={`text-lg font-bold ${good ? 'text-grove-700' : 'text-clay-700'}`}>
+    <div className={`rounded-xl p-3 border ${good ? 'bg-grove-50 border-grove-200 dark:bg-grove-950/40 dark:border-grove-900' : 'bg-clay-50 border-clay-200 dark:bg-clay-950/40 dark:border-clay-900'}`}>
+      <p className="text-xs font-medium text-earth-500 dark:text-zinc-400">{label}</p>
+      <p className={`text-lg font-bold tabular-nums ${good ? 'text-grove-700 dark:text-grove-300' : 'text-clay-700 dark:text-clay-300'}`}>
         {value}<span className="text-xs font-normal ml-0.5">{unit}</span>
       </p>
-      <p className="text-[10px] text-earth-400">Óptimo: {optimal}</p>
+      <p className="text-[10px] text-earth-400 dark:text-zinc-500">Óptimo: {optimal}</p>
     </div>
   );
 }
@@ -279,19 +279,19 @@ function DiagnosisCard({ diagnosis }: { diagnosis: CoffeeDiagnosis }) {
       </div>
       <div className="p-4 space-y-3">
         <div>
-          <p className="text-xs font-semibold text-earth-500 uppercase tracking-wide mb-1">Descripción</p>
-          <p className="text-sm text-earth-700">{info.description}</p>
+          <p className="text-xs font-semibold text-earth-500 dark:text-zinc-400 uppercase tracking-wide mb-1">Descripción</p>
+          <p className="text-sm text-earth-700 dark:text-zinc-200">{info.description}</p>
         </div>
         <div>
-          <p className="text-xs font-semibold text-earth-500 uppercase tracking-wide mb-1">Síntomas</p>
-          <p className="text-sm text-earth-600 italic">{info.symptoms}</p>
+          <p className="text-xs font-semibold text-earth-500 dark:text-zinc-400 uppercase tracking-wide mb-1">Síntomas</p>
+          <p className="text-sm text-earth-600 dark:text-zinc-300 italic">{info.symptoms}</p>
         </div>
         <div className={`rounded-xl border p-3 ${recStyles.box}`}>
           <p className={`text-xs font-bold uppercase tracking-wide ${recStyles.title} mb-1`}>Recomendación: {recInfo.label}</p>
-          <p className="text-sm text-earth-700 whitespace-pre-line">{diagnosis.recommendation}</p>
+          <p className="text-sm text-earth-700 dark:text-zinc-200 whitespace-pre-line">{diagnosis.recommendation}</p>
         </div>
         {diagnosis.notes && (
-          <div className="text-sm text-earth-500 italic border-l-2 border-earth-200 pl-3">{diagnosis.notes}</div>
+          <div className="text-sm text-earth-500 dark:text-zinc-400 italic border-l-2 border-earth-200 dark:border-zinc-700 pl-3">{diagnosis.notes}</div>
         )}
       </div>
     </div>
@@ -391,10 +391,10 @@ function NewDiagnosisModal({ open, onClose, soilParams, data, guide, onSave }: {
       <div className="space-y-4">
         {!photo && (
           <div className="space-y-3">
-            <div className="rounded-2xl border-2 border-dashed border-harvest-200 bg-harvest-50 p-8 text-center">
+            <div className="rounded-2xl border-2 border-dashed border-harvest-200 bg-harvest-50 dark:border-harvest-900/60 dark:bg-[#1a1a1f] p-8 text-center">
               <Camera className="mx-auto h-12 w-12 text-harvest-400 mb-3" />
-              <p className="text-sm font-semibold text-earth-700">Toma o sube una foto de la hoja</p>
-              <p className="text-xs text-earth-500 mt-1">Para mejor resultado, enfoca una sola hoja bien iluminada</p>
+              <p className="text-sm font-semibold text-earth-700 dark:text-zinc-200">Toma o sube una foto de la hoja</p>
+              <p className="text-xs text-earth-500 dark:text-zinc-400 mt-1">Para mejor resultado, enfoca una sola hoja bien iluminada</p>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <button onClick={() => fileRef.current?.click()} className="btn-harvest">
@@ -417,11 +417,11 @@ function NewDiagnosisModal({ open, onClose, soilParams, data, guide, onSave }: {
 
         {photo && (
           <div className="space-y-4">
-            <div className="relative rounded-2xl overflow-hidden bg-earth-900">
+            <div className="relative rounded-2xl overflow-hidden bg-zinc-950">
               <img src={photo} alt="Hoja analizada" className="w-full h-64 object-contain" />
               <button
                 onClick={() => { setPhoto(null); setAiResult(null); setAiError(null); }}
-                className="absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70"
+                className="absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -435,20 +435,20 @@ function NewDiagnosisModal({ open, onClose, soilParams, data, guide, onSave }: {
 
             {analyzing && (
               <div className="text-center py-6">
-                <div className="inline-block h-10 w-10 rounded-full border-4 border-harvest-200 border-t-harvest-500 animate-spin mb-3" />
-                <p className="text-sm font-semibold text-earth-700">Analizando imagen...</p>
-                <p className="text-xs text-earth-500">AgroIA está revisando la fotografía con la guía local de café</p>
+                <div className="inline-block h-10 w-10 rounded-full border-4 border-harvest-200 dark:border-harvest-900 border-t-harvest-500 animate-spin mb-3" />
+                <p className="text-sm font-semibold text-earth-700 dark:text-zinc-200">Analizando imagen...</p>
+                <p className="text-xs text-earth-500 dark:text-zinc-400">AgroIA está revisando la fotografía con la guía local de café</p>
               </div>
             )}
 
             {aiError && (
-              <div className="rounded-2xl border border-clay-200 bg-clay-50 p-4 text-center">
-                <p className="text-sm font-bold text-clay-800">No se pudo completar el análisis</p>
-                <p className="mt-1 text-sm text-clay-700">{aiError}</p>
+              <div className="rounded-2xl border border-clay-200 bg-clay-50 dark:border-clay-900 dark:bg-clay-950/40 p-4 text-center">
+                <p className="text-sm font-bold text-clay-800 dark:text-clay-200">No se pudo completar el análisis</p>
+                <p className="mt-1 text-sm text-clay-700 dark:text-clay-300">{aiError}</p>
                 <button onClick={handleAnalyze} className="btn-primary mt-3">
                   Reintentar
                 </button>
-                <a href={resolveDocPath('/docs/es/cafe/guia-cafe.json')} target="_blank" rel="noreferrer" className="mt-3 block text-xs font-semibold text-grove-600 hover:underline">
+                <a href={resolveDocPath('/docs/es/cafe/guia-cafe.json')} target="_blank" rel="noreferrer" className="mt-3 block text-xs font-semibold text-grove-600 dark:text-grove-400 hover:underline">
                   Consultar la guía local de café →
                 </a>
               </div>
@@ -456,9 +456,9 @@ function NewDiagnosisModal({ open, onClose, soilParams, data, guide, onSave }: {
 
             {aiResult && (
               <div className="space-y-4 animate-scale-in">
-                <div className="rounded-2xl border border-harvest-200 bg-harvest-50 p-4">
-                  <p className="text-xs font-bold uppercase tracking-wide text-harvest-700">Orientación de AgroIA sobre tu foto</p>
-                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-earth-800">{aiResult.text}</p>
+                <div className="rounded-2xl border border-harvest-200 bg-harvest-50 dark:border-harvest-900 dark:bg-harvest-950/40 p-4">
+                  <p className="text-xs font-bold uppercase tracking-wide text-harvest-700 dark:text-harvest-300">Orientación de AgroIA sobre tu foto</p>
+                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-earth-800 dark:text-zinc-200">{aiResult.text}</p>
                 </div>
                 <Alert type="info">
                   Esto es una orientación, no un diagnóstico confirmado. Confirma con un técnico agrónomo, tu cooperativa o SENASA antes de aplicar cualquier producto.
@@ -506,26 +506,26 @@ function SoilParamsModal({ open, onClose, params, onSave }: {
   return (
     <Modal open={open} onClose={onClose} title="Parámetros del Suelo">
       <div className="space-y-4">
-        <p className="text-sm text-earth-500">Ingrese los resultados del análisis de suelo. Estos valores se usan en el motor de decisiones.</p>
+        <p className="text-sm text-earth-500 dark:text-zinc-400">Ingrese los resultados del análisis de suelo. Estos valores se usan en el motor de decisiones.</p>
         <div>
           <label className="label">pH del suelo</label>
           <input type="number" step="0.1" min="0" max="14" value={local.ph} onChange={(e) => setLocal({ ...local, ph: parseFloat(e.target.value) || 0 })} className="input" />
-          <p className="mt-1 text-xs text-earth-400">Rango óptimo para café: 5.0 – 6.5</p>
+          <p className="mt-1 text-xs text-earth-400 dark:text-zinc-500">Rango óptimo para café: 5.0 – 6.5</p>
         </div>
         <div>
           <label className="label">Fósforo (P) — ppm</label>
           <input type="number" step="1" min="0" value={local.phosphorus} onChange={(e) => setLocal({ ...local, phosphorus: parseFloat(e.target.value) || 0 })} className="input" />
-          <p className="mt-1 text-xs text-earth-400">Adecuado: mayor a 15 ppm</p>
+          <p className="mt-1 text-xs text-earth-400 dark:text-zinc-500">Adecuado: mayor a 15 ppm</p>
         </div>
         <div>
           <label className="label">Potasio (K) — cmol/kg</label>
           <input type="number" step="0.01" min="0" value={local.potassium} onChange={(e) => setLocal({ ...local, potassium: parseFloat(e.target.value) || 0 })} className="input" />
-          <p className="mt-1 text-xs text-earth-400">Adecuado: mayor a 0.3 cmol/kg</p>
+          <p className="mt-1 text-xs text-earth-400 dark:text-zinc-500">Adecuado: mayor a 0.3 cmol/kg</p>
         </div>
         <div>
           <label className="label">Materia Orgánica — %</label>
           <input type="number" step="0.1" min="0" value={local.organicMatter} onChange={(e) => setLocal({ ...local, organicMatter: parseFloat(e.target.value) || 0 })} className="input" />
-          <p className="mt-1 text-xs text-earth-400">Adecuado: mayor a 3%</p>
+          <p className="mt-1 text-xs text-earth-400 dark:text-zinc-500">Adecuado: mayor a 3%</p>
         </div>
         <button onClick={handleSave} className="btn-primary w-full">
           <Check className="h-4 w-4" /> Guardar Parámetros
@@ -556,19 +556,19 @@ function HistoryTab({ diagnoses, onDelete }: { diagnoses: CoffeeDiagnosis[]; onD
               {d.photoDataUrl ? (
                 <img src={d.photoDataUrl} alt="Hoja" className="h-16 w-16 rounded-xl object-cover flex-shrink-0" />
               ) : (
-                <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-earth-100 flex-shrink-0">
-                  <ImageIcon className="h-6 w-6 text-earth-400" />
+                <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-earth-100 dark:bg-[#1a1a1f] flex-shrink-0">
+                  <ImageIcon className="h-6 w-6 text-earth-400 dark:text-zinc-500" />
                 </div>
               )}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="text-sm font-bold text-earth-900">{info.label}</h4>
+                  <h4 className="text-sm font-bold text-earth-900 dark:text-zinc-100">{info.label}</h4>
                   <Badge color={sevColor as 'grove' | 'harvest' | 'clay'} dot>{Math.round(d.confidence * 100)}%</Badge>
                 </div>
-                <p className="text-xs text-earth-500 mt-0.5">{formatDate(d.date)}</p>
-                <p className="text-xs text-earth-600 mt-1 line-clamp-2">{d.recommendation}</p>
+                <p className="text-xs text-earth-500 dark:text-zinc-400 mt-0.5">{formatDate(d.date)}</p>
+                <p className="text-xs text-earth-600 dark:text-zinc-300 mt-1 line-clamp-2">{d.recommendation}</p>
               </div>
-              <button onClick={() => onDelete(d.id)} className="flex h-8 w-8 items-center justify-center rounded-lg text-earth-400 hover:bg-clay-50 hover:text-clay-600 transition-colors flex-shrink-0">
+              <button onClick={() => onDelete(d.id)} className="flex h-8 w-8 items-center justify-center rounded-lg text-earth-400 hover:bg-clay-50 hover:text-clay-600 dark:text-zinc-500 dark:hover:bg-clay-950/40 dark:hover:text-clay-400 transition-colors flex-shrink-0">
                 <Trash2 className="h-4 w-4" />
               </button>
             </div>

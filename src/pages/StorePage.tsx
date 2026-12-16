@@ -57,20 +57,20 @@ export function StorePage({ userId }: StorePageProps) {
           <Store className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-earth-900">Tienda</h1>
-          <p className="text-sm text-earth-500">Compra productos de otros agricultores y socios</p>
+          <h1 className="text-xl font-bold text-earth-900 dark:text-zinc-100">Tienda</h1>
+          <p className="text-sm text-earth-500 dark:text-zinc-400">Compra productos de otros agricultores y socios</p>
         </div>
       </div>
 
       {loadError && <Alert type="danger">{loadError}</Alert>}
       {notice && <Alert type="success" onClose={() => setNotice(null)}>{notice}</Alert>}
 
-      <div className="flex gap-1 rounded-xl bg-earth-100 p-1">
+      <div className="flex gap-1 rounded-xl bg-earth-100 dark:bg-[#1a1a1f] dark:border dark:border-zinc-800 p-1">
         <TabButton active={tab === 'products'} onClick={() => setTab('products')} icon={<ShoppingBag className="h-4 w-4" />}>Productos</TabButton>
         <TabButton active={tab === 'purchases'} onClick={() => setTab('purchases')} icon={<Package className="h-4 w-4" />}>Mis compras</TabButton>
       </div>
 
-      {loading && <p className="text-sm text-earth-500">Cargando tienda...</p>}
+      {loading && <p className="text-sm text-earth-500 dark:text-zinc-400">Cargando tienda...</p>}
 
       {!loading && tab === 'products' && (
         products.length === 0 ? (
@@ -85,16 +85,16 @@ export function StorePage({ userId }: StorePageProps) {
               <div key={product.id} className="card p-4 flex flex-col gap-3 animate-slide-up">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-grove-700">{categoryLabel(product.category)}</p>
-                    <h3 className="text-base font-bold text-earth-900 truncate">{product.name}</h3>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-grove-700 dark:text-grove-400">{categoryLabel(product.category)}</p>
+                    <h3 className="text-base font-bold text-earth-900 dark:text-zinc-100 truncate">{product.name}</h3>
                   </div>
-                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${product.stock > 0 ? 'bg-grove-100 text-grove-800' : 'bg-earth-200 text-earth-600'}`}>
+                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${product.stock > 0 ? 'bg-grove-100 text-grove-800 dark:bg-grove-950/60 dark:text-grove-300' : 'bg-earth-200 text-earth-600 dark:bg-zinc-800 dark:text-zinc-400'}`}>
                     {product.stock > 0 ? `${product.stock} ${product.unit}` : 'Agotado'}
                   </span>
                 </div>
-                {product.description && <p className="text-sm text-earth-600 line-clamp-3">{product.description}</p>}
+                {product.description && <p className="text-sm text-earth-600 dark:text-zinc-400 line-clamp-3">{product.description}</p>}
                 <div className="mt-auto flex items-center justify-between gap-3">
-                  <p className="text-lg font-bold text-earth-900">{formatMoney(product.price)} <span className="text-sm font-normal text-earth-500">/ {product.unit}</span></p>
+                  <p className="text-lg font-bold text-earth-900 dark:text-zinc-100 tabular-nums">{formatMoney(product.price)} <span className="text-sm font-normal text-earth-500 dark:text-zinc-400">/ {product.unit}</span></p>
                   <button
                     onClick={() => setOrderProduct(product)}
                     disabled={product.stock === 0}

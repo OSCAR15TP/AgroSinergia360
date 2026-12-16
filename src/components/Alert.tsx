@@ -11,10 +11,34 @@ interface AlertProps {
 }
 
 const config: Record<AlertType, { icon: typeof Info; bg: string; border: string; text: string; title: string }> = {
-  success: { icon: CheckCircle, bg: 'bg-grove-50', border: 'border-grove-300', text: 'text-grove-800', title: 'text-grove-900' },
-  warning: { icon: AlertTriangle, bg: 'bg-harvest-50', border: 'border-harvest-300', text: 'text-harvest-800', title: 'text-harvest-900' },
-  danger: { icon: AlertCircle, bg: 'bg-clay-50', border: 'border-clay-300', text: 'text-clay-800', title: 'text-clay-900' },
-  info: { icon: Info, bg: 'bg-sky-50', border: 'border-sky-300', text: 'text-sky-800', title: 'text-sky-900' },
+  success: {
+    icon: CheckCircle,
+    bg: 'bg-grove-50 dark:bg-grove-950/40',
+    border: 'border-grove-300 dark:border-grove-800/70',
+    text: 'text-grove-800 dark:text-grove-300',
+    title: 'text-grove-900 dark:text-grove-200',
+  },
+  warning: {
+    icon: AlertTriangle,
+    bg: 'bg-harvest-50 dark:bg-harvest-950/40',
+    border: 'border-harvest-300 dark:border-harvest-800/70',
+    text: 'text-harvest-800 dark:text-harvest-300',
+    title: 'text-harvest-900 dark:text-harvest-200',
+  },
+  danger: {
+    icon: AlertCircle,
+    bg: 'bg-clay-50 dark:bg-clay-950/40',
+    border: 'border-clay-300 dark:border-clay-800/70',
+    text: 'text-clay-800 dark:text-clay-300',
+    title: 'text-clay-900 dark:text-clay-200',
+  },
+  info: {
+    icon: Info,
+    bg: 'bg-sky-50 dark:bg-sky-950/40',
+    border: 'border-sky-300 dark:border-sky-800/70',
+    text: 'text-sky-800 dark:text-sky-300',
+    title: 'text-sky-900 dark:text-sky-200',
+  },
 };
 
 export function Alert({ type, title, children, onClose }: AlertProps) {

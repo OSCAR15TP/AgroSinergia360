@@ -650,7 +650,11 @@ service cloud.firestore {
     // Assistant Feedback
     // -------------------------------------------------------------------------
     match /assistantFeedback/{feedbackId} {
-      allow get: if isValidId(feedbackId) && isSignedIn() && existing().userId == request.auth.uid;
+      allow get: if isValidId(feedbackId) && isSignedIn() && (
+        resource == null
+          ? feedbackId.matches('^' + request.auth.uid + '_.*')
+          : existing().userId == request.auth.uid
+      );
       allow list: if isSignedIn() && existing().userId == request.auth.uid;
       allow create: if isValidId(feedbackId)
         && isVerifiedUser()

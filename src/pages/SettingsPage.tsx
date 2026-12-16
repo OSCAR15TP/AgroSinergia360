@@ -33,20 +33,20 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
           <SettingsIcon className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-earth-900 dark:text-earth-100">{t('settings.title')}</h1>
-          <p className="text-sm text-earth-500 dark:text-earth-400">{t('settings.subtitle')}</p>
+          <h1 className="text-xl font-bold text-earth-900 dark:text-zinc-100">{t('settings.title')}</h1>
+          <p className="text-sm text-earth-500 dark:text-zinc-400">{t('settings.subtitle')}</p>
         </div>
       </div>
 
       {/* Profile card */}
       <div className="card p-5">
         <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-grove-600 text-white text-2xl font-bold flex-shrink-0 dark:bg-grove-500">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-grove-600 text-white text-2xl font-bold flex-shrink-0 dark:bg-grove-500 dark:text-zinc-950">
             {name.charAt(0).toUpperCase()}
           </div>
           <div className="flex-1 min-w-0">
-            <h2 className="text-lg font-bold text-earth-900 truncate dark:text-earth-100">{name}</h2>
-            <p className="text-sm text-earth-500 truncate dark:text-earth-400">
+            <h2 className="text-lg font-bold text-earth-900 truncate dark:text-zinc-100">{name}</h2>
+            <p className="text-sm text-earth-500 truncate dark:text-zinc-400">
               {t('settings.about')} · {user.email}
             </p>
           </div>
@@ -55,8 +55,8 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
 
       <SettingsSection icon={<Sparkles className="h-4 w-4" />} title="Asistente AgroIA">
         <div className="px-4 py-4">
-          <p className="text-sm font-semibold text-earth-800 dark:text-earth-100">AgroIA conectada en servidor</p>
-          <p className="mt-1 text-xs leading-relaxed text-earth-500 dark:text-earth-400">
+          <p className="text-sm font-semibold text-earth-800 dark:text-zinc-100">AgroIA conectada en servidor</p>
+          <p className="mt-1 text-xs leading-relaxed text-earth-500 dark:text-zinc-400">
             El análisis de texto y fotografías funciona directamente con la configuración del servidor, sin necesidad de ingresar claves en este dispositivo.
           </p>
           <button type="button" onClick={() => onNavigate('assistant')} className="btn-secondary mt-3 inline-flex text-xs">
@@ -68,14 +68,14 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
       {/* Language */}
       <SettingsSection icon={<Globe className="h-4 w-4" />} title={t('settings.language')}>
         <OptionRow
-          icon={<Languages className="h-4 w-4 text-earth-400" />}
+          icon={<Languages className="h-4 w-4 text-earth-400 dark:text-zinc-400" />}
           label={t('settings.language_label')}
           description={t('settings.language_desc')}
         >
           <select
             value={settings.language}
             onChange={e => updateSettings({ language: e.target.value as UserSettings['language'] })}
-            className="rounded-lg border border-earth-200 bg-white px-3 py-1.5 text-sm font-semibold text-earth-800 focus:outline-none focus:ring-2 focus:ring-grove-200 dark:border-earth-600 dark:bg-earth-700 dark:text-earth-100"
+            className="rounded-lg border border-earth-200 bg-white px-3 py-1.5 text-sm font-semibold text-earth-800 focus:outline-none focus:ring-2 focus:ring-grove-200 dark:border-zinc-700 dark:bg-[#1a1a1f] dark:text-zinc-100"
           >
             <option value="es">Español</option>
             <option value="en">English</option>
@@ -87,28 +87,28 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
       {/* Units */}
       <SettingsSection icon={<Ruler className="h-4 w-4" />} title={t('settings.units')}>
         <OptionRow
-          icon={<Thermometer className="h-4 w-4 text-earth-400" />}
+          icon={<Thermometer className="h-4 w-4 text-earth-400 dark:text-zinc-400" />}
           label={t('settings.temp_unit')}
           description={t('settings.temp_desc')}
         >
           <select
             value={settings.temperatureUnit}
             onChange={e => updateSettings({ temperatureUnit: e.target.value as UserSettings['temperatureUnit'] })}
-            className="rounded-lg border border-earth-200 bg-white px-3 py-1.5 text-sm font-semibold text-earth-800 focus:outline-none focus:ring-2 focus:ring-grove-200 dark:border-earth-600 dark:bg-earth-700 dark:text-earth-100"
+            className="rounded-lg border border-earth-200 bg-white px-3 py-1.5 text-sm font-semibold text-earth-800 focus:outline-none focus:ring-2 focus:ring-grove-200 dark:border-zinc-700 dark:bg-[#1a1a1f] dark:text-zinc-100"
           >
             <option value="celsius">Celsius (°C)</option>
             <option value="fahrenheit">Fahrenheit (°F)</option>
           </select>
         </OptionRow>
         <OptionRow
-          icon={<Ruler className="h-4 w-4 text-earth-400" />}
+          icon={<Ruler className="h-4 w-4 text-earth-400 dark:text-zinc-400" />}
           label={t('settings.unit_system')}
           description={t('settings.unit_desc')}
         >
           <select
             value={settings.units}
             onChange={e => updateSettings({ units: e.target.value as UserSettings['units'] })}
-            className="rounded-lg border border-earth-200 bg-white px-3 py-1.5 text-sm font-semibold text-earth-800 focus:outline-none focus:ring-2 focus:ring-grove-200 dark:border-earth-600 dark:bg-earth-700 dark:text-earth-100"
+            className="rounded-lg border border-earth-200 bg-white px-3 py-1.5 text-sm font-semibold text-earth-800 focus:outline-none focus:ring-2 focus:ring-grove-200 dark:border-zinc-700 dark:bg-[#1a1a1f] dark:text-zinc-100"
           >
             <option value="metric">Métrico</option>
             <option value="imperial">Imperial</option>
@@ -143,7 +143,7 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
 
       {/* Theme */}
       <SettingsSection icon={<Monitor className="h-4 w-4" />} title={t('settings.appearance')}>
-        <div className="grid grid-cols-3 gap-2 pt-1">
+        <div className="grid grid-cols-3 gap-2 p-3">
           <ThemeButton
             active={settings.theme === 'light'}
             onClick={() => updateSettings({ theme: 'light' })}
@@ -171,7 +171,7 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
           <AboutRow label={t('settings.version')} value="1.0.0" />
           <AboutRow label={t('settings.platform')} value="CulticaTech" />
           <AboutRow label={t('settings.type')} value="PWA · Gratis" />
-          <div className="flex items-center gap-2 pt-2 text-xs text-earth-400 dark:text-earth-500">
+          <div className="flex items-center gap-2 pt-2 text-xs text-earth-400 dark:text-zinc-500">
             <Recycle className="h-3.5 w-3.5" />
             <span>Economía circular · Agricultura de precisión</span>
           </div>
@@ -182,7 +182,7 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
       <button
         type="button"
         onClick={() => setShowResetConfirm(true)}
-        className="w-full flex items-center justify-center gap-2 rounded-xl border border-earth-200 bg-white px-4 py-3 text-sm font-semibold text-earth-600 hover:bg-earth-50 transition-colors dark:border-earth-600 dark:bg-earth-800 dark:text-earth-300 dark:hover:bg-earth-700"
+        className="w-full flex items-center justify-center gap-2 rounded-xl border border-earth-200 bg-white px-4 py-3 text-sm font-semibold text-earth-600 hover:bg-earth-50 transition-colors dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300 dark:hover:bg-zinc-800"
       >
         <Trash2 className="h-4 w-4" />
         {t('settings.reset')}
@@ -192,7 +192,7 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
       <button
         type="button"
         onClick={() => setShowSignOutConfirm(true)}
-        className="w-full flex items-center justify-center gap-2 rounded-xl border border-clay-200 bg-clay-50 px-4 py-3 text-sm font-semibold text-clay-600 hover:bg-clay-100 transition-colors"
+        className="w-full flex items-center justify-center gap-2 rounded-xl border border-clay-200 bg-clay-50 px-4 py-3 text-sm font-semibold text-clay-600 hover:bg-clay-100 transition-colors dark:border-clay-900/60 dark:bg-clay-950/40 dark:text-clay-300 dark:hover:bg-clay-950/60"
       >
         <LogOut className="h-4 w-4" />
         {t('settings.sign_out')}
@@ -200,7 +200,7 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
 
       <Modal open={showResetConfirm} onClose={() => setShowResetConfirm(false)} title={t('settings.reset')} size="sm">
         <div className="space-y-4">
-          <p className="text-sm text-earth-600 dark:text-earth-300">
+          <p className="text-sm text-earth-600 dark:text-zinc-300">
             ¿Restablecer toda la configuración de idioma, unidades, notificaciones y apariencia a los valores por defecto?
           </p>
           <div className="flex gap-2">
@@ -223,7 +223,7 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
 
       <Modal open={showSignOutConfirm} onClose={() => setShowSignOutConfirm(false)} title={t('settings.sign_out')} size="sm">
         <div className="space-y-4">
-          <p className="text-sm text-earth-600 dark:text-earth-300">
+          <p className="text-sm text-earth-600 dark:text-zinc-300">
             {t('settings.sign_out_confirm')}
           </p>
           <div className="flex gap-2">
@@ -243,11 +243,11 @@ export function SettingsPage({ user, onNavigate }: SettingsPageProps) {
 function SettingsSection({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
     <div className="card overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-earth-100 bg-earth-50/50 dark:border-earth-700 dark:bg-earth-700/30">
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-earth-100 bg-earth-50/50 dark:border-zinc-800 dark:bg-[#1a1a1f]">
         <span className="text-grove-600 dark:text-grove-400">{icon}</span>
-        <h2 className="text-sm font-bold text-earth-800 dark:text-earth-100">{title}</h2>
+        <h2 className="text-sm font-bold text-earth-800 dark:text-zinc-100">{title}</h2>
       </div>
-      <div className="divide-y divide-earth-100 dark:divide-earth-700">{children}</div>
+      <div className="divide-y divide-earth-100 dark:divide-zinc-800">{children}</div>
     </div>
   );
 }
@@ -257,8 +257,8 @@ function OptionRow({ icon, label, description, children }: { icon: React.ReactNo
     <div className="flex items-center gap-3 px-4 py-3">
       <div className="flex-shrink-0">{icon}</div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-earth-800 dark:text-earth-100">{label}</p>
-        <p className="text-xs text-earth-400 dark:text-earth-500">{description}</p>
+        <p className="text-sm font-semibold text-earth-800 dark:text-zinc-100">{label}</p>
+        <p className="text-xs text-earth-400 dark:text-zinc-400">{description}</p>
       </div>
       <div className="flex-shrink-0">{children}</div>
     </div>
@@ -270,16 +270,16 @@ function ToggleRow({ icon, label, description, value, onChange }: { icon: React.
     <div className="flex items-center gap-3 px-4 py-3">
       <div className="flex-shrink-0">{icon}</div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-earth-800 dark:text-earth-100">{label}</p>
-        <p className="text-xs text-earth-400 dark:text-earth-500">{description}</p>
+        <p className="text-sm font-semibold text-earth-800 dark:text-zinc-100">{label}</p>
+        <p className="text-xs text-earth-400 dark:text-zinc-400">{description}</p>
       </div>
       <button
         type="button"
         onClick={() => onChange(!value)}
         aria-pressed={value}
-        className={`relative h-7 w-12 flex-shrink-0 rounded-full p-0 transition-colors focus:outline-none focus:ring-2 focus:ring-grove-300 focus:ring-offset-2 ${value ? 'bg-grove-600' : 'bg-earth-200 dark:bg-earth-600'}`}
+        className={`relative h-7 w-12 flex-shrink-0 rounded-full p-0 transition-colors focus:outline-none focus:ring-2 focus:ring-grove-300 focus:ring-offset-2 dark:focus:ring-offset-[#121215] ${value ? 'bg-grove-600' : 'bg-earth-200 dark:bg-zinc-700'}`}
       >
-        <span className={`absolute left-1 top-1 h-5 w-5 rounded-full border bg-white shadow-md transition-transform ${value ? 'translate-x-5 border-grove-700' : 'border-earth-300'}`} />
+        <span className={`absolute left-1 top-1 h-5 w-5 rounded-full border bg-white shadow-md transition-transform ${value ? 'translate-x-5 border-grove-700' : 'border-earth-300 dark:border-zinc-500'}`} />
       </button>
     </div>
   );
@@ -290,7 +290,7 @@ function ThemeButton({ active, onClick, icon, label }: { active: boolean; onClic
     <button
       onClick={onClick}
       className={`flex flex-col items-center gap-1.5 rounded-xl border px-3 py-3 text-xs font-semibold transition-all ${
-        active ? 'border-grove-400 bg-grove-50 text-grove-700 shadow-sm ring-1 ring-grove-200 dark:bg-grove-800/50 dark:text-grove-300 dark:border-grove-500 dark:ring-grove-700' : 'border-earth-200 text-earth-500 hover:bg-earth-50 dark:border-earth-600 dark:text-earth-400 dark:hover:bg-earth-700'
+        active ? 'border-grove-400 bg-grove-50 text-grove-700 shadow-sm ring-1 ring-grove-200 dark:bg-grove-500/15 dark:text-grove-300 dark:border-grove-500 dark:ring-grove-500/30' : 'border-earth-200 text-earth-500 hover:bg-earth-50 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800'
       }`}
     >
       {icon}
@@ -302,8 +302,8 @@ function ThemeButton({ active, onClick, icon, label }: { active: boolean; onClic
 function AboutRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between text-sm">
-      <span className="text-earth-500 dark:text-earth-400">{label}</span>
-      <span className="font-semibold text-earth-800 dark:text-earth-100">{value}</span>
+      <span className="text-earth-500 dark:text-zinc-400">{label}</span>
+      <span className="font-semibold text-earth-800 dark:text-zinc-100">{value}</span>
     </div>
   );
 }

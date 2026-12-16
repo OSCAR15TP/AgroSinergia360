@@ -69,22 +69,22 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
           <Tractor className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-earth-900 dark:text-earth-100">{t('farm.title')}</h1>
-          <p className="text-sm text-earth-500 dark:text-earth-400">{t('farm.subtitle')}</p>
+          <h1 className="text-xl font-bold text-earth-900 dark:text-zinc-100">{t('farm.title')}</h1>
+          <p className="text-sm text-earth-500 dark:text-zinc-400">{t('farm.subtitle')}</p>
         </div>
       </div>
 
       {/* Cloud sync status */}
       <div className="card p-4">
         <div className="flex items-center gap-3">
-          <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${isOnline ? 'bg-grove-100 text-grove-600' : 'bg-harvest-100 text-harvest-600'}`}>
+          <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${isOnline ? 'bg-grove-100 text-grove-600 dark:bg-grove-950/60 dark:text-grove-300' : 'bg-harvest-100 text-harvest-600 dark:bg-harvest-950/60 dark:text-harvest-300'}`}>
             {isOnline ? <Cloud className="h-6 w-6" /> : <CloudOff className="h-6 w-6" />}
           </div>
           <div className="flex-1">
-            <p className="text-sm font-bold text-earth-800">
+            <p className="text-sm font-bold text-earth-800 dark:text-zinc-100">
               {isOnline ? t('farm.cloud_connected') : t('farm.offline')}
             </p>
-            <p className="text-xs text-earth-500">
+            <p className="text-xs text-earth-500 dark:text-zinc-400">
               {isOnline && cloudSynced
                 ? (lang === 'en' ? 'Your data is privately synced to the cloud.' : lang === 'pt' ? 'Seus dados estão sincronizados na nuvem de forma privada.' : 'Tus datos están sincronizados en la nube de forma privada.')
                 : isOnline
@@ -100,7 +100,7 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
 
       {/* Farm config */}
       <div className="card p-5">
-        <h3 className="text-sm font-bold text-earth-800 dark:text-earth-100 mb-4">{t('farm.info')}</h3>
+        <h3 className="text-sm font-bold text-earth-800 dark:text-zinc-100 mb-4">{t('farm.info')}</h3>
         <div className="space-y-4">
           <div>
             <label className="label">{t('farm.name')}</label>
@@ -114,7 +114,7 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
           <div>
             <label className="label">{t('farm.location')}</label>
             <div className="relative">
-              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-earth-400" />
+              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-earth-400 dark:text-zinc-500" />
               <input
                 value={data.farmConfig.location}
                 onChange={(e) => update(prev => ({ ...prev, farmConfig: { ...prev.farmConfig, location: e.target.value } }))}
@@ -126,7 +126,7 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
           <div>
             <label className="label">{t('farm.size')}</label>
             <div className="relative">
-              <Maximize className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-earth-400" />
+              <Maximize className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-earth-400 dark:text-zinc-500" />
               <input
                 type="number"
                 step="0.1"
@@ -140,14 +140,14 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
         </div>
       </div>
 
-      <div className="card overflow-hidden border-grove-200 dark:border-grove-800">
-        <div className="flex items-start gap-3 border-b border-grove-100 bg-grove-50/60 p-5 dark:border-grove-800 dark:bg-grove-950/20">
+      <div className="card overflow-hidden border-grove-200 dark:border-grove-900">
+        <div className="flex items-start gap-3 border-b border-grove-100 bg-grove-50/60 p-5 dark:border-zinc-800 dark:bg-[#1a1a1f]">
           <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-grove-600 text-white shadow-sm">
             <Sparkles className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-earth-800 dark:text-earth-100">{t('farm.ai_settings')}</h3>
-            <p className="mt-1 text-xs leading-relaxed text-earth-600 dark:text-earth-300">{t('farm.ai_description')}</p>
+            <h3 className="text-sm font-bold text-earth-800 dark:text-zinc-100">{t('farm.ai_settings')}</h3>
+            <p className="mt-1 text-xs leading-relaxed text-earth-600 dark:text-zinc-300">{t('farm.ai_description')}</p>
           </div>
         </div>
         <div className="space-y-3 p-5">
@@ -155,7 +155,7 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
             <span className="h-2.5 w-2.5 rounded-full bg-grove-500" />
             {t('farm.ai_enabled')}
           </div>
-          <p className="text-xs leading-relaxed text-earth-500 dark:text-earth-400">
+          <p className="text-xs leading-relaxed text-earth-500 dark:text-zinc-400">
             AgroIA usa la guía técnica del área seleccionada y los datos de tu finca para responder consultas de texto y analizar fotografías de tus cultivos. Cuando no hay internet, la biblioteca técnica local sigue disponible.
           </p>
           <div className="flex flex-wrap gap-2">
@@ -168,8 +168,8 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
 
       {/* Modules toggle */}
       <div className="card p-5">
-        <h3 className="text-sm font-bold text-earth-800 dark:text-earth-100 mb-1">{t('farm.modules')}</h3>
-        <p className="text-xs text-earth-500 mb-4">{t('farm.modules_desc')}</p>
+        <h3 className="text-sm font-bold text-earth-800 dark:text-zinc-100 mb-1">{t('farm.modules')}</h3>
+        <p className="text-xs text-earth-500 dark:text-zinc-400 mb-4">{t('farm.modules_desc')}</p>
         <div className="space-y-2">
           <ModuleToggle
             icon={<Coffee className="h-5 w-5" />}
@@ -212,12 +212,12 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
       {/* Backup */}
       <div className="card p-5">
         <div className="flex items-center gap-2 mb-4">
-          <Shield className="h-5 w-5 text-grove-600" />
-          <h3 className="text-sm font-bold text-earth-800 dark:text-earth-100">{t('farm.backup')}</h3>
+          <Shield className="h-5 w-5 text-grove-600 dark:text-grove-400" />
+          <h3 className="text-sm font-bold text-earth-800 dark:text-zinc-100">{t('farm.backup')}</h3>
         </div>
 
         {data.farmConfig.lastBackup && (
-          <p className="text-xs text-earth-500 mb-3">
+          <p className="text-xs text-earth-500 dark:text-zinc-400 mb-3">
             Última copia: {formatDate(data.farmConfig.lastBackup.slice(0, 10))}
           </p>
         )}
@@ -251,12 +251,12 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
       </div>
 
       {/* Offline info */}
-      <div className="card p-4 bg-sky-50 border-sky-200">
+      <div className="card p-4 bg-sky-50 border-sky-200 dark:bg-sky-950/35 dark:border-sky-900">
         <div className="flex items-start gap-3">
-          <Info className="h-5 w-5 text-sky-600 flex-shrink-0 mt-0.5" />
+          <Info className="h-5 w-5 text-sky-600 dark:text-sky-400 flex-shrink-0 mt-0.5" />
           <div>
-            <h4 className="text-sm font-bold text-sky-900">{t('farm.private_title')}</h4>
-            <p className="text-sm text-sky-800 mt-1">
+            <h4 className="text-sm font-bold text-sky-900 dark:text-sky-200">{t('farm.private_title')}</h4>
+            <p className="text-sm text-sky-800 dark:text-sky-300 mt-1">
               Cada usuario tiene su propio espacio privado. Nadie más puede ver tus diagnósticos, lotes o configuración. Los datos se sincronizan en la nube solo con tu cuenta.
             </p>
           </div>
@@ -264,11 +264,11 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
       </div>
 
       {/* Danger zone */}
-      <div className="card p-5 border-clay-200">
-        <h3 className="text-sm font-bold text-clay-800 mb-1">{t('farm.reset_zone')}</h3>
-        <p className="text-xs text-earth-500 mb-3">Borra todos los datos locales. Los datos en la nube no se borran.</p>
+      <div className="card p-5 border-clay-200 dark:border-clay-900">
+        <h3 className="text-sm font-bold text-clay-800 dark:text-clay-300 mb-1">{t('farm.reset_zone')}</h3>
+        <p className="text-xs text-earth-500 dark:text-zinc-400 mb-3">Borra todos los datos locales. Los datos en la nube no se borran.</p>
         {!showResetConfirm ? (
-          <button onClick={() => setShowResetConfirm(true)} className="btn text-clay-600 border border-clay-200 hover:bg-clay-50">
+          <button onClick={() => setShowResetConfirm(true)} className="btn text-clay-600 border border-clay-200 hover:bg-clay-50 dark:text-clay-300 dark:border-clay-900 dark:hover:bg-clay-950/40">
             <Trash2 className="h-4 w-4" /> {t('farm.delete_local')}
           </button>
         ) : (
@@ -289,8 +289,8 @@ export function MyFarmPage({ data, update, isOnline, cloudSynced, onReset, onExp
       </div>
 
       <div className="text-center py-4">
-        <p className="text-xs text-earth-400">CulticaTech — Plataforma open-source de agricultura de precisión</p>
-        <p className="text-xs text-earth-300 mt-1">Agricultura de precisión · Economía circular · Offline-First</p>
+        <p className="text-xs text-earth-400 dark:text-zinc-500">CulticaTech — Plataforma open-source de agricultura de precisión</p>
+        <p className="text-xs text-earth-300 dark:text-zinc-600 mt-1">Agricultura de precisión · Economía circular · Offline-First</p>
       </div>
     </div>
   );
@@ -305,27 +305,27 @@ function ModuleToggle({ icon, title, desc, color, enabled, onToggle }: {
   onToggle: () => void;
 }) {
   const colorMap = {
-    harvest: { bg: 'bg-harvest-100', text: 'text-harvest-600', active: 'bg-harvest-500' },
-    sky: { bg: 'bg-sky-100', text: 'text-sky-600', active: 'bg-sky-500' },
-    clay: { bg: 'bg-clay-100', text: 'text-clay-600', active: 'bg-clay-500' },
-    earth: { bg: 'bg-earth-200', text: 'text-earth-700', active: 'bg-earth-700' },
+    harvest: { bg: 'bg-harvest-100 dark:bg-harvest-950/60', text: 'text-harvest-600 dark:text-harvest-300', active: 'bg-harvest-500' },
+    sky: { bg: 'bg-sky-100 dark:bg-sky-950/60', text: 'text-sky-600 dark:text-sky-300', active: 'bg-sky-500' },
+    clay: { bg: 'bg-clay-100 dark:bg-clay-950/60', text: 'text-clay-600 dark:text-clay-300', active: 'bg-clay-500' },
+    earth: { bg: 'bg-earth-200 dark:bg-zinc-800', text: 'text-earth-700 dark:text-zinc-200', active: 'bg-earth-700 dark:bg-grove-500' },
   };
   const c = colorMap[color];
   return (
     <button
       onClick={onToggle}
       className={`flex items-center gap-3 rounded-xl border p-3 transition-all w-full text-left ${
-        enabled ? 'border-earth-200 bg-white' : 'border-earth-100 bg-earth-50 opacity-60'
+        enabled ? 'border-earth-200 bg-white dark:border-zinc-700 dark:bg-[#1a1a1f]' : 'border-earth-100 bg-earth-50 dark:border-zinc-800 dark:bg-[#141418] opacity-60'
       }`}
     >
       <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${c.bg} ${c.text} flex-shrink-0`}>
         {icon}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-bold text-earth-800">{title}</p>
-        <p className="text-xs text-earth-500 truncate">{desc}</p>
+        <p className="text-sm font-bold text-earth-800 dark:text-zinc-100">{title}</p>
+        <p className="text-xs text-earth-500 dark:text-zinc-400 truncate">{desc}</p>
       </div>
-      <div className={`relative h-6 w-11 rounded-full transition-colors flex-shrink-0 ${enabled ? c.active : 'bg-earth-200'}`}>
+      <div className={`relative h-6 w-11 rounded-full transition-colors flex-shrink-0 ${enabled ? c.active : 'bg-earth-200 dark:bg-zinc-700'}`}>
         <div className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${enabled ? 'translate-x-5' : 'translate-x-0.5'}`} />
       </div>
     </button>

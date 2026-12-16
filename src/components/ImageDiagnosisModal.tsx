@@ -75,23 +75,23 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
   const sources = guide?.fuentes ?? [];
 
   const accentClasses = accent === 'sky'
-    ? { button: 'btn-primary', border: 'border-sky-200', background: 'bg-sky-50', text: 'text-sky-700' }
-    : { button: 'btn-clay', border: 'border-clay-200', background: 'bg-clay-50', text: 'text-clay-700' };
+    ? { button: 'btn-primary', border: 'border-sky-200 dark:border-sky-800/70', background: 'bg-sky-50 dark:bg-sky-950/30', text: 'text-sky-700 dark:text-sky-400' }
+    : { button: 'btn-clay', border: 'border-clay-200 dark:border-clay-800/70', background: 'bg-clay-50 dark:bg-clay-950/30', text: 'text-clay-700 dark:text-clay-400' };
 
   const tipsBlock: ReactNode = profile ? (
-    <div className="rounded-2xl border border-earth-200 bg-earth-50">
+    <div className="rounded-2xl border border-earth-200 bg-earth-50 dark:border-zinc-800 dark:bg-[#1a1a1f]">
       <button
         type="button"
         onClick={() => setTipsOpen((current) => !current)}
         className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left"
       >
-        <span className="text-xs font-bold text-earth-700">{photoUiText('tips_title', lang)}</span>
-        <ChevronDown className={`h-4 w-4 text-earth-400 transition-transform ${tipsOpen ? 'rotate-180' : ''}`} />
+        <span className="text-xs font-bold text-earth-700 dark:text-zinc-200">{photoUiText('tips_title', lang)}</span>
+        <ChevronDown className={`h-4 w-4 text-earth-400 dark:text-zinc-500 transition-transform ${tipsOpen ? 'rotate-180' : ''}`} />
       </button>
       {tipsOpen && (
-        <ul className="space-y-1 px-4 pb-3 text-xs leading-relaxed text-earth-600">
+        <ul className="space-y-1 px-4 pb-3 text-xs leading-relaxed text-earth-600 dark:text-zinc-300">
           {profile.tips[lang].map((tip) => (
-            <li key={tip} className="flex gap-1.5"><span className="text-earth-400">•</span>{tip}</li>
+            <li key={tip} className="flex gap-1.5"><span className="text-earth-400 dark:text-zinc-500">•</span>{tip}</li>
           ))}
         </ul>
       )}
@@ -146,19 +146,19 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
   ) : null;
 
   const compareBlock: ReactNode = profile && result ? (
-    <div className="rounded-2xl border border-earth-200 bg-white p-4 dark:bg-earth-800/60">
-      <p className="text-xs font-bold uppercase tracking-wide text-earth-500">{photoUiText('compare_title', lang)}</p>
-      <p className="mt-1 text-[11px] text-earth-400">{photoUiText('guide_hint', lang)}</p>
+    <div className="rounded-2xl border border-earth-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#1a1a1f]">
+      <p className="text-xs font-bold uppercase tracking-wide text-earth-500 dark:text-zinc-400">{photoUiText('compare_title', lang)}</p>
+      <p className="mt-1 text-[11px] text-earth-400 dark:text-zinc-500">{photoUiText('guide_hint', lang)}</p>
       <div className="mt-2 space-y-2">
         {profile.conditions.map((condition) => (
           <div key={condition.name[lang]}>
-            <p className="text-sm font-semibold text-earth-800">{condition.name[lang]}</p>
-            <p className="text-xs leading-relaxed text-earth-600">{condition.signals[lang]}</p>
+            <p className="text-sm font-semibold text-earth-800 dark:text-zinc-100">{condition.name[lang]}</p>
+            <p className="text-xs leading-relaxed text-earth-600 dark:text-zinc-300">{condition.signals[lang]}</p>
           </div>
         ))}
       </div>
       {guidePath && (
-        <a href={guidePath} target="_blank" rel="noreferrer" className="mt-3 inline-block text-xs font-semibold text-grove-600 hover:underline">
+        <a href={guidePath} target="_blank" rel="noreferrer" className="mt-3 inline-block text-xs font-semibold text-grove-600 dark:text-grove-400 hover:underline">
           {profile.guideTitle[lang]} →
         </a>
       )}
@@ -168,7 +168,7 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
   return (
     <Modal open={open} onClose={reset} title={title} size="md">
       <div className="space-y-4">
-        <p className="text-sm text-earth-500">{description}</p>
+        <p className="text-sm text-earth-500 dark:text-zinc-400">{description}</p>
         {!photo ? (
           <>
             {contextInputs}
@@ -176,16 +176,16 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className={`w-full rounded-2xl border-2 border-dashed ${accentClasses.border} ${accentClasses.background} p-8 text-center transition-colors hover:brightness-95`}
+              className={`w-full rounded-2xl border-2 border-dashed ${accentClasses.border} ${accentClasses.background} p-8 text-center transition-colors hover:brightness-95 dark:hover:brightness-110`}
             >
               <Camera className={`mx-auto h-10 w-10 ${accentClasses.text} mb-3`} />
-              <span className="block text-sm font-semibold text-earth-700">Sube una fotografía para analizarla</span>
-              <span className="mt-1 block text-xs text-earth-500">Usa una imagen clara y bien iluminada</span>
+              <span className="block text-sm font-semibold text-earth-700 dark:text-zinc-200">Sube una fotografía para analizarla</span>
+              <span className="mt-1 block text-xs text-earth-500 dark:text-zinc-400">Usa una imagen clara y bien iluminada</span>
             </button>
           </>
         ) : (
           <div className="space-y-3">
-            <img src={photo} alt="Imagen seleccionada para diagnóstico" className="mx-auto max-h-56 w-full rounded-2xl object-contain bg-earth-50" />
+            <img src={photo} alt="Imagen seleccionada para diagnóstico" className="mx-auto max-h-56 w-full rounded-2xl object-contain bg-earth-50 dark:bg-zinc-950" />
             {contextInputs}
             <div className="flex gap-2">
               <button type="button" onClick={() => fileRef.current?.click()} className="btn-secondary flex-1">
@@ -196,24 +196,24 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
                 {analyzing ? 'Analizando...' : 'Analizar imagen'}
               </button>
             </div>
-            {profile && <p className="text-[11px] text-earth-400">{photoUiText('crop_check', lang)}</p>}
+            {profile && <p className="text-[11px] text-earth-400 dark:text-zinc-500">{photoUiText('crop_check', lang)}</p>}
           </div>
         )}
         <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(event) => { if (event.target.files?.[0]) handleFile(event.target.files[0]); event.target.value = ''; }} />
 
         {result && result.text && (
           <>
-            <div className="rounded-2xl border border-harvest-200 bg-harvest-50 p-4">
-              <p className="text-xs font-bold uppercase tracking-wide text-harvest-700">{photoUiText('orientation_title', lang)}</p>
-              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-earth-800">{result.text}</p>
+            <div className="rounded-2xl border border-harvest-200 bg-harvest-50 p-4 dark:border-harvest-800/70 dark:bg-harvest-950/35">
+              <p className="text-xs font-bold uppercase tracking-wide text-harvest-700 dark:text-harvest-300">{photoUiText('orientation_title', lang)}</p>
+              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-earth-800 dark:text-zinc-200">{result.text}</p>
             </div>
-            <p className="rounded-2xl border border-earth-200 bg-white p-3 text-xs leading-relaxed text-earth-600 dark:bg-earth-800/60">
+            <p className="rounded-2xl border border-earth-200 bg-white p-3 text-xs leading-relaxed text-earth-600 dark:border-zinc-800 dark:bg-[#1a1a1f] dark:text-zinc-300">
               {photoUiText('disclaimer', lang)}
             </p>
             {compareBlock}
             {sources.length > 0 && (
-              <div className="rounded-2xl border border-earth-200 bg-white p-4 dark:bg-earth-800/60">
-                <p className="text-xs font-bold uppercase tracking-wide text-earth-500">{photoUiText('sources_title', lang)}</p>
+              <div className="rounded-2xl border border-earth-200 bg-white p-4 dark:border-zinc-800 dark:bg-[#1a1a1f]">
+                <p className="text-xs font-bold uppercase tracking-wide text-earth-500 dark:text-zinc-400">{photoUiText('sources_title', lang)}</p>
                 <ul className="mt-2 space-y-1.5">
                   {sources.map((fuente) => (
                     <li key={fuente.url} className="text-sm">
@@ -221,7 +221,7 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
                         href={fuente.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-start gap-1 text-grove-700 hover:text-grove-800 hover:underline dark:text-grove-400"
+                        className="inline-flex items-start gap-1 text-grove-700 hover:text-grove-800 hover:underline dark:text-grove-400 dark:hover:text-grove-300"
                       >
                         <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                         {fuente.titulo}
@@ -235,14 +235,14 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
         )}
 
         {result && result.error && (
-          <div className="rounded-2xl border border-clay-200 bg-clay-50 p-4 text-center">
-            <p className="text-sm font-bold text-clay-800">{photoUiText('error_title', lang)}</p>
-            <p className="mt-1 text-sm text-clay-700">{result.error}</p>
+          <div className="rounded-2xl border border-clay-200 bg-clay-50 p-4 text-center dark:border-clay-800/70 dark:bg-clay-950/40">
+            <p className="text-sm font-bold text-clay-800 dark:text-clay-300">{photoUiText('error_title', lang)}</p>
+            <p className="mt-1 text-sm text-clay-700 dark:text-clay-300/90">{result.error}</p>
             <button type="button" onClick={handleAnalyze} className="btn-primary mt-3">
               {photoUiText('retry', lang)}
             </button>
             {guidePath && (
-              <a href={guidePath} target="_blank" rel="noreferrer" className="mt-3 block text-xs font-semibold text-grove-600 hover:underline">
+              <a href={guidePath} target="_blank" rel="noreferrer" className="mt-3 block text-xs font-semibold text-grove-600 dark:text-grove-400 hover:underline">
                 {profile ? profile.guideTitle[lang] : 'Guía local'} →
               </a>
             )}

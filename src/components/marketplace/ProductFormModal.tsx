@@ -102,8 +102,8 @@ export function ProductFormModal({ product, onClose, onSaved }: ProductFormModal
           <label className="label">Descripción (opcional)</label>
           <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} className="input" maxLength={1000} />
         </div>
-        <label className="flex items-center gap-2 text-sm text-earth-700">
-          <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="h-4 w-4 rounded" />
+        <label className="flex items-center gap-2 text-sm text-earth-700 dark:text-zinc-300">
+          <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="h-4 w-4 rounded accent-grove-600" />
           Mostrar este producto en la tienda
         </label>
         <button onClick={handleSave} disabled={!valid || saving} className="btn-primary w-full disabled:opacity-50">
