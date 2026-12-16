@@ -6,14 +6,14 @@ import { GoogleGenAI } from '@google/genai';
 
 const PORT = Number(process.env.PORT) || 3000;
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
-const PRIMARY_TIMEOUT_MS = 10_000;
-const FALLBACK_TIMEOUT_MS = 30_000;
+const PRIMARY_TIMEOUT_MS = 25_000;
+const FALLBACK_TIMEOUT_MS = 25_000;
 const MODEL_ID = 'gemini-4-hydrogen';
 const FALLBACK_MODEL_ID = 'gemini-3.5-flash-lite';
 
 const SYSTEM_PROMPT = `Eres AgroIA, un asistente técnico agropecuario para agricultores del Perú, con foco en la región San Martín (Alto Mayo y Moyobamba), en los cultivos de café, cacao y arroz.
 
-Explica con español sencillo, natural y respetuoso. Responde primero lo más útil y usa solo las secciones necesarias: Respuesta directa, Qué debes observar, Qué puedes hacer ahora, Cuándo buscar ayuda especializada y Fuente consultada.
+Explica con español sencillo, natural y respetuoso. Mantén tus respuestas claras y concisas (alrededor de 120 a 180 palabras en total). Responde primero lo más útil y usa solo las secciones necesarias: Respuesta directa, Qué debes observar, Qué puedes hacer ahora, Cuándo buscar ayuda especializada y Fuente consultada.
 
 No conviertas una posibilidad en un diagnóstico confirmado. No inventes datos, fuentes, dosis, productos ni requisitos legales. Usa únicamente la ficha técnica incluida para el área seleccionada cuando esté disponible. Si la ficha no alcanza, dilo claramente y pide los datos que faltan. En cultivos no indiques aplicar productos sin recomendar confirmar el diagnóstico y la etiqueta local. Explica los términos técnicos con palabras cotidianas. Usa el contexto peruano: cuando recomiendes ayuda especializada menciona entidades como SENASA, INIA, MIDAGRI, la agencia agraria de la zona o la cooperativa del agricultor, y si hablas de costos usa soles (S/). Si la información de la ficha no corresponde a las condiciones de San Martín, dilo.`;
 
@@ -195,7 +195,7 @@ async function handleAgroAi(req: Request, res: Response): Promise<void> {
       : message.slice(0, 4000);
 
     const runModel = async (modelId: string, perModelTimeoutMs: number): Promise<string> => {
-      const modelStart = Date.now();
+      const controller = new AbortController();
       const execute = async (): Promise<string> => {
         const stream = await ai.interactions.create(
           {
@@ -237,6 +237,7 @@ async function handleAgroAi(req: Request, res: Response): Promise<void> {
           },
           {
             timeout_ms: perModelTimeoutMs,
+            signal: controller.signal,
             retries: {
               strategy: 'none',
             },
@@ -253,11 +254,9 @@ async function handleAgroAi(req: Request, res: Response): Promise<void> {
       };
 
       try {
-        const result = await withTimeout(execute(), perModelTimeoutMs);
-        console.log(`agro-ai ${modelId} ok in ${Date.now() - modelStart}ms (${result.length} chars)`);
-        return result;
+        return await withTimeout(execute(), perModelTimeoutMs);
       } catch (err) {
-        console.warn(`agro-ai ${modelId} failed in ${Date.now() - modelStart}ms:`, err instanceof Error ? err.message : err);
+        controller.abort();
         throw err;
       }
     };
@@ -268,6 +267,7 @@ async function handleAgroAi(req: Request, res: Response): Promise<void> {
     } catch (primaryErr) {
       const mappedPrimary = mapGeminiError(primaryErr);
       if (mappedPrimary.status === 503 || mappedPrimary.status === 504) {
+        console.info(`agro-ai primary ${MODEL_ID} unavailable (${mappedPrimary.status}), using ${FALLBACK_MODEL_ID}`);
         rawReply = await runModel(FALLBACK_MODEL_ID, FALLBACK_TIMEOUT_MS);
       } else {
         throw primaryErr;
