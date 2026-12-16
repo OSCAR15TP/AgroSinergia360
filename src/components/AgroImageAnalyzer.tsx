@@ -3,6 +3,7 @@ import { Camera, Image as ImageIcon, Loader2, MessageCircle, RotateCcw, Upload, 
 import type { AppData } from '@/types';
 import type { AiArea } from '@/lib/agronomistAI';
 import { getAIImageResponse, type AISource } from '@/lib/aiService';
+import { readOptimizedImageFile } from '@/lib/imageUpload';
 import type { LocalGuide } from '@/lib/localGuides';
 
 interface AgroImageAnalyzerProps {
@@ -13,8 +14,6 @@ interface AgroImageAnalyzerProps {
   onAnalysis: (result: { text: string; source: AISource; sources: string[]; error?: string }) => void;
 }
 
-const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
-
 export function AgroImageAnalyzer({ area, data, guide, disabled = false, onAnalysis }: AgroImageAnalyzerProps) {
   const cameraRef = useRef<HTMLInputElement>(null);
   const uploadRef = useRef<HTMLInputElement>(null);
@@ -23,21 +22,15 @@ export function AgroImageAnalyzer({ area, data, guide, disabled = false, onAnaly
   const [error, setError] = useState('');
   const [analyzing, setAnalyzing] = useState(false);
 
-  const selectFile = (file: File | undefined) => {
+  const selectFile = async (file: File | undefined) => {
     if (!file) return;
     setError('');
-    if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') {
-      setError('Elige una fotografía JPG, PNG o WebP.');
-      return;
+    try {
+      const dataUrl = await readOptimizedImageFile(file);
+      setImage(dataUrl);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'No se pudo leer la fotografía. Intenta con otra imagen.');
     }
-    if (file.size > MAX_IMAGE_BYTES) {
-      setError('La fotografía debe pesar menos de 8 MB.');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => setImage(typeof reader.result === 'string' ? reader.result : null);
-    reader.onerror = () => setError('No se pudo leer la fotografía. Intenta con otra imagen.');
-    reader.readAsDataURL(file);
   };
 
   const analyze = async () => {

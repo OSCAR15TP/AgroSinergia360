@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { DIAGNOSIS_INFO, RECOMMENDATION_INFO, generateRecommendation } from '@/lib/coffeeEngine';
 import { getAIImageResponse } from '@/lib/aiService';
+import { readOptimizedImageFile } from '@/lib/imageUpload';
 import type { LocalGuide } from '@/lib/localGuides';
 import { uid, formatDate, todayISO } from '@/hooks/useAppData';
 import { CloudSun, CalendarDays } from 'lucide-react';
@@ -314,25 +315,15 @@ function NewDiagnosisModal({ open, onClose, soilParams, data, guide, onSave }: {
   const [notes, setNotes] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const handleFile = (file: File) => {
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      setAiError('Elige una fotografía en formato JPG, PNG o WebP.');
-      return;
-    }
-    if (file.size > 8 * 1024 * 1024) {
-      setAiError('La fotografía debe pesar menos de 8 MB.');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      setPhoto(reader.result as string);
+  const handleFile = async (file: File) => {
+    try {
+      const dataUrl = await readOptimizedImageFile(file);
+      setPhoto(dataUrl);
       setAiResult(null);
       setAiError(null);
-    };
-    reader.onerror = () => {
-      setAiError('No se pudo leer la fotografía seleccionada.');
-    };
-    reader.readAsDataURL(file);
+    } catch (err) {
+      setAiError(err instanceof Error ? err.message : 'No se pudo leer la fotografía seleccionada.');
+    }
   };
 
   const handleAnalyze = async () => {

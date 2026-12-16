@@ -21,6 +21,12 @@ async function responseError(response: Response): Promise<string> {
   if (response.status === 404) {
     return 'No se encontró la ruta de IA en el servidor (/api/agro-ai). Verifica que la función de servidor esté publicada y que GEMINI_API_KEY esté configurada.';
   }
+  if (response.status === 413) {
+    return 'La fotografía es demasiado pesada para enviarse al servidor. Elige una imagen más ligera e inténtalo de nuevo.';
+  }
+  if (response.status === 500) {
+    return 'El servidor de IA encontró un error interno (500). Verifica que los últimos cambios estén publicados en Vercel y que GEMINI_API_KEY o AGRO_GEMINI_API_KEY esté configurada.';
+  }
   return `La consulta conectada devolvió el estado ${response.status}.`;
 }
 

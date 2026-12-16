@@ -2,13 +2,19 @@ import path from 'node:path';
 import fs from 'node:fs/promises';
 import express from 'express';
 import type { Request, Response } from 'express';
-import { processAgroAiRequest } from './api/_agroAiCore.ts';
+import { POST as agroAiPost } from './api/agro-ai.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 
 async function handleAgroAi(req: Request, res: Response): Promise<void> {
-  const result = await processAgroAiRequest(req.body);
-  res.status(result.status).json(result.body);
+  const webRequest = new globalThis.Request('http://localhost/api/agro-ai', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(req.body ?? {}),
+  });
+  const webResponse = await agroAiPost(webRequest);
+  const payload = await webResponse.json();
+  res.status(webResponse.status).json(payload);
 }
 
 async function startServer() {

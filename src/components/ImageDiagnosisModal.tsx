@@ -3,6 +3,7 @@ import { Camera, ChevronDown, ExternalLink, Image as ImageIcon, Loader2, Upload 
 import { Modal } from '@/components/Modal';
 import { AiFormattedText } from '@/components/AiFormattedText';
 import { photoUiText, type CropPhotoProfile, type PhotoAnalysisContext } from '@/lib/cropPhotoProfiles';
+import { readOptimizedImageFile } from '@/lib/imageUpload';
 import type { LocalGuide } from '@/lib/localGuides';
 import type { Lang } from '@/lib/i18n';
 
@@ -41,24 +42,14 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
     onClose();
   };
 
-  const handleFile = (file: File) => {
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      setResult({ error: 'Elige una fotografía en formato JPG, PNG o WebP.' });
-      return;
-    }
-    if (file.size > 8 * 1024 * 1024) {
-      setResult({ error: 'La fotografía debe pesar menos de 8 MB.' });
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      setPhoto(typeof reader.result === 'string' ? reader.result : null);
+  const handleFile = async (file: File) => {
+    try {
+      const dataUrl = await readOptimizedImageFile(file);
+      setPhoto(dataUrl);
       setResult(null);
-    };
-    reader.onerror = () => {
-      setResult({ error: 'No se pudo leer la fotografía seleccionada.' });
-    };
-    reader.readAsDataURL(file);
+    } catch (err) {
+      setResult({ error: err instanceof Error ? err.message : 'No se pudo leer la fotografía seleccionada.' });
+    }
   };
 
   const handleAnalyze = async () => {
