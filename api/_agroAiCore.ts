@@ -99,7 +99,7 @@ function mapGeminiError(cause: unknown): { status: number; message: string } {
   if (status === 429 || lower.includes('resource_exhausted') || lower.includes('quota')) {
     return { status: 429, message: 'Se alcanzó temporalmente el límite de solicitudes de IA. Intenta de nuevo en unos minutos.' };
   }
-  if (status === 503 || lower.includes('unavailable') || lower.includes('overloaded') || lower.includes('high demand')) {
+  if (status === 503 || lower.includes('unavailable') || lower.includes('overloaded') || lower.includes('high demand') || lower.includes('ai_incomplete_stream')) {
     return { status: 503, message: 'El servicio de IA está saturado temporalmente. Intenta de nuevo en unos segundos.' };
   }
   return {
@@ -251,12 +251,43 @@ export async function processAgroAiRequest(rawBody: unknown): Promise<AgroAiResp
         );
 
         const textChunks: string[] = [];
+        let completed = false;
+        let completedText = '';
+        let completedStatus = '';
+
         for await (const event of stream) {
+          if (event.event_type === 'error') {
+            throw new Error(event.error?.message || 'AI_STREAM_ERROR');
+          }
           if (event.event_type === 'step.delta' && event.delta.type === 'text' && event.delta.text) {
             textChunks.push(event.delta.text);
+          } else if (event.event_type === 'interaction.completed') {
+            completed = true;
+            completedStatus = event.interaction.status ?? '';
+            const steps = event.interaction.steps ?? [];
+            const stepTexts: string[] = [];
+            for (const step of steps) {
+              if (step.type === 'model_output' && Array.isArray(step.content)) {
+                for (const item of step.content) {
+                  if (item.type === 'text' && typeof item.text === 'string' && item.text) {
+                    stepTexts.push(item.text);
+                  }
+                }
+              }
+            }
+            const joinedStepText = stepTexts.join('').trim();
+            if (joinedStepText) {
+              completedText = joinedStepText;
+            }
           }
         }
-        return textChunks.join('').trim();
+
+        if (!completed || (completedStatus && completedStatus !== 'completed')) {
+          throw new Error('AI_INCOMPLETE_STREAM');
+        }
+
+        const streamedText = textChunks.join('').trim();
+        return completedText.length >= streamedText.length ? completedText : streamedText;
       };
 
       try {
@@ -272,7 +303,7 @@ export async function processAgroAiRequest(rawBody: unknown): Promise<AgroAiResp
       rawReply = await runModel(MODEL_ID, PRIMARY_TIMEOUT_MS);
     } catch (primaryErr) {
       const mappedPrimary = mapGeminiError(primaryErr);
-      if (mappedPrimary.status === 503 || mappedPrimary.status === 504) {
+      if (mappedPrimary.status === 429 || mappedPrimary.status === 503 || mappedPrimary.status === 504) {
         console.info(`agro-ai primary ${MODEL_ID} unavailable (${mappedPrimary.status}), using ${FALLBACK_MODEL_ID}`);
         rawReply = await runModel(FALLBACK_MODEL_ID, FALLBACK_TIMEOUT_MS);
       } else {

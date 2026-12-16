@@ -18,6 +18,7 @@ import { CropWeatherPanel } from '@/components/CropWeatherPanel';
 import { CropCalendarPanel } from '@/components/CropCalendarPanel';
 import { useCropGuide } from '@/hooks/useCropGuide';
 import { CropRecordsPanel } from '@/components/CropRecordsPanel';
+import { AiFormattedText } from '@/components/AiFormattedText';
 
 interface CoffeeModuleProps {
   data: AppData;
@@ -288,7 +289,7 @@ function DiagnosisCard({ diagnosis }: { diagnosis: CoffeeDiagnosis }) {
         </div>
         <div className={`rounded-xl border p-3 ${recStyles.box}`}>
           <p className={`text-xs font-bold uppercase tracking-wide ${recStyles.title} mb-1`}>Recomendación: {recInfo.label}</p>
-          <p className="text-sm text-earth-700 dark:text-zinc-200 whitespace-pre-line">{diagnosis.recommendation}</p>
+          <AiFormattedText text={diagnosis.recommendation} className="text-earth-700" />
         </div>
         {diagnosis.notes && (
           <div className="text-sm text-earth-500 dark:text-zinc-400 italic border-l-2 border-earth-200 dark:border-zinc-700 pl-3">{diagnosis.notes}</div>
@@ -339,7 +340,7 @@ function NewDiagnosisModal({ open, onClose, soilParams, data, guide, onSave }: {
     setAnalyzing(true);
     setAiError(null);
     const res = await getAIImageResponse(
-      'Analiza esta fotografía del cultivo de café e identifica qué observas. Estructura tu respuesta así: 1) "Posible causa:" nombra la plaga o enfermedad más probable (por ejemplo: Roya del Cafeto, Minador de la Hoja, Antracnosis, Ojo de Gallo, Broca) o indica "Planta aparentemente sana" si no ves signos de problema; 2) "Lo que veo en la foto:" describe los signos visuales que sustentan tu conclusión (color, forma y ubicación de manchas, lesiones o insectos); 3) "Qué hacer:" 2 o 3 acciones concretas. Si la imagen NO muestra una planta de café ni una parte de ella, dilo claramente en "Posible causa" y describe qué es lo que realmente se ve. Responde siempre en español.',
+      `Fotografía de cafeto para orientación visual (considerar roya del cafeto, minador de la hoja, antracnosis, ojo de gallo o follaje sano según lo que se observe). pH actual del suelo: ${soilParams.ph}.`,
       photo, data, 'cafe', guide);
     if (res.error) {
       setAiError(res.error);
@@ -458,7 +459,7 @@ function NewDiagnosisModal({ open, onClose, soilParams, data, guide, onSave }: {
               <div className="space-y-4 animate-scale-in">
                 <div className="rounded-2xl border border-harvest-200 bg-harvest-50 dark:border-harvest-900 dark:bg-harvest-950/40 p-4">
                   <p className="text-xs font-bold uppercase tracking-wide text-harvest-700 dark:text-harvest-300">Orientación de AgroIA sobre tu foto</p>
-                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-earth-800 dark:text-zinc-200">{aiResult.text}</p>
+                  <AiFormattedText text={aiResult.text} className="mt-2" />
                 </div>
                 <Alert type="info">
                   Esto es una orientación, no un diagnóstico confirmado. Confirma con un técnico agrónomo, tu cooperativa o SENASA antes de aplicar cualquier producto.

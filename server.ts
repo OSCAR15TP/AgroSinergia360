@@ -2,7 +2,7 @@ import path from 'node:path';
 import fs from 'node:fs/promises';
 import express from 'express';
 import type { Request, Response } from 'express';
-import { processAgroAiRequest } from './api/_agroAiCore.js';
+import { processAgroAiRequest } from './api/_agroAiCore.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 

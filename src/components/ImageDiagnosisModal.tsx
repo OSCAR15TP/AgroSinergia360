@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Camera, ChevronDown, ExternalLink, Image as ImageIcon, Loader2, Upload } from 'lucide-react';
 import { Modal } from '@/components/Modal';
+import { AiFormattedText } from '@/components/AiFormattedText';
 import { photoUiText, type CropPhotoProfile, type PhotoAnalysisContext } from '@/lib/cropPhotoProfiles';
 import type { LocalGuide } from '@/lib/localGuides';
 import type { Lang } from '@/lib/i18n';
@@ -205,7 +206,7 @@ export function ImageDiagnosisModal({ open, title, description, accent, analyze,
           <>
             <div className="rounded-2xl border border-harvest-200 bg-harvest-50 p-4 dark:border-harvest-800/70 dark:bg-harvest-950/35">
               <p className="text-xs font-bold uppercase tracking-wide text-harvest-700 dark:text-harvest-300">{photoUiText('orientation_title', lang)}</p>
-              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-earth-800 dark:text-zinc-200">{result.text}</p>
+              <AiFormattedText text={result.text} className="mt-2" />
             </div>
             <p className="rounded-2xl border border-earth-200 bg-white p-3 text-xs leading-relaxed text-earth-600 dark:border-zinc-800 dark:bg-[#1a1a1f] dark:text-zinc-300">
               {photoUiText('disclaimer', lang)}

@@ -1,4 +1,4 @@
-import { processAgroAiRequest } from './_agroAiCore.js';
+import { processAgroAiRequest } from './_agroAiCore';
 
 export const config = {
   maxDuration: 30,
